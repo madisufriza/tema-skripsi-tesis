@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teman Skripsi-Tesis</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--blue:#1d4ed8;--blue-d:#1e40af;--blue-l:#eff6ff;--green:#16a34a;--green-d:#15803d;--orange:#ea580c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:28px 18px 64px}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.brand .lead{margin:2px 0 0}
+.logo{width:50px;height:50px;border-radius:15px;background:linear-gradient(135deg,#1d4ed8,#1e3a8a);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;letter-spacing:.5px;flex:none;box-shadow:0 8px 20px rgba(29,78,216,.28)}
+h1{font-size:26px;line-height:1.2;margin:0;letter-spacing:-.02em}
+.lead{color:var(--muted);margin:4px 0 0;font-size:15px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#f1f5f9;color:var(--muted);font-size:13px;font-weight:600}
+.pill.on{background:#dcfce7;color:#166534}
+.pill.on::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.link{color:var(--blue);font-weight:600;text-decoration:none;font-size:14px}
+.link:hover{text-decoration:underline}
+.bar .link{margin-left:auto}
+.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:16px}
+.plan strong{font-size:16px}
+.plan ol{padding-left:20px;margin:10px 0;color:#334155}
+.plan li{margin:6px 0}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.06)}
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;margin:22px 0 4px;overflow-x:auto}
+.tabs button{flex:1;min-width:max-content;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:14px;padding:10px 12px;border-radius:10px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(29,78,216,.25)}
+.tabs button:not([aria-selected="true"]):hover{background:#f1f5f9;color:var(--ink)}
+label{display:block;font-weight:600;font-size:14px;color:#334155;margin:16px 0 6px}
+input,textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.15)}
+textarea{resize:vertical;line-height:1.5}
+.note{color:var(--muted);font-size:14px;margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.primary,.ghost,.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:background .15s,transform .05s}
+.primary{background:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(29,78,216,.25)}
+.primary:hover{background:var(--blue-d)}
+.ghost{background:#fff;color:var(--blue);border:1.5px solid #bfdbfe}
+.ghost:hover{background:var(--blue-l)}
+.wa{background:var(--green);color:#fff;box-shadow:0 4px 14px rgba(22,163,74,.25)}
+.wa:hover{background:var(--green-d)}
+.primary:active,.ghost:active,.wa:active{transform:translateY(1px)}
+.res{margin-top:16px}
+.fb{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:15px}
+.dot{width:24px;height:24px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;background:#64748b;margin-top:1px}
+.dot.ok{background:var(--green)}.dot.warn{background:var(--orange)}.dot.info{background:var(--blue)}
+.tok{color:var(--muted);font-size:13px;margin:12px 0 0}
+.meter{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.meter i{width:12px;height:12px;border-radius:4px;background:#e2e8f0;display:inline-block}
+.meter i.on{background:var(--blue)}
+span[data-tok]{font-size:13px;color:var(--muted);font-weight:600}
+.mark{background:#fef3c7;color:#92400e;padding:0 5px;border-radius:6px}
+.q{font-size:17px;font-weight:700;color:var(--ink);background:var(--blue-l);border-left:4px solid var(--blue);padding:16px 18px;border-radius:12px;margin:0 0 4px}
+.rem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff}
+.rem strong{font-size:15px}
+#rem-list{margin-top:18px}
+select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px}
+select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.15);outline:none}
+.topik-card{border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;background:#fff}
+.topik-card h3{margin:0 0 6px;font-size:17px;line-height:1.35}
+.jurnal{margin:10px 0 0;padding:12px 14px;background:var(--blue-l);border-radius:12px;font-size:14px;line-height:1.5}
+.jurnal a{color:var(--blue);font-weight:600}
+.topik-pilih{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);padding:12px 14px;border-radius:14px;margin:8px 0;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+.topik-pilih:hover{border-color:#bfdbfe;background:var(--blue-l)}
+.topik-pilih.aktif{border-color:var(--blue);background:var(--blue-l);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.topik-pilih .no{width:28px;height:28px;border-radius:50%;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+.topik-pilih.aktif .no{background:var(--blue);color:#fff}
+.grup{font-weight:700;font-size:14px;color:#334155;margin:18px 0 4px}
+@media (max-width:560px){main{padding:20px 14px 48px}.sheet{padding:18px}h1{font-size:23px}.row .primary,.row .ghost,.row .wa{width:100%}.tabs{flex-wrap:wrap;overflow:visible}.tabs button{flex:1 1 calc(50% - 4px);min-width:0}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><div class="logo">TS</div><div><h1>Teman Skripsi-Tesis</h1><p class="lead">Alat cek dan latihan untuk skripsi dan tesis. Alat ini tidak menulis untuk kamu.</p></div></div>
+<div class="bar"><span class="pill" id="status">Belum aktif</span><a class="link" href="#" id="keluar" hidden>Keluar dari perangkat ini</a><a class="link" href="#" id="plan-btn">Cara berlangganan</a></div>
+<div class="plan" id="plan" hidden>
+<strong>Cara berlangganan</strong>
+<ol>
+<li>Pilih paket: Aplikasi Rp 6.900 (7 hari), Bulanan Rp 17.900 (30 hari), atau Tahunan Rp 79.000 (365 hari).</li>
+<li>Transfer sesuai nominal ke rekening yang kami kirim.</li>
+<li>Isi form konfirmasi transfer dan unggah bukti transfermu.</li>
+<li>Kode aktivasi dikirim ke email kamu setelah pembayaran dikonfirmasi.</li>
+<li>Masukkan kode di bagian Aktivasi.</li>
+</ol>
+<p class="tok">Satu kode hanya bisa dipakai di satu perangkat. Untuk ganti perangkat, hubungi kami.</p>
+<div class="row"><a class="primary" id="daftar-btn" href="#">Daftar sekarang</a> <a class="wa" id="wa-plan" href="#">Tanya lewat WhatsApp</a></div>
+</div>
+
+<section class="sheet" id="aktivasi">
+<p class="note">Masukkan kode aktivasi dari email kamu. Satu kode hanya bisa dipakai di satu perangkat.</p>
+<label for="kode">Kode aktivasi</label>
+<input id="kode" placeholder="Contoh: TS-ABCD-1234" autocomplete="off" autocapitalize="characters">
+<div class="row"><button class="primary" id="aktifkan-btn">Aktifkan</button></div>
+<div class="res" id="out-aktivasi"></div>
+</section>
+
+<nav class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="sitasi" style="--c:#1e3a5f">Cek sitasi</button>
+<button role="tab" aria-selected="false" data-tab="parafrase" style="--c:#0e7c6b">Parafrase</button>
+<button role="tab" aria-selected="false" data-tab="sidang" style="--c:#5b4b8a">Latihan sidang</button>
+<button role="tab" aria-selected="false" data-tab="pengingat" style="--c:#c2410c">Pengingat</button>
+<button role="tab" aria-selected="false" data-tab="topik">Pilih topik</button>
+</nav>
+
+<section class="sheet tool" id="sitasi">
+<p class="note">Tempel daftar pustaka dengan gaya APA 7, satu entri per baris. Aplikasi memeriksa format dan memberi saran perbaikan.</p>
+<label for="dp">Daftar pustaka, satu entri per baris</label>
+<textarea id="dp" rows="7"></textarea>
+<label for="teks">Teks skripsi (opsional)</label>
+<textarea id="teks" rows="5"></textarea>
+<div class="row"><button class="primary" data-run="sitasi">Cek sekarang</button><div class="meter" data-meter="sitasi" style="--c:#1e3a5f"></div><span class="tok" data-tok="sitasi"></span></div>
+<div class="res" id="out-sitasi"></div>
+<div id="online-sitasi"></div>
+</section>
+
+<section class="sheet tool" id="parafrase" hidden>
+<p class="note">Tulis parafrasemu sendiri. Aplikasi menunjukkan bagian yang masih terlalu mirip, tanpa menulis ulang untukmu.</p>
+<label for="src">Paragraf sumber (maksimal 650 karakter, sekitar 7 baris)</label>
+<textarea id="src" rows="5"></textarea>
+<label for="par">Parafrasemu</label>
+<textarea id="par" rows="5"></textarea>
+<div class="row"><button class="primary" data-run="parafrase">Cek parafrase</button><div class="meter" data-meter="parafrase" style="--c:#0e7c6b"></div><span class="tok" data-tok="parafrase"></span></div>
+<div class="res" id="out-parafrase"></div>
+</section>
+
+<section class="sheet tool" id="sidang" hidden>
+<p class="note">Ambil satu pertanyaan penguji, jawab dengan kata-katamu, lalu periksa jawabannya.</p>
+<label for="tahap">Bab yang sedang dikerjakan</label>
+<select id="tahap"><option value="semua">Semua bab</option><option value="judul">Judul</option><option value="bab1">Bab 1: Latar belakang</option><option value="bab2">Bab 2: Teori dan tinjauan pustaka</option><option value="bab3">Bab 3: Metode dan analisis</option><option value="bab4">Bab 4: Data dan analisis data</option><option value="bab5">Bab 5: Penutup</option></select>
+<label for="jenis">Jenis penelitian</label>
+<select id="jenis"><option value="semua">Semua jenis</option><option value="kuantitatif">Kuantitatif</option><option value="kualitatif">Kualitatif</option></select>
+<div class="row" style="margin-top:0"><button class="primary" data-run="sidang">Ambil pertanyaan</button><div class="meter" data-meter="sidang" style="--c:#5b4b8a"></div><span class="tok" data-tok="sidang"></span></div>
+<div id="qbox" hidden style="margin-top:20px">
+<p class="q" id="q"></p>
+<label for="jawab">Jawabanmu</label>
+<textarea id="jawab" rows="6"></textarea>
+<div class="row"><button class="ghost" data-run="jawab">Periksa jawaban</button></div>
+</div>
+<div class="res" id="out-sidang"></div>
+</section>
+
+<section class="sheet tool" id="pengingat" hidden>
+<p class="note">Simpan target setiap bab. Pengingat tampil saat aplikasi dibuka.</p>
+<label for="bab">Bab atau kegiatan</label>
+<input id="bab" placeholder="Contoh: Bab 2, kajian pustaka">
+<label for="tgl">Target tanggal</label>
+<input id="tgl" type="date">
+<label for="jam">Jam pengingat</label>
+<input id="jam" type="time" value="08:00">
+<label for="catatan">Catatan (opsional)</label>
+<input id="catatan" placeholder="Contoh: kirim draf ke dosen">
+<div class="row"><button class="primary" id="add-rem">Tambahkan pengingat</button></div>
+<div class="row"><button class="ghost" id="izin-notif">Izinkan notifikasi</button><button class="ghost" id="tes-nada">Tes nada alarm</button></div>
+<p class="tok">Alarm berbunyi saat aplikasi terbuka di HP. Jika aplikasi tertutup, tekan Kalender HP untuk menyimpan pengingat ke aplikasi jam dan kalender di HP.</p>
+<div id="rem-list" style="margin-top:22px"></div>
+</section>
+
+<section class="sheet tool" id="topik" hidden>
+<p class="note">Fitur judul untuk pengguna paket berbayar. Setiap membuka topik atau pencarian memakai 1 token. Ini bukan judul, dan kamu tetap merumuskan judulmu sendiri.</p>
+<div class="row"><div class="meter" data-meter="topik"></div><span data-tok="topik"></span></div>
+<label for="jurusan">Jurusan</label>
+<select id="jurusan"></select>
+<div id="daftar-topik"></div>
+<label for="kata-sendiri">Kata kunci Indonesia (jurnal nasional)</label>
+<input id="kata-sendiri" placeholder="Contoh: kepuasan pelanggan kopi">
+<label for="kata-inggris">Kata kunci Inggris (jurnal internasional)</label>
+<input id="kata-inggris" placeholder="Contoh: customer satisfaction coffee">
+<div class="row"><button class="ghost" id="cari-sendiri">Cari jurnal</button></div>
+<div id="panel-jurnal" class="res"></div>
+</section>
+
+<section class="sheet" id="bimbingan">
+<p class="note">Mau bimbingan draf skripsi atau tesis? Tanyakan lewat WhatsApp untuk membahas isi, harga, dan langkah berikutnya.</p>
+<div class="row"><a class="wa" id="wa-bimbingan" href="#">Chat WhatsApp untuk bimbingan</a></div>
+</section>
+
+<p class="tok" style="margin-top:36px">Alat ini membantu mengecek dan berlatih. Hasilnya tetap perlu diperiksa dengan pedoman kampusmu.</p>
+</main>
+
+<script>
+const DAY=864e5, WA='https://wa.me/6285798236021?text=';
+const MSG='Halo%2C%20saya%20ingin%20berlangganan%20Teman%20Skripsi.';
+const API='https://script.google.com/macros/s/AKfycbzBR-TKF-bEvlrg2GRnCneGEL5vwd5QwKQZbs0s16TWjXlEdDW7Mq2HHxwz_kEtxHQxDg/exec';
+const MODS={sitasi:{allow:3},parafrase:{},sidang:{},topik:{}};
+const SITASI_GRATIS=3; // jatah cek sitasi per hari untuk pengguna tanpa kode
+const NAMA={sitasi:'cek sitasi',parafrase:'parafrase',sidang:'latihan sidang'};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WA_LINK=()=>`${WA}${MSG}`;
+const FORM1_URL='https://forms.gle/DeytFmmewKesshAG8';  // isi dengan link Form 1 yang berakhiran /viewform; kosong = tombol mengarah ke WhatsApp
+const WA_BIMBINGAN=WA+encodeURIComponent('Halo, saya ingin bertanya tentang bimbingan skripsi atau tesis.');
+
+let perangkat=get('perangkat',null);
+if(!perangkat){perangkat=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);set('perangkat',perangkat)}
+let lisensi=get('lisensi',null);
+let sidang=null;
+
+function fb(t,x){return `<p class="fb"><span class="dot ${t}">${t==='ok'?'✓':t==='warn'?'✗':'•'}</span><span>${esc(x)}</span></p>`}
+function tampilGagal(out,pesan){
+  out.innerHTML=/habis/.test(pesan)
+    ? `<p class="fb"><span class="dot warn">!</span><span>${esc(pesan)} Untuk pemakaian lebih, <a class="link" href="${WA_LINK()}">berlangganan lewat WhatsApp</a>.</span></p>`
+    : fb('warn',pesan);
+}
+function cabutJikaTidakSah(pesan){
+  if(/tidak ditemukan|belum aktif|berakhir|perangkat lain/.test(pesan)){lisensi=null;set('lisensi',null);tampilStatus()}
+}
+
+async function server(aksi,kode,extra){
+  let r;
+  try{
+    r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({aksi,kode,perangkat},extra||{}))});
+  }catch(e){throw new Error('Tidak bisa terhubung ke server. Periksa koneksi internetmu lalu coba lagi.')}
+  try{return await r.json()}catch(e){throw new Error('Server belum merespons dengan benar. Coba lagi beberapa saat.')}
+}
+
+// ---------- token sitasi (dihitung di browser, per hari) ----------
+const hariIni=()=>new Date().toDateString();
+function sitasiAllow(){if(!lisensi)return SITASI_GRATIS;return lisensi.sitasiJatah!=null?lisensi.sitasiJatah:null}
+function sitasiSisa(){const a=sitasiAllow();if(a===null)return null;return Math.max(0,a-get('sit_'+hariIni(),0))}
+function sitasiSpend(){
+  const s=sitasiSisa();if(s===null)return true;if(s<=0)return false;
+  set('sit_'+hariIni(),get('sit_'+hariIni(),0)+1);return true;
+}
+
+// ---------- token parafrase dan sidang (dihitung di server) ----------
+function infoTok(key){
+  if(key==='sitasi'){const a=sitasiAllow();return a===null?null:{sisa:sitasiSisa(),jatah:a}}
+  if(!lisensi)return null;
+  return (lisensi.sisa&&lisensi.sisa[key])||null;
+}
+function showTok(key){
+  const m=$(`[data-meter="${key}"]`),el=$(`[data-tok="${key}"]`);
+  const t=infoTok(key);
+  if(m){m.innerHTML='';if(t)for(let i=0;i<t.jatah;i++){const b=document.createElement('i');if(i<t.sisa)b.className='on';m.appendChild(b)}}
+  if(el)el.textContent=(!lisensi&&key!=='sitasi')?'Aktifkan dulu dengan kode.':!t?'Tanpa batas.':`Sisa ${t.sisa} dari ${t.jatah}${key==='sitasi'?' hari ini':''}.`;
+}
+
+function tampilStatus(){
+  const aktif=!!lisensi;
+  $('#status').textContent=aktif?'Aktif sampai '+lisensi.berakhir:'Versi gratis';
+  $('#status').classList.toggle('on',aktif);
+  $('#keluar').hidden=!aktif;
+  $('#aktivasi').hidden=aktif;
+  ['sitasi','parafrase','sidang','topik'].forEach(showTok);
+  refreshTopikAccess();
+}
+
+// ---------- aktivasi ----------
+async function aktifkan(){
+  const out=$('#out-aktivasi');
+  const kode=$('#kode').value.trim().toUpperCase();
+  if(!kode){out.innerHTML=fb('warn','Masukkan kode aktivasi terlebih dahulu.');return}
+  out.innerHTML=fb('info','Memeriksa kode...');
+  try{
+    const r=await server('cek',kode);
+    if(!r.ok){out.innerHTML=fb('warn',r.pesan);return}
+    lisensi={kode,paket:r.paket,berakhir:r.berakhir,sitasiJatah:r.sitasiJatah,sisa:r.sisa};
+    set('lisensi',lisensi);$('#kode').value='';tampilStatus();
+    out.innerHTML=fb('ok','Kode aktif. Langganan berlaku sampai '+r.berakhir+'.');
+  }catch(e){out.innerHTML=fb('warn',e.message)}
+}
+$('#aktifkan-btn').onclick=aktifkan;
+$('#kode').onkeydown=e=>{if(e.key==='Enter')aktifkan()};
+$('#keluar').onclick=e=>{e.preventDefault();lisensi=null;set('lisensi',null);$('#out-aktivasi').innerHTML='';tampilStatus()};
+
+$('#wa-plan').href=WA_LINK();
+$('#daftar-btn').href=FORM1_URL||WA_LINK();
+if(FORM1_URL)$('#daftar-btn').target='_blank';
+$('#wa-bimbingan').href=WA_BIMBINGAN;
+$('#plan-btn').onclick=e=>{e.preventDefault();$('#plan').hidden=!$('#plan').hidden};
+
+$$('[role=tab]').forEach(b=>b.onclick=()=>{
+  $$('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
+  $$('main > section.tool').forEach(s=>s.hidden=s.id!==b.dataset.tab);
+  if(MODS[b.dataset.tab])showTok(b.dataset.tab);
+});
+
+// ---------- kamus kata pengganti (dasar, terbatas) ----------
+const KAMUS={pengaruh:['dampak','efek','akibat'],kualitas:['mutu','taraf'],layanan:['pelayanan','jasa'],kepuasan:['rasa puas'],
+pelanggan:['konsumen','pembeli','pengguna'],konsumen:['pelanggan','pembeli','pengguna'],bertujuan:['bermaksud','ditujukan','dimaksudkan'],
+mengetahui:['memahami','mengenali','menelaah'],menguji:['meneliti','memeriksa','membuktikan'],meneliti:['mengkaji','menelaah','menyelidiki'],
+mengkaji:['menelaah','meneliti','menganalisis'],menganalisis:['mengkaji','menguraikan','menelaah'],hasil:['temuan','luaran'],
+menunjukkan:['memperlihatkan','membuktikan','mengindikasikan'],signifikan:['berarti','bermakna'],penting:['krusial','esensial','utama'],
+meningkat:['naik','bertambah','membaik'],menurun:['turun','berkurang','merosot'],terhadap:['atas','pada'],
+berdasarkan:['didasarkan pada','merujuk pada'],sehingga:['maka','dengan demikian'],namun:['tetapi','akan tetapi','meski begitu'],
+penelitian:['studi','kajian'],studi:['penelitian','kajian'],kajian:['penelitian','telaah'],metode:['cara','teknik','pendekatan'],
+data:['informasi','keterangan'],perusahaan:['usaha','badan usaha','korporasi'],ritel:['eceran'],tingkat:['taraf','level'],
+dampak:['pengaruh','efek'],faktor:['unsur','aspek'],mengembangkan:['membangun','menyusun','memajukan'],
+memperoleh:['mendapatkan','meraih'],menggunakan:['memakai','memanfaatkan'],menjelaskan:['menguraikan','memaparkan','mendeskripsikan'],
+membahas:['mengulas','menguraikan','mendiskusikan'],dilakukan:['dikerjakan','diterapkan','dijalankan'],melihat:['meninjau','mengamati','memperhatikan'],
+memberikan:['memberi','menyediakan'],karena:['sebab','lantaran'],mutu:['kualitas','kadar']};
+function kataPengganti(same){
+  if(!same||!same.length) return '';
+  const set=new Set();
+  same.forEach(f=>String(f).toLowerCase().split(/\s+/).forEach(w=>{const k=w.replace(/[^\p{L}]/gu,'');if(Object.prototype.hasOwnProperty.call(KAMUS,k))set.add(k)}));
+  if(!set.size) return fb('info','Belum ada saran kata untuk frasa ini. Coba ubah susunan kalimatnya sendiri.');
+  let h='<p class="fb"><span class="dot info">•</span><span><b>Saran kata pengganti (dasar):</b></span></p>';
+  set.forEach(k=>h+=`<p class="fb"><span class="dot info">→</span><span>${esc(k)}: ${KAMUS[k].map(esc).join(', ')}</span></p>`);
+  return h+'<p class="tok">Daftar ini masih terbatas. Ganti kata seperlunya, lalu ubah juga susunan kalimatnya agar benar-benar parafrase.</p>';
+}
+
+// ---------- pemeriksa dan saran APA 7 (berbasis aturan, tanpa AI) ----------
+function fixPenulis(b){return b.replace(/\s+dan\s+/g,' & ').replace(/([A-Z])\.(?=[A-Z]\.)/g,'$1. ').replace(/\s+/g,' ').trim()}
+function apaCek(line){
+  const issues=[]; const s=line.replace(/\s+/g,' ').trim();
+  let doi=null, main=s;
+  const dm=s.match(/(?:https?:\/\/)?(?:dx\.)?doi\.org\/\S+|doi:\s*\S+/i);
+  if(dm){
+    doi=dm[0].replace(/^(?:https?:\/\/)?(?:dx\.)?doi\.org\//i,'').replace(/^doi:\s*/i,'').replace(/[.,;]+$/,'');
+    if(/^doi:/i.test(dm[0])) issues.push('DOI ditulis sebagai https://doi.org/..., bukan "doi:".');
+    main=s.replace(dm[0],'').replace(/\s+/g,' ').trim();
+  } else if(!/\.$/.test(s)) issues.push('Entri sebaiknya diakhiri titik, atau diakhiri DOI.');
+  main=main.replace(/[\s.]+$/,'');
+  let ym=main.match(/\((\d{4}[a-z]?|n\.d\.)\)/);
+  if(!ym){
+    const y2=main.match(/[\s,.](\d{4}[a-z]?)\.?(?=\s|$)/);
+    if(y2){ym=[y2[1],y2[1]];ym.index=y2.index+1;issues.push('Tahun terbit sebaiknya ditulis dalam kurung setelah nama penulis, misalnya (2018).');}
+  }
+  if(!ym) issues.push('Tahun terbit belum ada dalam kurung setelah nama penulis, misalnya (2019).');
+  const bag=ym?main.slice(0,ym.index).trim():'';
+  if(ym&&/\sdan\s/.test(' '+bag+' ')) issues.push('Dalam APA, gunakan "&" sebelum penulis terakhir, bukan "dan".');
+  if(ym&&/[A-Z]\.[A-Z]\./.test(bag)) issues.push('Beri spasi di antara inisial, misalnya "J. F." bukan "J.F.".');
+  let saran=null;
+  if(ym&&bag){
+    const pen=fixPenulis(bag), th=ym[1];
+    const sesudah=main.slice(ym.index+ym[0].length).replace(/^\.\s*/,'');
+    const akhir=doi?` https://doi.org/${esc(doi)}`:'';
+    const jm=sesudah.match(/^(.+?)\.\s+(.+?),\s*(\d+)\s*(?:\((\d+)\))?,\s*(\d+\s*[–-]\s*\d+|\d+)$/);
+    const bk=sesudah.match(/^(.+?)\.\s+([^\d]+)$/);
+    if(jm){
+      const [,jd,jr,vol,no,hal]=jm;
+      saran=`${esc(pen)} (${esc(th)}). ${esc(jd)}. <i>${esc(jr)}</i>, <i>${esc(vol)}</i>${no?'('+esc(no)+')':''}, ${esc(hal.replace(/\s*[–-]\s*/,'–'))}.${akhir}`;
+    }else if(bk){
+      const [,jd,pb]=bk;
+      saran=`${esc(pen)} (${esc(th)}). <i>${esc(jd)}</i>. ${esc(pb.trim().replace(/\.$/,''))}.${akhir}`;
+    }
+  }
+  return {issues,saran};
+}
+function saranEntri(line){
+  const {issues,saran}=apaCek(line);
+  const kutip=line.length>100?line.slice(0,100)+'…':line;
+  let h='<div style="margin:14px 0;padding:14px 16px;border:1px solid #e1dcd2;border-radius:14px;background:#fff">';
+  h+=`<p class="tok" style="margin:0 0 8px">${esc(kutip)}</p>`;
+  if(!issues.length&&!saran) h+=fb('ok','Tidak ada masalah yang terdeteksi.');
+  issues.forEach(x=>h+=fb('warn',x));
+  if(saran) h+=`<p class="fb"><span class="dot ok">✓</span><span><b>Bentuk APA 7 yang disarankan:</b><br>${saran}</span></p>`;
+  else if(issues.length) h+=fb('info','Format entri ini belum bisa dibaca otomatis. Pola dasarnya: Penulis (Tahun). Judul. Sumber, volume(nomor), halaman. DOI.');
+  return h+'</div>';
+}
+
+// ---------- cek keberadaan sumber dan penulisan APA 7 (OpenAlex) ----------
+function apaNama(n){const p=n.trim().split(/\s+/);if(p.length===1)return p[0];const inis=p.slice(0,-1).map(x=>x[0].toUpperCase()+'.').join(' ');return p[p.length-1]+', '+inis}
+function apaPenulis(list){const a=list.map(apaNama);if(!a.length)return '';if(a.length===1)return a[0];if(a.length===2)return a[0]+' & '+a[1];return a.slice(0,-1).join(', ')+', & '+a[a.length-1]}
+function judulApa(t){const kecil=new Set(['a','an','and','as','at','but','by','for','from','in','into','nor','of','on','or','the','to','with','dan','di','ke','dari','untuk','yang','pada','dengan']);return t.split(/\s+/).map((w,i)=>(i>0&&kecil.has(w.toLowerCase()))?w.toLowerCase():w).join(' ')}
+function apaDariWork(w){
+  const nama=(w.authorships||[]).map(a=>a.author&&a.author.display_name).filter(Boolean);
+  const src=(w.primary_location&&w.primary_location.source&&w.primary_location.source.display_name)||'';
+  const b=w.biblio||{}; const hal=(b.first_page&&b.last_page)?(b.first_page+'–'+b.last_page):(b.first_page||'');
+  let s=`${esc(apaPenulis(nama)||'Tanpa penulis')} (${esc(w.publication_year||'n.d.')}). ${esc(judulApa(w.display_name))}.`;
+  if(src) s+=` <i>${esc(src)}</i>`;
+  if(b.volume) s+=`, <i>${esc(b.volume)}</i>`;
+  if(b.issue) s+=`(${esc(b.issue)})`;
+  if(hal) s+=`, ${esc(hal)}`;
+  s+='.';
+  if(w.doi) s+=` ${esc(w.doi)}`;
+  return s;
+}
+function kataEntri(line){
+  const bersih=line.replace(/https?:\/\/\S+|doi:\s*\S+/gi,' ').replace(/\(?(19|20)\d{2}[a-z]?\)?/g,' ');
+  return kataKunci(bersih).filter((w,i,a)=>a.indexOf(w)===i);
+}
+async function cariSumber(line){
+  const kata=kataEntri(line);
+  if(kata.length<2) return {status:'pendek'};
+  const url='https://api.openalex.org/works?search='+encodeURIComponent(kata.slice(0,12).join(' '))+'&per-page=5&mailto=msufriza01@gmail.com&select=id,doi,display_name,publication_year,authorships,primary_location,biblio';
+  const r=await fetch(url); if(!r.ok) throw new Error('OpenAlex '+r.status);
+  const data=await r.json();
+  const hasil=(data.results||[]).map(w=>{
+    const teks=(w.display_name+' '+(w.authorships||[]).map(a=>(a.author&&a.author.display_name)||'').join(' ')+' '+(w.publication_year||'')).toLowerCase();
+    return {w,skor:kata.filter(x=>teks.includes(x)).length/kata.length};
+  }).sort((a,b)=>b.skor-a.skor);
+  if(hasil[0]&&hasil[0].skor>=0.6) return {status:'ada',w:hasil[0].w};
+  return {status:'tidak',similar:hasil.filter(x=>x.skor>=0.3).slice(0,3).map(x=>x.w)};
+}
+async function cekSumberOnline(lines){
+  const out=$('#online-sitasi'), daftar=lines.slice(0,10);
+  let h='<p class="grup">Pemeriksaan keberadaan sumber</p>'+(lines.length>10?'<p class="tok">Hanya 10 entri pertama yang diperiksa.</p>':'');
+  for(let i=0;i<daftar.length;i++){
+    const line=daftar[i];
+    out.innerHTML=h+fb('info',`Memeriksa entri ${i+1} dari ${daftar.length}…`);
+    h+=`<div class="topik-card"><p class="tok" style="margin:0 0 8px">${esc(line.length>100?line.slice(0,100)+'…':line)}</p>`;
+    try{
+      const x=await cariSumber(line);
+      if(x.status==='pendek'){
+        h+=fb('info','Entri ini terlalu pendek untuk diperiksa otomatis.');
+      }else if(x.status==='ada'){
+        h+=fb('ok','Sumber ini tersedia di database jurnal (kecocokan judul tinggi).');
+        h+=`<p class="fb"><span class="dot ok">✓</span><span><b>Penulisan APA 7 berdasarkan sumber:</b><br>${apaDariWork(x.w)}</span></p>`;
+      }else{
+        h+=fb('warn','Tidak ditemukan di database jurnal terbuka. Sumber ini bisa saja nyata, karena buku, skripsi, dan laporan sering tidak terindeks. Periksa manual.');
+        if(x.similar.length){
+          h+='<p class="fb"><span class="dot info">•</span><span><b>Rujukan yang mirip:</b></span></p>';
+          x.similar.forEach(w=>h+=`<p class="fb"><span class="dot info">→</span><span>${apaDariWork(w)}</span></p>`);
+        }
+      }
+    }catch(e){
+      h+=fb('warn','Tidak bisa memeriksa entri ini sekarang. Periksa koneksi lalu coba lagi.');
+    }
+    h+='</div>';
+  }
+  out.innerHTML=h;
+}
+
+// ---------- cek sitasi (di browser) ----------
+$('[data-run=sitasi]').onclick=()=>{
+  const out=$('#out-sitasi');
+  const lines=$('#dp').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  if(!lines.length){out.innerHTML=fb('warn','Tempel daftar pustaka terlebih dahulu.');return}
+  if(!sitasiSpend()){tampilGagal(out,'Token cek sitasi habis hari ini.');return}
+  const items=[];
+  const a=lines.filter(l=>!/(19|20)\d{2}/.test(l)).length;
+  items.push(a?['warn',`${a} entri tidak punya tahun terbit.`]:['ok','Semua entri punya tahun terbit.']);
+  const b=lines.filter(l=>!/doi|https?:\/\//i.test(l)).length;
+  items.push(b?['info',`${b} entri belum punya DOI atau URL. Tambahkan jika tersedia.`]:['ok','Semua entri punya DOI atau URL.']);
+  const c=lines.filter(l=>!/\.$/.test(l)).length;
+  items.push(c?['warn',`${c} entri belum diakhiri titik.`]:['ok','Semua entri diakhiri titik.']);
+  const key=l=>l.replace(/[^a-z]/gi,'').toLowerCase();
+  let salah=0;for(let i=1;i<lines.length;i++)if(key(lines[i])<key(lines[i-1]))salah++;
+  items.push(salah?['warn','Urutan entri belum sesuai abjad menurut nama penulis.']:['ok','Urutan entri sudah sesuai abjad.']);
+  const body=$('#teks').value;
+  if(body.trim()){
+    const re=/([A-Z][\p{L}'-]+)(?: et al\.| dan [A-Z][\p{L}'-]+)?,? \(?((?:19|20)\d{2})[a-z]?\)?/gu;
+    const seen=new Set(),hilang=[];let m;
+    while((m=re.exec(body))){const k=m[1]+' '+m[2];if(seen.has(k))continue;seen.add(k);if(!lines.some(l=>l.includes(m[1])&&l.includes(m[2])))hilang.push(`${m[1]} (${m[2]})`)}
+    items.push(hilang.length?['warn','Sitasi di teks belum ada di daftar pustaka: '+hilang.slice(0,8).join(', ')+'.']:['ok','Semua sitasi di teks punya entri di daftar pustaka.']);
+  }
+  out.innerHTML=items.map(([t,x])=>fb(t,x)).join('')+lines.map(l=>saranEntri(l)).join('')+'<p class="tok">Saran ini dibuat dari pola umum APA 7. Periksa juga huruf miring, indentasi gantung, dan jarak baris di dokumenmu.</p>';
+  showTok('sitasi');
+  cekSumberOnline(lines);
+};
+
+// ---------- parafrase (dinilai di server) ----------
+$('[data-run=parafrase]').onclick=async()=>{
+  const out=$('#out-parafrase');
+  const src=$('#src').value.trim(),par=$('#par').value.trim();
+  if(src.length<40||par.length<40){out.innerHTML=fb('warn','Isi paragraf sumber dan parafrasemu, minimal 40 karakter masing-masing.');return}
+  if(src.length>650||par.length>650){out.innerHTML=fb('warn','Maksimal 650 karakter per paragraf, sekitar 7 baris.');return}
+  if(!lisensi){out.innerHTML=fb('warn','Aktifkan dulu dengan kode di atas.');return}
+  out.innerHTML=fb('info','Memeriksa parafrase...');
+  try{
+    const r=await server('parafrase',lisensi.kode,{src,par});
+    if(!r.ok){tampilGagal(out,r.pesan);cabutJikaTidakSah(r.pesan);showTok('parafrase');return}
+    lisensi.sisa=r.sisa;set('lisensi',lisensi);
+    const pct=r.hasil.persen, same=r.hasil.same||[];
+    const n=pct>50?['warn','Masih terlalu dekat dengan sumber. Tutup sumbernya, lalu tulis ulang dengan kata-katamu sendiri.']:pct>25?['warn','Masih ada bagian yang terlalu mirip. Periksa frasa yang ditandai.']:['ok','Parafrasemu sudah cukup berbeda dari sumber.'];
+    let html=`<p class="fb"><span class="dot info">%</span><span>${pct}% rangkaian 4 kata juga muncul di sumber.</span></p>`+fb(n[0],n[1]);
+    html+=same.length?`<p class="fb"><span class="dot warn">✗</span><span>Frasa yang sama persis: ${same.map(g=>`<span class="mark">${esc(g)}</span>`).join(' ')}</span></p>`:fb('ok','Tidak ada frasa 5 kata yang sama persis dengan sumber.');
+    out.innerHTML=html+kataPengganti(same)+'<p class="tok">Parafrase tetap perlu disertai sitasi.</p>';
+    showTok('parafrase');
+  }catch(e){out.innerHTML=fb('warn',e.message)}
+};
+
+// ---------- latihan sidang (dinilai di server) ----------
+$('[data-run=sidang]').onclick=async()=>{
+  const out=$('#out-sidang');
+  if(!lisensi){out.innerHTML=fb('warn','Aktifkan dulu dengan kode di atas.');return}
+  out.innerHTML=fb('info','Menyiapkan pertanyaan...');
+  try{
+    const r=await server('sidangAmbil',lisensi.kode,{tahap:$('#tahap').value,jenis:$('#jenis').value,hindari:get('sidang_hindari',[])});
+    if(!r.ok){tampilGagal(out,r.pesan);cabutJikaTidakSah(r.pesan);showTok('sidang');return}
+    lisensi.sisa=r.sisa;set('lisensi',lisensi);
+    sidang={idx:r.idx};
+    set('sidang_hindari',[...get('sidang_hindari',[]),r.idx].slice(-12));
+    $('#q').textContent=r.pertanyaan;$('#jawab').value='';$('#qbox').hidden=false;out.innerHTML='';showTok('sidang');
+  }catch(e){out.innerHTML=fb('warn',e.message)}
+};
+$('[data-run=jawab]').onclick=async()=>{
+  const out=$('#out-sidang');
+  if(!sidang||!lisensi)return;
+  const a=$('#jawab').value.trim();
+  if(!a){out.innerHTML=fb('warn','Tulis jawabanmu terlebih dahulu.');return}
+  out.innerHTML=fb('info','Memeriksa jawaban...');
+  try{
+    const r=await server('sidangPeriksa',lisensi.kode,{idx:sidang.idx,jawaban:a});
+    if(!r.ok){out.innerHTML=fb('warn',r.pesan);return}
+    out.innerHTML=r.hasil.map(x=>fb(x.ok?'ok':'warn',x.t)).join('')+'<p class="tok">Gunakan ini sebagai latihan. Jawaban terbaik tetap berasal dari pemahamanmu sendiri.</p>';
+  }catch(e){out.innerHTML=fb('warn',e.message)}
+};
+
+// ---------- pengingat (tetap di perangkat) ----------
+let alarmBaru=null, audioCtx=null;
+function bukaAudio(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume()}catch(e){}}
+function bunyiAlarm(){
+  try{
+    bukaAudio();
+    const t0=audioCtx.currentTime;
+    for(let r=0;r<3;r++)for(let i=0;i<2;i++){
+      const o=audioCtx.createOscillator(), g=audioCtx.createGain(), st=t0+r*1.6+i*0.35;
+      o.type='square'; o.frequency.value=i?1046:880;
+      g.gain.setValueAtTime(0,st); g.gain.linearRampToValueAtTime(0.25,st+0.02); g.gain.linearRampToValueAtTime(0,st+0.3);
+      o.connect(g); g.connect(audioCtx.destination); o.start(st); o.stop(st+0.32);
+    }
+  }catch(e){}
+  if(navigator.vibrate) navigator.vibrate([300,200,300,200,300]);
+}
+function waktuPengingat(r){return new Date(r.tgl+'T'+(r.jam||'08:00')+':00')}
+function cekAlarm(){
+  const now=new Date(), list=get('rem',[]); let berubah=false;
+  list.forEach(r=>{
+    if(r.bunyi) return;
+    const w=waktuPengingat(r);
+    if(now>=w){
+      r.bunyi=true; berubah=true;
+      if(now-w<10*60000){
+        alarmBaru=r; bunyiAlarm();
+        if('Notification' in window && Notification.permission==='granted') new Notification('Teman Skripsi-Tesis',{body:'Pengingat: '+r.bab});
+      }
+    }
+  });
+  if(berubah){set('rem',list);renderRem()}
+}
+function unduhIcs(r){
+  const [y,m,d]=r.tgl.split('-'), [hh,mm]=(r.jam||'08:00').split(':');
+  const dt=`${y}${m}${d}T${hh}${mm}00`;
+  const bersih=t=>String(t).replace(/[\\,;]/g,c=>'\\'+c).replace(/\n/g,' ');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Teman Skripsi-Tesis//ID','BEGIN:VEVENT',`UID:pengingat-${r.id}@teman-skripsi`,`DTSTAMP:${dt}`,`DTSTART:${dt}`,`DTEND:${dt}`,`SUMMARY:Pengingat: ${bersih(r.bab)}`,`DESCRIPTION:${bersih(r.note||'Target bimbingan skripsi atau tesis')}`,'BEGIN:VALARM','ACTION:AUDIO','TRIGGER:-PT0M','DESCRIPTION:Pengingat','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+  a.download=`pengingat-${r.id}.ics`; document.body.appendChild(a); a.click(); a.remove();
+}
+function renderRem(){
+  const today=new Date();today.setHours(0,0,0,0);
+  const rows=get('rem',[]).slice().sort((a,b)=>waktuPengingat(a)-waktuPengingat(b)).map(r=>{
+    const d=new Date(r.tgl+'T00:00:00'); const diff=Math.round((d-today)/DAY);
+    const st=diff<0?`Lewat ${-diff} hari`:diff===0?'Hari ini':`${diff} hari lagi`;
+    return `<div class="rem"><div><strong>${esc(r.bab)}</strong><br><span class="tok">${d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}, pukul ${esc(r.jam||'08:00')} · ${st}${r.note?'. '+esc(r.note):''}</span></div><div style="display:flex;flex-direction:column;gap:6px"><button class="ghost" data-ics="${r.id}">Kalender HP</button><button class="ghost" data-del="${r.id}">Hapus</button></div></div>`;
+  }).join('');
+  const alarm=alarmBaru?fb('warn','Pengingat: '+alarmBaru.bab):'';
+  $('#rem-list').innerHTML=alarm+(rows||'<p class="tok">Belum ada pengingat. Tambahkan target bab pertamamu.</p>');
+}
+$('#add-rem').onclick=()=>{
+  bukaAudio();
+  const bab=$('#bab').value.trim(), tgl=$('#tgl').value, jam=$('#jam').value||'08:00', note=$('#catatan').value.trim();
+  if(!bab||!tgl){$('#rem-list').insertAdjacentHTML('afterbegin',fb('warn','Isi bab dan tanggal target terlebih dahulu.'));return}
+  const list=get('rem',[]); list.push({id:Date.now(),bab,tgl,jam,note,bunyi:false}); set('rem',list);
+  $('#bab').value=''; $('#catatan').value=''; renderRem();
+};
+$('#izin-notif').onclick=()=>{
+  bukaAudio();
+  if(!('Notification' in window)){$('#rem-list').insertAdjacentHTML('afterbegin',fb('info','Browser ini tidak mendukung notifikasi.'));return}
+  Notification.requestPermission().then(p=>{
+    $('#rem-list').insertAdjacentHTML('afterbegin', p==='granted'?fb('ok','Notifikasi diizinkan.'):fb('info','Notifikasi belum diizinkan. Alarm tetap berbunyi selama aplikasi terbuka.'));
+  });
+};
+$('#tes-nada').onclick=()=>{bukaAudio();bunyiAlarm()};
+$('#rem-list').onclick=e=>{
+  const del=e.target.dataset.del, ics=e.target.dataset.ics;
+  const list=get('rem',[]);
+  if(del){set('rem',list.filter(r=>String(r.id)!==del));renderRem();return}
+  if(ics){const r=list.find(x=>String(x.id)===ics);if(r)unduhIcs(r)}
+};
+
+// ---------- pilih topik per jurusan (kurasi, tanpa AI) ----------
+const TOPIK={
+"Manajemen":[
+ {topik:"Pemasaran digital dan niat beli konsumen UMKM",alasan:"UMKM makin banyak memasarkan produk lewat media sosial dan konten digital. Topik ini punya banyak rujukan dan cukup sederhana untuk diteliti.",data:"Survei kuesioner kepada konsumen produk UMKM di wilayahmu, bisa dibagikan lewat Google Form.",jurnal:[
+  {judul:"Digital Content Marketing and E-WoM on Customer Purchase Intention in Banyuwangi Batik SMEs",penulis:"Ratri, I. N., Zakiyah, N. F., Ratri, A. A., dan Alfiyah, N.",tahun:2025,sumber:"Advances in Social Science, Education and Humanities Research (ICOSEND 2024)",link:"https://doi.org/10.2991/978-2-38476-366-5_9"},
+  {judul:"XYZ Coffee in the Digital Era: Analysis of Brand Trust and Customer Engagement as Determinants of Purchase Decision",penulis:"Devanof, H., dan Kurniawati, K.",tahun:2026,sumber:"Journal of Management Small and Medium Enterprises (SME's), 19(1)",link:"https://doi.org/10.35508/jom.v19i1.27284"}]},
+ {topik:"Kualitas layanan dan loyalitas pelanggan melalui kepuasan",alasan:"Topik klasik yang masih banyak diteliti, terutama untuk layanan digital dan e-commerce. Modelnya sederhana dan cocok untuk skripsi.",data:"Survei pelanggan dari toko atau layanan digital yang pernah mereka pakai.",jurnal:[
+  {judul:"The effect of service quality and customer satisfaction on the flip app customer loyalty in Indonesia",penulis:"Sukandar, G. P., dan Febrianta, M. Y.",tahun:2024,sumber:"Jurnal Penelitian Pendidikan Indonesia (JPPI), 10(4), 899–907",link:"https://doi.org/10.29210/020244820"},
+  {judul:"The Impact of Service Quality on Customer Loyalty Through Customer Satisfaction of PT Multicom Persada International Jakarta",penulis:"Sani, I., Karnawati, T. A., dan Ruspitasari, W. D.",tahun:2024,sumber:"Dinasti International Journal of Management Science, 5(3)",link:"https://garuda.kemdikbud.go.id/documents/detail/4054474"}]}
+],
+"Akuntansi":[
+ {topik:"Pengungkapan ESG dan kinerja perusahaan",alasan:"Laporan keberlanjutan kini banyak dibuat perusahaan terbuka di Indonesia. Datanya tersedia secara publik, sehingga tidak perlu menyebar kuesioner.",data:"Laporan tahunan dan laporan keberlanjutan perusahaan yang tercatat di Bursa Efek Indonesia (data sekunder).",jurnal:[
+  {judul:"The Effect of ESG Disclosure on Firm Performance with Audit Committee Size as Moderating Variable",penulis:"Azmi, E. R. M., dan Ratmono, D.",tahun:2026,sumber:"Diponegoro Journal of Accounting, 15(3), 1–14",link:"https://ejournal3.undip.ac.id/index.php/accounting/article/download/60619/36955"},
+  {judul:"Empirical Evidence of ESG Disclosure's Impact on Corporate Investment Decision in Indonesia",penulis:"Damayanti, V. A., Cahyono, S., dan Ardianto, A.",tahun:2024,sumber:"Jurnal Dinamika Akuntansi dan Bisnis, 11(1), 135–154",link:"https://doi.org/10.24815/jdab.v11i1.31466"}]},
+ {topik:"Akuntabilitas pengelolaan dana desa",alasan:"Dana desa besar dan dikelola setiap desa, sehingga mudah dijadikan studi kasus di satu kecamatan atau kabupaten.",data:"Dokumen APBDes dan laporan keuangan desa, serta kuesioner untuk aparatur desa.",jurnal:[
+  {judul:"Akuntabilitas dan Transparansi pada Pengelolaan Dana Desa di Kabupaten Bekasi",penulis:"Choirunnisa, U. N. A., dan Yusnita, H.",tahun:2024,sumber:"Jurnal Akuntansi dan Bisnis Krisnadwipayana, 11(3)",link:"https://doi.org/10.35137/jabk.v11i3.103"},
+  {judul:"Akuntabilitas Pengelolaan Alokasi Dana Desa",penulis:"Mais, R. G., Nuryati, T., Handoko Sakti, S., dan Lestari, L.",tahun:2024,sumber:"Jurnal Akuntansi dan Governance, 4(2)",link:"https://garuda.kemdikbud.go.id/documents/detail/4245673"}]}
+],
+"Bisnis dan Keuangan":[
+ {topik:"Literasi keuangan dan hambatan pembiayaan UMKM",alasan:"Akses modal masih menjadi kendala utama UMKM. Literasi keuangan sering diuji sebagai faktor penentunya.",data:"Survei pemilik UMKM di satu kota atau kabupaten.",jurnal:[
+  {judul:"Financial Literacy Can Overcome Barriers To MSME Financing: Evidence From Indonesia",penulis:"Suidarma, I. M., dkk.",tahun:2024,sumber:"Jurnal Akuntansi Syariah (JAS), 8(2), 160–183",link:"https://doi.org/10.46367/jas.v8i2.2050"},
+  {judul:"Enhancing Financial Literacy to Promote Sustainability in MSMEs",penulis:"Puspita, V. A., Rinaldo, D., dan Gunardi, G.",tahun:2024,sumber:"Jurnal Ilmu Keuangan dan Perbankan, 14(1)",link:"https://doaj.org/article/37375fdb2508428fa88dfd02ad4df29c"}]},
+ {topik:"Digitalisasi dan inklusi keuangan terhadap kinerja UMKM",alasan:"Fintech dan layanan digital bank makin banyak dipakai UMKM. Topik ini menghubungkan teknologi dengan kinerja usaha.",data:"Survei UMKM tentang penggunaan layanan digital, omzet, dan akses pinjaman.",jurnal:[
+  {judul:"The Impact of Digital Transformation on Financial Inclusion: Evidence from MSMEs in Indonesia",penulis:"Harunurrasyid, H., Gustriani, G., Mardalena, M., dan Nida, R.",tahun:2024,sumber:"Jurnal Perspektif Pembiayaan dan Pembangunan Daerah, 12(4)",link:"https://doi.org/10.22437/ppd.v12i4.36399"},
+  {judul:"The Mediating Role of Financial Inclusion in the Relationship between Financial Literacy and MSME Performance",penulis:"Haikal, F., Fitri, D., Priyono, A., dan Putri, N. E.",tahun:2025,sumber:"Journal of Business and Behavioural Entrepreneurship, 9(2), 295–309",link:"https://doi.org/10.21009/JOBBE.009.2.07"}]}
+],
+"Ekonomi Pembangunan":[
+ {topik:"Kemiskinan dan pembangunan manusia antarprovinsi",alasan:"Data BPS tersedia lengkap per provinsi, sehingga mudah diolah dengan regresi data panel.",data:"Data sekunder BPS untuk kemiskinan, IPM, dan pertumbuhan ekonomi di 34 provinsi.",jurnal:[
+  {judul:"The Effect of Human Development Index (HDI), Inequality and Consumption on Poverty Levels in All Provinces in Indonesia",penulis:"Abdullah, dan Wibowo, M. G.",tahun:2024,sumber:"Jurnal Ilmu Ekonomi Terapan (JIET), 9(2), 257–269",link:"https://doi.org/10.20473/jiet.v9i2.59249"},
+  {judul:"Spatial Spillover Effects on Poverty in Indonesia: Evidence from Panel Data Analysis",penulis:"Zahra, Z. N., dan Fernando, Z.",tahun:2026,sumber:"Jurnal Dinamika Ekonomi Pembangunan, 9(1), 1–17",link:"https://doi.org/10.14710/jdep.9.1.1-17"}]},
+ {topik:"Pembangunan manusia dan keuangan sosial (zakat dan wakaf)",alasan:"Keuangan sosial Islam berkembang pesat. Topik ini cocok untuk mahasiswa yang ingin menggabungkan ekonomi konvensional dan syariah.",data:"Data sekunder panel 34 provinsi dari BPS dan Kementerian Keuangan.",jurnal:[
+  {judul:"Human Development and Its Determinants in Indonesia: Insights from Islamic Economic Framework",penulis:"Allifah, R. N., dkk.",tahun:2026,sumber:"ISEFIN Journal, 2(1), 148–167",link:"https://journal.unnes.ac.id/journals/isefin/article/view/47379"}]}
+],
+"PGSD":[
+ {topik:"Pembelajaran berdiferensiasi di sekolah dasar",alasan:"Kurikulum Merdeka mendorong guru menerapkan pembelajaran berdiferensiasi, sehingga banyak SD mitra bisa dijadikan lokasi penelitian.",data:"Observasi kelas, wawancara guru, atau kuesioner guru di SD mitra.",jurnal:[
+  {judul:"Pembelajaran Berdiferensiasi di Sekolah Dasar sebagai Strategi Adaptif dalam Mengelola Keberagaman Peserta Didik",penulis:"Haryono, dan Rusmawati, A.",tahun:2024,sumber:"Joyful Learning Journal, 13(4)",link:"https://journal.unnes.ac.id/journals/jlj/article/download/64466/11547/193443"},
+  {judul:"Implementasi Pembelajaran Berdiferensiasi Sekolah Dasar",penulis:"Nurwidiawati, D., Dhini, D. A., dan Patras, Y. E.",tahun:2024,sumber:"DIKODA: Jurnal Pendidikan Sekolah Dasar, 5(1), 24–45",link:"https://jurnal.pelitabangsa.ac.id/index.php/JPGSD/article/download/4631/1974/9562"}]},
+ {topik:"Keterampilan 4C siswa SD melalui pembelajaran berdiferensiasi",alasan:"Topik yang lebih spesifik dan cocok untuk studi literatur, atau eksperimen sederhana di satu kelas.",data:"Studi literatur tanpa data lapangan, atau tes keterampilan siswa di satu kelas.",jurnal:[
+  {judul:"Studi Literatur Penerapan Pembelajaran Berdiferensiasi Terhadap Keterampilan 4C Pada Siswa Usia SD",penulis:"Adelia, J. T., Sarifah, I., dan Yudha, C. B.",tahun:2024,sumber:"JIKAP PGSD: Jurnal Ilmiah Ilmu Kependidikan, 8(2)",link:"https://ojs.unm.ac.id/JIKAP/article/download/61694/27607"}]}
+]
+};
+
+const JURUSAN=["Ekonomi Pembangunan","Manajemen","Akuntansi","Bisnis dan Keuangan","PGSD","Hukum","Psikologi","Ilmu Komunikasi","Ilmu Politik dan Sosial","Ilmu Komputer dan Informatika","Teknik Industri dan Sipil","Kesehatan Masyarakat dan Keperawatan","Pertanian dan Agribisnis","Sastra dan Bahasa Inggris","Matematika dan Sains","Farmasi","Kedokteran"];
+// [topik, kata kunci Inggris untuk jurnal internasional, kata kunci Indonesia untuk jurnal nasional]
+const KW={
+"Pemasaran digital dan niat beli konsumen UMKM":["digital marketing purchase intention SMEs","pemasaran digital niat beli UMKM"],
+"Kualitas layanan dan loyalitas pelanggan melalui kepuasan":["service quality customer satisfaction loyalty","kualitas layanan kepuasan loyalitas pelanggan"],
+"Pengungkapan ESG dan kinerja perusahaan":["ESG disclosure firm performance","pengungkapan ESG kinerja perusahaan"],
+"Akuntabilitas pengelolaan dana desa":["village fund accountability Indonesia","akuntabilitas pengelolaan dana desa"],
+"Literasi keuangan dan hambatan pembiayaan UMKM":["financial literacy MSME financing","literasi keuangan pembiayaan UMKM"],
+"Digitalisasi dan inklusi keuangan terhadap kinerja UMKM":["digital financial inclusion MSME performance","inklusi keuangan fintech kinerja UMKM"],
+"Kemiskinan dan pembangunan manusia antarprovinsi":["poverty human development index provinces","kemiskinan indeks pembangunan manusia provinsi"],
+"Pembangunan manusia dan keuangan sosial (zakat dan wakaf)":["Islamic social finance zakat human development","zakat pembangunan manusia keuangan sosial"],
+"Pembelajaran berdiferensiasi di sekolah dasar":["differentiated instruction elementary school","pembelajaran berdiferensiasi sekolah dasar"],
+"Keterampilan 4C siswa SD melalui pembelajaran berdiferensiasi":["4C skills elementary students","keterampilan 4C siswa sekolah dasar"]
+};
+// topik tambahan: [topik, kata kunci Inggris, kata kunci Indonesia]
+const TOPIK_BARU={
+"Ekonomi Pembangunan":[["UMKM dan penyerapan tenaga kerja daerah","MSME employment regional Indonesia","UMKM penyerapan tenaga kerja daerah"],["Inflasi dan pertumbuhan ekonomi daerah","inflation economic growth regional Indonesia","inflasi pertumbuhan ekonomi daerah"],["Ketimpangan pendapatan dan belanja daerah","income inequality regional government expenditure","ketimpangan belanja daerah"]],
+"Manajemen":[["Kepemimpinan dan kinerja karyawan di era kerja hibrida","leadership employee performance hybrid work","kepemimpinan kinerja karyawan kerja hibrida"],["Motivasi kerja dan kinerja karyawan","work motivation employee performance","motivasi kerja kinerja karyawan"],["Budaya organisasi dan keterikatan karyawan","organizational culture employee engagement","budaya organisasi keterikatan karyawan"]],
+"Akuntansi":[["Kecurangan dan pengendalian internal","internal control fraud","pengendalian internal kecurangan"],["Kualitas audit dan ukuran Kantor Akuntan Publik","audit quality audit firm size","kualitas audit kantor akuntan publik"],["Pajak dan agresivitas pajak perusahaan","tax aggressiveness firm","agresivitas pajak perusahaan"]],
+"Bisnis dan Keuangan":[["Keputusan investasi generasi muda di pasar modal","investment decision young investors","keputusan investasi generasi muda pasar modal"],["Struktur modal dan kinerja keuangan perusahaan","capital structure firm performance","struktur modal kinerja keuangan"],["Pinjaman online dan perilaku keuangan","peer-to-peer lending borrower","pinjaman online fintech lending"]],
+"PGSD":[["Literasi dan numerasi siswa SD dengan media digital","digital media literacy numeracy elementary","literasi numerasi siswa sekolah dasar media digital"],["Model pembelajaran berbasis proyek di SD","project-based learning elementary school","pembelajaran berbasis proyek sekolah dasar"],["Pembelajaran berbasis Kurikulum Merdeka di SD","independent curriculum elementary school","kurikulum merdeka sekolah dasar"]],
+"Hukum":[["Perlindungan konsumen dalam transaksi e-commerce","consumer protection e-commerce law","perlindungan konsumen e-commerce"],["Perlindungan data pribadi dan UU PDP","personal data protection law","perlindungan data pribadi"],["Sengketa tanah dan hak atas tanah","land dispute land rights","sengketa tanah hak atas tanah"],["Penegakan hukum tindak pidana korupsi","corruption law enforcement","tindak pidana korupsi penegakan hukum"],["Hak kekayaan intelektual dan UMKM","intellectual property SMEs","hak kekayaan intelektual UMKM"]],
+"Psikologi":[["Kesejahteraan psikologis mahasiswa","psychological well-being university students","kesejahteraan psikologis mahasiswa"],["Kerja dari rumah dan stres kerja karyawan","remote work job stress employees","kerja dari rumah stres kerja"],["Kecemasan dan prokrastinasi akademik mahasiswa","academic procrastination anxiety students","prokrastinasi akademik kecemasan"],["Dukungan sosial dan resiliensi remaja","social support resilience adolescents","dukungan sosial resiliensi remaja"],["Kecanduan media sosial dan kesehatan mental","social media addiction mental health","kecanduan media sosial kesehatan mental"]],
+"Ilmu Komunikasi":[["Media sosial dan citra merek","social media brand image","media sosial citra merek"],["Literasi digital dan hoaks di kalangan mahasiswa","digital literacy hoax students","literasi digital hoaks mahasiswa"],["Komunikasi krisis organisasi di media sosial","crisis communication social media","komunikasi krisis media sosial"],["Jurnalisme warga dan kepercayaan publik","citizen journalism public trust","jurnalisme warga kepercayaan publik"],["Konten kreator dan keputusan membeli","content creator purchase decision","konten kreator keputusan pembelian"]],
+"Ilmu Politik dan Sosial":[["Partisipasi politik generasi muda di media sosial","youth political participation social media","partisipasi politik generasi muda media sosial"],["Tata kelola pemerintahan daerah yang baik","good governance local government Indonesia","tata kelola pemerintahan daerah"],["Modal sosial dan pemberdayaan masyarakat","social capital community empowerment","modal sosial pemberdayaan masyarakat"],["Demokrasi lokal dan pemilihan kepala daerah","local democracy regional elections","pemilihan kepala daerah demokrasi"],["Kebijakan publik dan partisipasi warga","public policy citizen participation","kebijakan publik partisipasi warga"]],
+"Ilmu Komputer dan Informatika":[["Analisis sentimen ulasan aplikasi berbahasa Indonesia","sentiment analysis Indonesian reviews","analisis sentimen ulasan bahasa Indonesia"],["Sistem rekomendasi berbasis machine learning","recommender system machine learning","sistem rekomendasi machine learning"],["Deteksi berita palsu dengan NLP","fake news detection NLP","deteksi berita hoaks NLP"],["Klasifikasi citra penyakit tanaman dengan deep learning","plant disease image classification deep learning","klasifikasi penyakit tanaman deep learning"],["Sistem informasi berbasis web untuk UMKM","web-based information system SMEs","sistem informasi UMKM berbasis web"]],
+"Teknik Industri dan Sipil":[["Lean manufacturing dan pengurangan pemborosan","lean manufacturing waste reduction","lean manufacturing pemborosan"],["Optimasi persediaan pada UMKM","inventory optimization SMEs","optimasi persediaan UMKM"],["Pemeliharaan jalan dan infrastruktur daerah","road maintenance infrastructure regional","pemeliharaan jalan infrastruktur daerah"],["Keselamatan kerja di industri konstruksi","occupational safety construction","keselamatan kerja konstruksi"],["Beton dengan bahan tambah limbah","concrete waste material additive","beton limbah bahan tambah"]],
+"Kesehatan Masyarakat dan Keperawatan":[["Stunting dan gizi ibu hamil","stunting maternal nutrition Indonesia","stunting gizi ibu hamil"],["Kepatuhan minum obat pasien hipertensi","medication adherence hypertension","kepatuhan minum obat hipertensi"],["Kepuasan pasien terhadap layanan puskesmas","patient satisfaction primary health care","kepuasan pasien puskesmas"],["Kualitas hidup pasien dan perawatan mandiri","quality of life self-care patients nursing","kualitas hidup pasien perawatan"],["Perilaku cuci tangan dan sanitasi sekolah","hand hygiene sanitation school","cuci tangan sanitasi sekolah"]],
+"Pertanian dan Agribisnis":[["Pertanian berkelanjutan dan adopsi teknologi petani","sustainable agriculture technology adoption farmers","adopsi teknologi petani pertanian berkelanjutan"],["Rantai pasok komoditas hortikultura","horticulture supply chain","rantai pasok hortikultura"],["Pertanian organik dan niat beli konsumen","organic food purchase intention","pertanian organik niat beli"],["Ketahanan pangan rumah tangga","household food security","ketahanan pangan rumah tangga"],["Kelompok tani dan pendapatan petani","farmer groups income","kelompok tani pendapatan petani"]],
+"Sastra dan Bahasa Inggris":[["Analisis wacana dalam media berita","discourse analysis news media","analisis wacana media berita"],["Kecemasan berbicara mahasiswa EFL","speaking anxiety EFL students","kecemasan berbicara mahasiswa bahasa Inggris"],["Penggunaan AI dalam pembelajaran bahasa Inggris","artificial intelligence English language learning","kecerdasan buatan pembelajaran bahasa Inggris"],["Representasi gender dalam novel","gender representation novel literature","representasi gender novel sastra"],["Strategi membaca siswa dalam bahasa Inggris","reading strategies EFL","strategi membaca bahasa Inggris"]],
+"Matematika dan Sains":[["Model matematika penyebaran penyakit","mathematical model disease transmission","model matematika penyebaran penyakit"],["Pembelajaran berbasis STEM di SMA","STEM learning high school","pembelajaran STEM SMA"],["Kualitas air sungai dan faktor pencemarannya","river water quality pollution","kualitas air sungai pencemaran"],["Kemampuan pemecahan masalah matematika siswa","mathematical problem solving students","pemecahan masalah matematika siswa"],["Bahan alam sebagai pewarna ramah lingkungan","natural dye eco-friendly","pewarna alami ramah lingkungan"]],
+"Farmasi":[["Kepatuhan minum obat dan kualitas hidup pasien","medication adherence quality of life","kepatuhan minum obat kualitas hidup"],["Interaksi obat dan pelaporan efek samping","drug interaction adverse drug reaction","interaksi obat efek samping"],["Tanaman herbal sebagai antioksidan","herbal plant antioxidant","tanaman herbal antioksidan"],["Formulasi sediaan tablet dari bahan alam","tablet formulation natural product","formulasi tablet bahan alam"],["Penggunaan antibiotik secara rasional","rational antibiotic use","penggunaan antibiotik rasional"]],
+"Kedokteran":[["Faktor risiko diabetes melitus tipe 2","type 2 diabetes risk factors","faktor risiko diabetes melitus"],["Kualitas tidur mahasiswa kedokteran","sleep quality medical students","kualitas tidur mahasiswa kedokteran"],["Burnout pada mahasiswa kedokteran","burnout medical students","burnout mahasiswa kedokteran"],["Edukasi kesehatan dan perilaku pasien","health education patient behavior","edukasi kesehatan perilaku pasien"],["Hipertensi dan faktor gaya hidup","hypertension lifestyle factors","hipertensi gaya hidup"]]
+};
+function daftarTopik(j){
+  const ada=(TOPIK[j]||[]).map(x=>{const k=KW[x.topik]||[x.topik,x.topik];return {t:x.topik,en:k[0],id:k[1],alasan:x.alasan,data:x.data,pin:x.jurnal||[]}});
+  const baru=(TOPIK_BARU[j]||[]).map(x=>({t:x[0],en:x[1],id:x[2],alasan:'',data:'',pin:[]}));
+  return ada.concat(baru);
+}
+const jcache={};
+const STOP_KW=new Set(['dan','yang','dengan','untuk','pada','dari','dalam','di','ke','the','and','of','in','for','with','on','to','from','by','an','a']);
+function kataKunci(q){return q.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu,' ').split(/\s+/).filter(w=>w.length>=3&&!STOP_KW.has(w))}
+async function ambilJurnal(kata,bahasa){
+  const kunci=kataKunci(kata), k=bahasa+'|'+kata.trim().toLowerCase();
+  if(jcache[k]) return jcache[k];
+  if(!kunci.length){jcache[k]=[];return []}
+  const url='https://api.openalex.org/works?search='+encodeURIComponent(kata)+'&filter=type:article,publication_year:2022-2026,language:'+bahasa+'&per-page=25&mailto=msufriza01@gmail.com&select=id,doi,display_name,publication_year,cited_by_count,authorships,primary_location';
+  const r=await fetch(url);
+  if(!r.ok) throw new Error('OpenAlex '+r.status);
+  const data=await r.json();
+  const minSkor=Math.max(1,Math.ceil(kunci.length*0.5));
+  const hasil=(data.results||[]).filter(w=>w.doi&&w.display_name).map(w=>{
+    const judulL=w.display_name.toLowerCase();
+    const skor=kunci.filter(x=>judulL.includes(x)).length;
+    const src=(w.primary_location&&w.primary_location.source)||{};
+    const au=(w.authorships||[]).map(a=>a.author&&a.author.display_name).filter(Boolean);
+    return {skor,judul:w.display_name,tahun:w.publication_year,penulis:au.length?au.slice(0,3).join(', ')+(au.length>3?' dkk.':''):'Penulis tidak tercantum',sumber:src.display_name||'Sumber tidak tercantum',sitasi:w.cited_by_count||0,link:w.doi};
+  }).filter(j=>j.skor>=minSkor).sort((a,b)=>b.skor-a.skor||b.sitasi-a.sitasi);
+  jcache[k]=hasil; return hasil;
+}
+function jurnalHtml(j){
+  return `<div class="jurnal"><b>${esc(j.judul)}</b><br>${esc(j.penulis)} (${esc(j.tahun)}). <i>${esc(j.sumber)}</i>. ${j.sitasi!=null?j.sitasi+' sitasi. ':''}<a href="${esc(j.link)}" target="_blank" rel="noopener">Buka sumber</a></div>`;
+}
+// ---------- akses fitur judul (dibatasi paket berbayar) ----------
+function refreshTopikAccess(){
+  const aktif=!!lisensi;
+  $('#jurusan').disabled=!aktif;
+  $('#kata-sendiri').disabled=!aktif;
+  $('#cari-sendiri').disabled=!aktif;
+  $('#kata-inggris').disabled=!aktif;
+  if(!aktif){
+    $('#jurusan').innerHTML='<option value="">Aktifkan kode dulu untuk memilih jurusan</option>';
+    $('#daftar-topik').innerHTML='';
+    $('#panel-jurnal').innerHTML=fb('info','Fitur judul tersedia untuk pengguna paket berbayar. Masukkan kode aktivasi di bagian atas.');
+  }else{
+    if($('#jurusan').options.length<=1||!$('#jurusan').options[0].value)
+      $('#jurusan').innerHTML=JURUSAN.map(j=>`<option>${esc(j)}</option>`).join('');
+    renderDaftarTopik();
+  }
+}
+async function aksesTopik(){
+  const out=$('#panel-jurnal');
+  if(!lisensi){out.innerHTML=fb('warn','Aktifkan kode dulu untuk memakai fitur judul.');return false}
+  try{
+    const r=await server('topik',lisensi.kode);
+    if(!r.ok){tampilGagal(out,r.pesan);cabutJikaTidakSah(r.pesan);showTok('topik');return false}
+    lisensi.sisa=r.sisa;set('lisensi',lisensi);showTok('topik');return true;
+  }catch(e){out.innerHTML=fb('warn',e.message);return false}
+}
+let reqId=0;
+async function tampilJurnal(x){
+  const panel=$('#panel-jurnal'), token=++reqId;
+  const pinSet=new Set((x.pin||[]).map(p=>p.link));
+  let h=`<div class="topik-card"><h3>${esc(x.t)}</h3>${x.alasan?`<p class="tok" style="margin:0 0 8px;color:#334155">${esc(x.alasan)}</p>`:''}${x.data?`<p class="tok" style="margin:0"><b>Data yang mudah diperoleh:</b> ${esc(x.data)}</p>`:''}</div>`;
+  if(x.pin&&x.pin.length) h+='<p class="grup">Rekomendasi kurasi</p>'+x.pin.map(jurnalHtml).join('');
+  panel.innerHTML=h+'<p class="fb"><span class="dot info">•</span><span>Mengambil referensi dari OpenAlex…</span></p>';
+  try{
+    const a=x.en?ambilJurnal(x.en,'en'):Promise.resolve([]), b=ambilJurnal(x.id,'id');
+    const [inter,nas]=await Promise.all([a,b]);
+    if(token!==reqId) return;
+    const it=inter.filter(j=>!pinSet.has(j.link)).slice(0,10);
+    const na=nas.filter(j=>!pinSet.has(j.link)).slice(0,10);
+    panel.innerHTML=h+
+      `<p class="grup">Internasional (${it.length})</p>`+(it.length?it.map(jurnalHtml).join(''):(x.en?'<p class="tok">Belum ada hasil internasional yang relevan. Coba kata kunci Inggris lain.</p>':'<p class="tok">Isi kata kunci Inggris untuk melihat jurnal internasional.</p>'))+
+      `<p class="grup">Nasional Indonesia (${na.length})</p>`+(na.length?na.map(jurnalHtml).join(''):'<p class="tok">Referensi nasional untuk topik ini terbatas. Coba kata kunci lain.</p>')+
+      '<p class="tok">Ini bukan judul. Periksa setiap jurnal di sumbernya sebelum dikutip. Hasil diambil dari OpenAlex dan bisa berubah seiring waktu.</p>';
+  }catch(e){
+    if(token!==reqId) return;
+    panel.innerHTML=h+fb('warn','Tidak bisa mengambil referensi sekarang. Periksa koneksi internet lalu coba lagi.');
+  }
+}
+function renderDaftarTopik(){
+  const list=daftarTopik($('#jurusan').value);
+  $('#daftar-topik').innerHTML=list.map((x,i)=>`<button class="topik-pilih" data-i="${i}"><span class="no">${i+1}</span><span>${esc(x.t)}</span></button>`).join('');
+  $('#panel-jurnal').innerHTML='<p class="tok">Pilih salah satu topik untuk melihat referensi jurnal.</p>';
+}
+$('#jurusan').innerHTML=JURUSAN.map(j=>`<option>${esc(j)}</option>`).join('');
+$('#jurusan').onchange=renderDaftarTopik;
+$('#daftar-topik').onclick=async e=>{
+  const btn=e.target.closest('.topik-pilih'); if(!btn) return;
+  const x=daftarTopik($('#jurusan').value)[+btn.dataset.i];
+  document.querySelectorAll('.topik-pilih').forEach(y=>y.classList.toggle('aktif',y===btn));
+  if(await aksesTopik()) tampilJurnal(x);
+};
+$('#cari-sendiri').onclick=async()=>{
+  const q=$('#kata-sendiri').value.trim();
+  if(!q){$('#panel-jurnal').innerHTML=fb('warn','Tulis kata kunci terlebih dahulu.');return}
+  document.querySelectorAll('.topik-pilih').forEach(y=>y.classList.remove('aktif'));
+  if(await aksesTopik()) tampilJurnal({t:'Hasil untuk: '+q,en:$('#kata-inggris').value.trim(),id:q,pin:[]});
+};
+renderDaftarTopik();
+
+// ---------- mulai ----------
+tampilStatus();
+renderRem();
+setInterval(cekAlarm,15000);cekAlarm();
+(async()=>{
+  if(!lisensi)return;
+  try{
+    const r=await server('cek',lisensi.kode);
+    if(r.ok){lisensi={...lisensi,paket:r.paket,berakhir:r.berakhir,sitasiJatah:r.sitasiJatah,sisa:r.sisa};set('lisensi',lisensi)}
+    else{$('#out-aktivasi').innerHTML=fb('warn',r.pesan);cabutJikaTidakSah(r.pesan)}
+    tampilStatus();
+  }catch(e){/* offline: pakai data yang tersimpan */}
+})();
+</script>
+</body>
+</html>
