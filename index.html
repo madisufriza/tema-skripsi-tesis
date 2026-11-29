@@ -83,7 +83,7 @@ select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.15);o
 <div class="plan" id="plan" hidden>
 <strong>Cara berlangganan</strong>
 <ol>
-<li>Pilih paket: Aplikasi Rp 6.900 (7 hari), Bulanan Rp 17.900 (30 hari), atau Tahunan Rp 79.000 (365 hari).</li>
+<li>Pilih paket:</li><ul style="margin:4px 0 8px;padding-left:18px"><li>Aplikasi, 7 hari: <b>Rp 14.900</b> <span class="tok" style="text-decoration:line-through">Rp 24.900</span></li><li>Bulanan, 30 hari: <b>Rp 29.900</b> <span class="tok" style="text-decoration:line-through">Rp 44.900</span></li><li>Tahunan, 365 hari: <b>Rp 149.900</b> <span class="tok" style="text-decoration:line-through">Rp 189.900</span></li></ul><li style="list-style:none;margin-left:-18px;color:#64748b;font-size:13px">Harga di atas adalah harga percobaan, dan dapat berubah.</li>
 <li>Transfer sesuai nominal ke rekening yang kami kirim.</li>
 <li>Isi form konfirmasi transfer dan unggah bukti transfermu.</li>
 <li>Kode aktivasi dikirim ke email kamu setelah pembayaran dikonfirmasi.</li>
@@ -107,6 +107,7 @@ select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.15);o
 <button role="tab" aria-selected="false" data-tab="sidang" style="--c:#5b4b8a">Latihan sidang</button>
 <button role="tab" aria-selected="false" data-tab="pengingat" style="--c:#c2410c">Pengingat</button>
 <button role="tab" aria-selected="false" data-tab="topik">Pilih topik</button>
+<button role="tab" aria-selected="false" data-tab="konsultasi">Konsultasi</button>
 </nav>
 
 <section class="sheet tool" id="sitasi">
@@ -176,8 +177,28 @@ select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.15);o
 <div id="panel-jurnal" class="res"></div>
 </section>
 
+<section class="sheet tool" id="konsultasi" hidden>
+<p class="note">Sistem memeriksa tulisanmu berdasarkan aturan per bab, dan menjawab pertanyaan dari bank tanya jawab. Pertanyaan yang perlu dinilai langsung dialihkan ke WhatsApp.</p>
+<div class="row"><div class="meter" data-meter="konsultasi"></div><span data-tok="konsultasi"></span></div>
+<label>Pilih bagian yang diperiksa</label>
+<div id="kartu-bab"></div>
+<label for="jenis-konsul">Jenis penelitian</label>
+<select id="jenis-konsul"><option value="umum">Umum (semua)</option><option value="kuantitatif">Kuantitatif</option><option value="kualitatif">Kualitatif</option></select>
+<label for="teks-konsul">Tempel teks (judul atau bagian bab)</label>
+<textarea id="teks-konsul" rows="8"></textarea>
+<div class="row"><button class="primary" id="periksa-konsul">Periksa tulisan</button></div>
+<div id="out-konsul" class="res"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+<p class="grup">Tanya jawab</p>
+<div class="row"><div class="meter" data-meter="tanya"></div><span data-tok="tanya"></span></div>
+<label for="tanya-konsul">Tulis pertanyaanmu</label>
+<input id="tanya-konsul" placeholder="Contoh: bagaimana menulis rumusan masalah?">
+<div class="row"><button class="primary" id="kirim-tanya">Tanya</button></div>
+<div id="out-tanya" class="res"></div>
+</section>
+
 <section class="sheet" id="bimbingan">
-<p class="note">Mau bimbingan draf skripsi atau tesis? Tanyakan lewat WhatsApp untuk membahas isi, harga, dan langkah berikutnya.</p>
+<p class="note">Mau bimbingan draf skripsi atau tesis? Konsultasi langsung lewat WhatsApp.</p><ul style="margin:10px 0 0;padding-left:18px;color:#334155;font-size:15px"><li>Konsultasi 30 menit: <b>mulai Rp 50.000</b></li><li>Satu pertanyaan: <b>Rp 5.000 sampai Rp 10.000</b>, tergantung jenis pertanyaan</li></ul>
 <div class="row"><a class="wa" id="wa-bimbingan" href="#">Chat WhatsApp untuk bimbingan</a></div>
 </section>
 
@@ -188,7 +209,7 @@ select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.15);o
 const DAY=864e5, WA='https://wa.me/6285798236021?text=';
 const MSG='Halo%2C%20saya%20ingin%20berlangganan%20Teman%20Skripsi.';
 const API='https://script.google.com/macros/s/AKfycbzBR-TKF-bEvlrg2GRnCneGEL5vwd5QwKQZbs0s16TWjXlEdDW7Mq2HHxwz_kEtxHQxDg/exec';
-const MODS={sitasi:{allow:3},parafrase:{},sidang:{},topik:{}};
+const MODS={sitasi:{allow:3},parafrase:{},sidang:{},topik:{},konsultasi:{},tanya:{}};
 const SITASI_GRATIS=3; // jatah cek sitasi per hari untuk pengguna tanpa kode
 const NAMA={sitasi:'cek sitasi',parafrase:'parafrase',sidang:'latihan sidang'};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -250,7 +271,7 @@ function tampilStatus(){
   $('#status').classList.toggle('on',aktif);
   $('#keluar').hidden=!aktif;
   $('#aktivasi').hidden=aktif;
-  ['sitasi','parafrase','sidang','topik'].forEach(showTok);
+  ['sitasi','parafrase','sidang','topik','konsultasi','tanya'].forEach(showTok);
   refreshTopikAccess();
 }
 
@@ -743,6 +764,1539 @@ $('#cari-sendiri').onclick=async()=>{
   if(await aksesTopik()) tampilJurnal({t:'Hasil untuk: '+q,en:$('#kata-inggris').value.trim(),id:q,pin:[]});
 };
 renderDaftarTopik();
+
+// ---------- konsultasi berbasis aturan dan tanya jawab ----------
+// Data konsultasi berbasis aturan. Sumber: Panduan_Pemeriksaan_dan_Bank_Tanya.md
+const KONSULTASI_WA_LINK="https://wa.me/6285798236021?text=Halo%2C%20saya%20ingin%20konsultasi%20terkait%20skripsi%20atau%20tesis%20saya.";
+const KONSULTASI_BAB=[["judul", "Judul"], ["bab1", "Bab 1: Pendahuluan dan latar belakang masalah"], ["bab2", "Bab 2: Landasan teori dan tinjauan pustaka"], ["bab3", "Bab 3: Metodologi dan cara analisis"], ["bab4", "Bab 4: Data, olah data, dan analisis data"], ["bab5", "Bab 5: Penutup"], ["umum", "Abstrak, kata kunci, dan daftar pustaka"]];
+const KONSULTASI_CHECKS=[
+ {
+  "id": "J1",
+  "bab": "judul",
+  "jenis": "umum",
+  "nama": "Panjang judul",
+  "tipe": "hitung",
+  "hitung": "jumlahKataJudul",
+  "target": "10-20",
+  "kurang": "Judul sebaiknya 10 sampai 20 kata. Judul yang terlalu pendek sering belum menjelaskan variabel atau objek, sedangkan judul yang terlalu panjang sulit dipahami.",
+  "wa": false
+ },
+ {
+  "id": "J2",
+  "bab": "judul",
+  "jenis": "umum",
+  "nama": "Ada variabel atau fokus utama",
+  "tipe": "ada",
+  "pola": "(pengaruh|hubungan|analisis|peran|strategi|faktor|model|efektivitas|persepsi|perilaku|kinerja|kepuasan|minat|niat|kualitas|proses|pengalaman|makna|dampak|tingkat|penerapan)",
+  "kurang": "Judul belum menunjukkan fokus utama. Tentukan variabel atau objek yang akan diteliti, lalu tuliskan di judul.",
+  "wa": false
+ },
+ {
+  "id": "J3",
+  "bab": "judul",
+  "jenis": "umum",
+  "nama": "Ada objek atau lokasi",
+  "tipe": "ada",
+  "pola": "(\\bdi\\b|\\bpada\\b|siswa|mahasiswa|umkm|perusahaan|karyawan|guru|sekolah|kabupaten|kota|provinsi|pasien|konsumen|pelanggan|desa|kecamatan|bank|instansi|daerah)",
+  "kurang": "Judul belum menyebut objek atau lokasi penelitian. Tambahkan siapa atau apa yang diteliti, dan di mana.",
+  "wa": false
+ },
+ {
+  "id": "J4",
+  "bab": "judul",
+  "jenis": "umum",
+  "nama": "Ada periode (untuk data sekunder)",
+  "tipe": "ada",
+  "pola": "(19|20)\\d{2}",
+  "opsional": true,
+  "kurang": "Jika memakai data sekunder, sebaiknya cantumkan periode penelitian, misalnya 2019 sampai 2024.",
+  "wa": false
+ },
+ {
+  "id": "J5",
+  "bab": "judul",
+  "jenis": "umum",
+  "nama": "Tidak berbentuk pertanyaan",
+  "tipe": "tidakada",
+  "pola": "\\?",
+  "kurang": "Judul sebaiknya berbentuk pernyataan, bukan pertanyaan. Pertanyaan penelitian ditulis di rumusan masalah.",
+  "wa": false
+ },
+ {
+  "id": "J6",
+  "bab": "judul",
+  "jenis": "umum",
+  "nama": "Judul dan rumusan masalah sejalan",
+  "tipe": "manual",
+  "kurang": "Bagian ini perlu dinilai langsung dari tulisan Anda. Konsultasikan ke WA.",
+  "wa": true,
+  "tips": "Pastikan variabel atau objek di judul muncul juga di rumusan masalah. Jika tidak, salah satunya perlu disesuaikan."
+ },
+ {
+  "id": "J7",
+  "bab": "judul",
+  "jenis": "kuantitatif",
+  "nama": "Judul memuat variabel yang bisa diukur",
+  "tipe": "manual",
+  "kurang": "Bagian ini perlu dinilai langsung dari tulisan Anda. Konsultasikan ke WA.",
+  "wa": true,
+  "tips": "Setiap variabel di judul harus bisa diukur dengan indikator. Jika sulit diukur, persempit variabelnya."
+ },
+ {
+  "id": "J8",
+  "bab": "judul",
+  "jenis": "kualitatif",
+  "nama": "Judul sesuai pendekatan kualitatif",
+  "tipe": "ada",
+  "pola": "(strategi|pengalaman|persepsi|makna|proses|peran|fenomena|eksplorasi|memahami)",
+  "kurang": "Untuk penelitian kualitatif, judul sebaiknya menekankan fenomena, makna, pengalaman, atau proses, bukan hubungan antarvariabel.",
+  "wa": false
+ },
+ {
+  "id": "B1_1",
+  "bab": "bab1",
+  "jenis": "umum",
+  "nama": "Ada bagian latar belakang",
+  "tipe": "ada",
+  "pola": "latar belakang",
+  "kurang": "Bagian latar belakang belum ditemukan. Mulai dengan fenomena, data pendukung, dan masalah yang ingin diatasi.",
+  "wa": false
+ },
+ {
+  "id": "B1_2",
+  "bab": "bab1",
+  "jenis": "umum",
+  "nama": "Latar belakang memuat data pendukung",
+  "tipe": "ada",
+  "pola": "(\\(\\s*(19|20)\\d{2}\\s*\\)|\\bbps\\b|persen|%|\\d+[.,]?\\d*\\s*(orang|juta|ribu|rupiah))",
+  "kurang": "Latar belakang perlu data pendukung dari sumber resmi atau jurnal, misalnya data BPS, laporan instansi, atau hasil penelitian terdahulu, agar masalahnya terlihat nyata.",
+  "wa": false
+ },
+ {
+  "id": "B1_3",
+  "bab": "bab1",
+  "jenis": "umum",
+  "nama": "Ada kesenjangan atau alasan penelitian",
+  "tipe": "ada",
+  "pola": "(namun|akan tetapi|belum|masih sedikit|kesenjangan|celah|research gap|gap)",
+  "kurang": "Belum terlihat kesenjangan. Jelaskan apa yang belum diketahui atau belum diteliti, dan mengapa penelitian Anda penting untuk mengisinya.",
+  "wa": false
+ },
+ {
+  "id": "B1_4",
+  "bab": "bab1",
+  "jenis": "umum",
+  "nama": "Ada rumusan masalah",
+  "tipe": "ada",
+  "pola": "rumusan masalah",
+  "kurang": "Rumusan masalah belum ada. Tulis sebagai pertanyaan penelitian yang bisa dijawab dengan data.",
+  "wa": false
+ },
+ {
+  "id": "B1_5",
+  "bab": "bab1",
+  "jenis": "umum",
+  "nama": "Jumlah rumusan dan tujuan sama",
+  "tipe": "hitung",
+  "hitung": "sejajarRumusanTujuan",
+  "kurang": "Jumlah tujuan penelitian tidak sama dengan jumlah rumusan masalah. Setiap rumusan sebaiknya memiliki satu tujuan yang sejalan.",
+  "wa": false
+ },
+ {
+  "id": "B1_6",
+  "bab": "bab1",
+  "jenis": "umum",
+  "nama": "Ada tujuan penelitian",
+  "tipe": "ada",
+  "pola": "tujuan penelitian",
+  "kurang": "Tujuan penelitian belum ditemukan. Tulis tujuan yang sejalan dengan setiap rumusan masalah.",
+  "wa": false
+ },
+ {
+  "id": "B1_7",
+  "bab": "bab1",
+  "jenis": "umum",
+  "nama": "Manfaat teoretis dan praktis",
+  "tipe": "ada",
+  "pola": "manfaat[\\s\\S]*(teoretis|teoritis)[\\s\\S]*praktis",
+  "kurang": "Manfaat penelitian sebaiknya dibagi menjadi manfaat teoretis dan manfaat praktis.",
+  "wa": false
+ },
+ {
+  "id": "B1_8",
+  "bab": "bab1",
+  "jenis": "umum",
+  "nama": "Ada batasan ruang lingkup",
+  "tipe": "ada",
+  "pola": "(batasan|ruang lingkup)",
+  "kurang": "Batasan ruang lingkup belum ditulis. Batasan membantu penguji memahami cakupan penelitian.",
+  "wa": false
+ },
+ {
+  "id": "B1_9",
+  "bab": "bab1",
+  "jenis": "umum",
+  "nama": "Ada sistematika penulisan",
+  "tipe": "ada",
+  "pola": "sistematika",
+  "opsional": true,
+  "kurang": "Sistematika penulisan belum ada. Periksa pedoman kampus, karena sebagian kampus mewajibkannya.",
+  "wa": false
+ },
+ {
+  "id": "B1_10",
+  "bab": "bab1",
+  "jenis": "umum",
+  "nama": "Istilah utama didefinisikan",
+  "tipe": "ada",
+  "pola": "(adalah|didefinisikan|yaitu)",
+  "kurang": "Istilah utama sebaiknya didefinisikan agar tidak multitafsir.",
+  "wa": false
+ },
+ {
+  "id": "B2_1",
+  "bab": "bab2",
+  "jenis": "umum",
+  "nama": "Ada landasan teori atau tinjauan pustaka",
+  "tipe": "ada",
+  "pola": "(landasan teori|tinjauan pustaka|kajian teori|kajian pustaka)",
+  "kurang": "Bab 2 belum memiliki bagian landasan teori atau tinjauan pustaka.",
+  "wa": false
+ },
+ {
+  "id": "B2_2",
+  "bab": "bab2",
+  "jenis": "umum",
+  "nama": "Jumlah sumber cukup",
+  "tipe": "hitung",
+  "hitung": "jumlahSitasi",
+  "target": ">=15",
+  "kurang": "Jumlah sumber masih sedikit. Skripsi biasanya membutuhkan minimal 15 sumber, sedangkan tesis lebih banyak. Tambahkan referensi yang relevan dengan variabel penelitian.",
+  "wa": false
+ },
+ {
+  "id": "B2_3",
+  "bab": "bab2",
+  "jenis": "umum",
+  "nama": "Sumber terbaru (5 tahun terakhir)",
+  "tipe": "hitung",
+  "hitung": "persenSitasiBaru",
+  "target": ">=50",
+  "kurang": "Sebagian besar sumber sudah lama. Cari penelitian 5 tahun terakhir agar teori dan temuannya masih relevan.",
+  "wa": false
+ },
+ {
+  "id": "B2_4",
+  "bab": "bab2",
+  "jenis": "umum",
+  "nama": "Sumber dari jurnal ilmiah",
+  "tipe": "hitung",
+  "hitung": "persenEntriJurnal",
+  "target": ">=60",
+  "kurang": "Sumber dari jurnal ilmiah masih sedikit. Jurnal lebih kuat dibanding buku populer atau artikel website.",
+  "wa": false
+ },
+ {
+  "id": "B2_5",
+  "bab": "bab2",
+  "jenis": "umum",
+  "nama": "Setiap variabel dibahas tersendiri",
+  "tipe": "manual",
+  "kurang": "Bagian ini perlu dinilai langsung dari tulisan Anda. Konsultasikan ke WA.",
+  "wa": true,
+  "tips": "Setiap variabel utama sebaiknya punya subbab sendiri yang berisi definisi, dimensi, dan teori pendukung."
+ },
+ {
+  "id": "B2_6",
+  "bab": "bab2",
+  "jenis": "umum",
+  "nama": "Ada penelitian terdahulu",
+  "tipe": "ada",
+  "pola": "(penelitian terdahulu|penelitian sebelumnya|studi terdahulu)",
+  "kurang": "Penelitian terdahulu belum ada. Bagian ini penting untuk menunjukkan kesenjangan penelitian Anda.",
+  "wa": false
+ },
+ {
+  "id": "B2_7",
+  "bab": "bab2",
+  "jenis": "umum",
+  "nama": "Ada kerangka pemikiran",
+  "tipe": "ada",
+  "pola": "kerangka (pemikiran|konseptual|teoretis|berpikir)",
+  "kurang": "Kerangka pemikiran belum ada. Kerangka ini menjelaskan hubungan antarvariabel, biasanya dalam bentuk diagram dan penjelasan.",
+  "wa": false
+ },
+ {
+  "id": "B2_8",
+  "bab": "bab2",
+  "jenis": "kuantitatif",
+  "nama": "Ada hipotesis",
+  "tipe": "ada",
+  "pola": "(hipotesis|\\bh1\\b|\\bh0\\b|\\bha\\b)",
+  "kurang": "Hipotesis belum dirumuskan. Tulis H0 dan H1 untuk setiap hubungan yang akan diuji.",
+  "wa": false
+ },
+ {
+  "id": "B2_9",
+  "bab": "bab2",
+  "jenis": "umum",
+  "nama": "Semua kutipan memakai tahun",
+  "tipe": "hitung",
+  "hitung": "kutipanTanpaTahun",
+  "target": "0",
+  "kurang": "Ada kutipan tanpa tahun terbit. Lengkapi setiap kutipan dengan nama dan tahun.",
+  "wa": false
+ },
+ {
+  "id": "B2_10",
+  "bab": "bab2",
+  "jenis": "umum",
+  "nama": "Setiap kutipan ada di daftar pustaka",
+  "tipe": "hitung",
+  "hitung": "sitasiTanpaDaftar",
+  "target": "0",
+  "kurang": "Ada kutipan di teks yang tidak ditemukan di daftar pustaka. Periksa ejaan nama atau tahunnya, atau tambahkan sumbernya.",
+  "wa": false
+ },
+ {
+  "id": "B3_1",
+  "bab": "bab3",
+  "jenis": "umum",
+  "nama": "Ada jenis dan pendekatan penelitian",
+  "tipe": "ada",
+  "pola": "(jenis penelitian|pendekatan penelitian|metode penelitian|desain penelitian)",
+  "kurang": "Jenis dan pendekatan penelitian belum disebut. Jelaskan apakah penelitian ini kuantitatif, kualitatif, atau campuran, dan mengapa.",
+  "wa": false
+ },
+ {
+  "id": "B3_2",
+  "bab": "bab3",
+  "jenis": "umum",
+  "nama": "Ada lokasi dan waktu penelitian",
+  "tipe": "ada",
+  "pola": "(lokasi penelitian|waktu penelitian|tempat dan waktu|waktu dan tempat)",
+  "kurang": "Lokasi dan waktu penelitian belum dijelaskan. Sebutkan tempat, periode pengumpulan data, dan alasan pemilihannya.",
+  "wa": false
+ },
+ {
+  "id": "B3_3",
+  "bab": "bab3",
+  "jenis": "kuantitatif",
+  "nama": "Populasi dan sampel dijelaskan",
+  "tipe": "ada",
+  "pola": "populasi[\\s\\S]*sampel",
+  "kurang": "Populasi dan sampel belum dijelaskan. Sebutkan jumlah populasi, teknik pengambilan sampel, dan jumlah sampelnya beserta alasannya.",
+  "wa": false
+ },
+ {
+  "id": "B3_4",
+  "bab": "bab3",
+  "jenis": "kualitatif",
+  "nama": "Informan dan kriterianya",
+  "tipe": "ada",
+  "pola": "(informan|partisipan|subjek penelitian)[\\s\\S]*(purposive|kriteria|jumlah)",
+  "kurang": "Informan penelitian belum dijelaskan. Sebutkan kriteria, jumlah, dan teknik pemilihannya.",
+  "wa": false
+ },
+ {
+  "id": "B3_5",
+  "bab": "bab3",
+  "jenis": "umum",
+  "nama": "Definisi operasional variabel",
+  "tipe": "ada",
+  "pola": "(definisi operasional|variabel penelitian|indikator)",
+  "kurang": "Definisi operasional dan indikator variabel belum ada. Bagian ini menjadi dasar penyusunan instrumen.",
+  "wa": false
+ },
+ {
+  "id": "B3_6",
+  "bab": "bab3",
+  "jenis": "umum",
+  "nama": "Teknik pengumpulan data disebut",
+  "tipe": "ada",
+  "pola": "(kuesioner|angket|wawancara|observasi|dokumentasi|teknik pengumpulan data)",
+  "kurang": "Teknik pengumpulan data belum disebut. Jelaskan apakah memakai kuesioner, wawancara, observasi, atau dokumentasi.",
+  "wa": false
+ },
+ {
+  "id": "B3_7",
+  "bab": "bab3",
+  "jenis": "kuantitatif",
+  "nama": "Uji validitas dan reliabilitas",
+  "tipe": "ada",
+  "pola": "validitas[\\s\\S]*reliabilitas|reliabilitas[\\s\\S]*validitas",
+  "kurang": "Uji validitas dan reliabilitas belum disebut. Cantumkan teknik uji, jumlah responden uji coba, dan batas nilai yang dipakai, misalnya Cronbach alpha.",
+  "wa": false
+ },
+ {
+  "id": "B3_8",
+  "bab": "bab3",
+  "jenis": "umum",
+  "nama": "Teknik analisis data disebut",
+  "tipe": "ada",
+  "pola": "(teknik analisis data|analisis data)[\\s\\S]*(regresi|uji t|uji f|korelasi|reduksi|miles|huberman|deskriptif|spss|smartpls|nvivo)",
+  "kurang": "Teknik analisis data belum jelas. Sebutkan nama uji atau pendekatan analisis yang dipakai dan alasannya.",
+  "wa": false
+ },
+ {
+  "id": "B3_9",
+  "bab": "bab3",
+  "jenis": "kualitatif",
+  "nama": "Keabsahan data kualitatif",
+  "tipe": "ada",
+  "pola": "(triangulasi|kredibilitas|member check|keabsahan)",
+  "kurang": "Keabsahan data kualitatif belum dijelaskan. Gunakan triangulasi, member check, atau teknik lain yang sesuai.",
+  "wa": false
+ },
+ {
+  "id": "B3_10",
+  "bab": "bab3",
+  "jenis": "umum",
+  "nama": "Etika penelitian disebut",
+  "tipe": "ada",
+  "pola": "(persetujuan|kerahasiaan|etika penelitian|informed consent)",
+  "kurang": "Etika penelitian belum disebut, misalnya persetujuan responden dan kerahasiaan data.",
+  "wa": false
+ },
+ {
+  "id": "B4_1",
+  "bab": "bab4",
+  "jenis": "umum",
+  "nama": "Ada deskripsi responden atau partisipan",
+  "tipe": "ada",
+  "pola": "(karakteristik responden|deskripsi responden|gambaran umum|karakteristik partisipan|profil responden)",
+  "kurang": "Deskripsi responden belum ada. Tampilkan karakteristik seperti usia, jenis kelamin, dan pendidikan dalam tabel.",
+  "wa": false
+ },
+ {
+  "id": "B4_2",
+  "bab": "bab4",
+  "jenis": "umum",
+  "nama": "Ada tabel atau gambar",
+  "tipe": "ada",
+  "pola": "(tabel\\s*\\d|gambar\\s*\\d)",
+  "kurang": "Belum ada tabel atau gambar. Sajikan data dalam tabel agar mudah dibaca dan diperiksa.",
+  "wa": false
+ },
+ {
+  "id": "B4_3",
+  "bab": "bab4",
+  "jenis": "kuantitatif",
+  "nama": "Ada uji asumsi klasik atau prasyarat",
+  "tipe": "ada",
+  "pola": "(normalitas|multikolinearitas|heteroskedastisitas|autokorelasi|linearitas)",
+  "kurang": "Uji asumsi belum ditampilkan. Sesuaikan dengan teknik analisis yang dipakai, misalnya normalitas dan multikolinearitas untuk regresi.",
+  "wa": false
+ },
+ {
+  "id": "B4_4",
+  "bab": "bab4",
+  "jenis": "kuantitatif",
+  "nama": "Hasil uji hipotesis ditampilkan",
+  "tipe": "ada",
+  "pola": "(signifikan|nilai p|sig\\.|t hitung|f hitung|koefisien|beta)",
+  "kurang": "Hasil uji hipotesis belum ditampilkan. Tulis nilai uji, nilai signifikansi, dan keputusan untuk setiap hipotesis.",
+  "wa": false
+ },
+ {
+  "id": "B4_5",
+  "bab": "bab4",
+  "jenis": "umum",
+  "nama": "Hasil dikaitkan dengan rumusan masalah",
+  "tipe": "ada",
+  "pola": "(rumusan masalah (pertama|kedua|ketiga|keempat|1|2|3|4)|rumusan (1|2|3|4))",
+  "kurang": "Hasil belum dikaitkan dengan setiap rumusan masalah. Buat subbab per rumusan agar penguji mudah mengikutinya.",
+  "wa": false
+ },
+ {
+  "id": "B4_6",
+  "bab": "bab4",
+  "jenis": "umum",
+  "nama": "Ada pembahasan",
+  "tipe": "ada",
+  "pola": "pembahasan",
+  "kurang": "Pembahasan belum ada. Hasil perlu dibandingkan dengan teori dan penelitian terdahulu.",
+  "wa": false
+ },
+ {
+  "id": "B4_7",
+  "bab": "bab4",
+  "jenis": "umum",
+  "nama": "Pembahasan membandingkan dengan penelitian terdahulu",
+  "tipe": "ada",
+  "pola": "(sejalan dengan|berbeda dengan|konsisten dengan|bertentangan dengan|penelitian sebelumnya|penelitian terdahulu)",
+  "kurang": "Pembahasan belum membandingkan hasil dengan penelitian terdahulu. Jelaskan persamaan dan perbedaannya, serta alasannya.",
+  "wa": false
+ },
+ {
+  "id": "B4_8",
+  "bab": "bab4",
+  "jenis": "kualitatif",
+  "nama": "Temuan didukung kutipan informan",
+  "tipe": "ada",
+  "pola": "(tema|kategori|kutipan|narasumber|informan [a-z0-9]+ menyatakan)",
+  "kurang": "Temuan kualitatif belum didukung kutipan dari informan. Tampilkan tema dan kutipan yang relevan.",
+  "wa": false
+ },
+ {
+  "id": "B4_9",
+  "bab": "bab4",
+  "jenis": "umum",
+  "nama": "Angka konsisten di seluruh bab",
+  "tipe": "manual",
+  "kurang": "Bagian ini perlu dinilai langsung dari tulisan Anda. Konsultasikan ke WA.",
+  "wa": true,
+  "tips": "Cocokkan angka di tabel dengan teks, dan pastikan jumlah responden sama di semua bab."
+ },
+ {
+  "id": "B5_1",
+  "bab": "bab5",
+  "jenis": "umum",
+  "nama": "Ada kesimpulan",
+  "tipe": "ada",
+  "pola": "kesimpulan",
+  "kurang": "Bagian kesimpulan belum ada.",
+  "wa": false
+ },
+ {
+  "id": "B5_2",
+  "bab": "bab5",
+  "jenis": "umum",
+  "nama": "Kesimpulan menjawab setiap rumusan masalah",
+  "tipe": "hitung",
+  "hitung": "kesimpulanPerRumusan",
+  "kurang": "Kesimpulan belum menjawab setiap rumusan masalah. Tulis satu kesimpulan untuk setiap rumusan, sesuai urutannya.",
+  "wa": false
+ },
+ {
+  "id": "B5_3",
+  "bab": "bab5",
+  "jenis": "umum",
+  "nama": "Ada saran",
+  "tipe": "ada",
+  "pola": "saran",
+  "kurang": "Saran belum ada. Tulis saran untuk pihak praktis dan untuk penelitian selanjutnya.",
+  "wa": false
+ },
+ {
+  "id": "B5_4",
+  "bab": "bab5",
+  "jenis": "umum",
+  "nama": "Saran dibagi praktis dan akademis",
+  "tipe": "ada",
+  "pola": "(praktis[\\s\\S]*(akademis|penelitian selanjutnya|peneliti selanjutnya)|saran bagi)",
+  "kurang": "Saran sebaiknya dibagi menjadi saran praktis untuk pihak terkait dan saran akademis untuk penelitian berikutnya.",
+  "wa": false
+ },
+ {
+  "id": "B5_5",
+  "bab": "bab5",
+  "jenis": "umum",
+  "nama": "Ada keterbatasan penelitian",
+  "tipe": "ada",
+  "pola": "keterbatasan",
+  "kurang": "Keterbatasan penelitian belum ditulis. Bagian ini sering ditanyakan penguji.",
+  "wa": false
+ },
+ {
+  "id": "B5_6",
+  "bab": "bab5",
+  "jenis": "umum",
+  "nama": "Ada implikasi",
+  "tipe": "ada",
+  "pola": "implikasi",
+  "kurang": "Implikasi teoretis dan praktis belum ditulis.",
+  "wa": false
+ },
+ {
+  "id": "B5_7",
+  "bab": "bab5",
+  "jenis": "umum",
+  "nama": "Kesimpulan tidak memuat data baru",
+  "tipe": "manual",
+  "kurang": "Bagian ini perlu dinilai langsung dari tulisan Anda. Konsultasikan ke WA.",
+  "wa": true,
+  "tips": "Kesimpulan hanya merangkum hasil yang sudah dibahas. Jika ada data baru, pindahkan ke Bab 4."
+ },
+ {
+  "id": "B5_8",
+  "bab": "bab5",
+  "jenis": "umum",
+  "nama": "Kesimpulan sesuai dengan hasil",
+  "tipe": "manual",
+  "kurang": "Bagian ini perlu dinilai langsung dari tulisan Anda. Konsultasikan ke WA.",
+  "wa": true,
+  "tips": "Pastikan setiap kalimat kesimpulan bisa ditelusuri ke hasil di Bab 4."
+ },
+ {
+  "id": "U1",
+  "bab": "umum",
+  "jenis": "umum",
+  "nama": "Abstrak 150 sampai 250 kata",
+  "tipe": "hitung",
+  "hitung": "jumlahKataAbstrak",
+  "target": "150-250",
+  "kurang": "Panjang abstrak sebaiknya 150 sampai 250 kata. Abstrak memuat latar, tujuan, metode, hasil, dan kesimpulan singkat.",
+  "wa": false
+ },
+ {
+  "id": "U2",
+  "bab": "umum",
+  "jenis": "umum",
+  "nama": "Ada kata kunci 3 sampai 5",
+  "tipe": "ada",
+  "pola": "kata kunci",
+  "kurang": "Kata kunci belum ada. Tulis 3 sampai 5 kata kunci di bawah abstrak.",
+  "wa": false
+ },
+ {
+  "id": "U3",
+  "bab": "umum",
+  "jenis": "umum",
+  "nama": "Ada daftar pustaka",
+  "tipe": "ada",
+  "pola": "daftar pustaka",
+  "kurang": "Daftar pustaka belum ditemukan.",
+  "wa": false
+ },
+ {
+  "id": "U4",
+  "bab": "umum",
+  "jenis": "umum",
+  "nama": "Daftar pustaka urut abjad",
+  "tipe": "hitung",
+  "hitung": "urutAbjadDaftar",
+  "kurang": "Urutan daftar pustaka belum sesuai abjad berdasarkan nama penulis.",
+  "wa": false
+ },
+ {
+  "id": "U5",
+  "bab": "umum",
+  "jenis": "umum",
+  "nama": "Format kutipan konsisten",
+  "tipe": "manual",
+  "kurang": "Bagian ini perlu dinilai langsung dari tulisan Anda. Konsultasikan ke WA.",
+  "wa": true,
+  "tips": "Pastikan format kutipan dan daftar pustaka sama dengan pedoman kampus, misalnya APA 7."
+ }
+];
+const KONSULTASI_BANK=[
+ {
+  "bab": "judul",
+  "no": 1,
+  "tanya": "Bagaimana cara menentukan judul yang tepat?",
+  "kata": [
+   "judul",
+   "menentukan",
+   "memilih"
+  ],
+  "jawab": "Mulai dari masalah yang ingin dijawab, lalu tentukan variabel atau objek, lokasi, dan periode. Pastikan judul bisa diuji dengan data yang bisa Anda kumpulkan.",
+  "langkah": "Tulis tiga kandidat judul, uji masing-masing dengan rumusan masalah, lalu pilih yang paling jelas dan paling mungkin dikerjakan.",
+  "wa": false
+ },
+ {
+  "bab": "judul",
+  "no": 2,
+  "tanya": "Judul saya terlalu luas, bagaimana mempersempitnya?",
+  "kata": [
+   "luas",
+   "sempit",
+   "terlalu"
+  ],
+  "jawab": "Batasi objek, misalnya satu sektor atau satu kota, atau batasi periode atau kelompok responden. Hindari menambah variabel baru.",
+  "langkah": "Tulis batasan dalam satu kalimat, lalu cek apakah judul baru masih menjawab masalah yang sama.",
+  "wa": false
+ },
+ {
+  "bab": "judul",
+  "no": 3,
+  "tanya": "Apakah judul harus memakai kata pengaruh?",
+  "kata": [
+   "pengaruh",
+   "hubungan"
+  ],
+  "jawab": "Tidak wajib. Kata pengaruh cocok untuk penelitian yang menguji hubungan antarvariabel. Untuk penelitian deskriptif atau kualitatif, gunakan kata seperti analisis, strategi, persepsi, atau pengalaman.",
+  "langkah": "Sesuaikan kata kunci judul dengan jenis penelitian yang Anda pilih.",
+  "wa": false
+ },
+ {
+  "bab": "judul",
+  "no": 4,
+  "tanya": "Dosen meminta judul saya diganti, apa yang harus dilakukan?",
+  "kata": [
+   "ganti",
+   "diganti",
+   "revisi",
+   "dosen"
+  ],
+  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: konsultasi 30 menit mulai Rp 50.000, satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
+  "langkah": "Siapkan bagian yang dipertanyakan dan catatan dari dosen, lalu kirim ke WhatsApp.",
+  "wa": true
+ },
+ {
+  "bab": "judul",
+  "no": 5,
+  "tanya": "Apakah judul boleh memakai singkatan?",
+  "kata": [
+   "singkatan",
+   "umkm",
+   "akronim"
+  ],
+  "jawab": "Sebaiknya ditulis lengkap. Jika terpaksa, jelaskan singkatannya di Bab 1.",
+  "langkah": "Tulis kepanjangan singkatan saat pertama kali muncul di Bab 1.",
+  "wa": false
+ },
+ {
+  "bab": "judul",
+  "no": 6,
+  "tanya": "Apakah judul harus menyebut lokasi?",
+  "kata": [
+   "lokasi",
+   "tempat",
+   "wilayah"
+  ],
+  "jawab": "Sebaiknya disebut jika penelitian terbatas pada wilayah tertentu. Jika tidak, cukup sebut objek dan periode.",
+  "langkah": "Tentukan apakah lokasi menjadi bagian dari batasan penelitian.",
+  "wa": false
+ },
+ {
+  "bab": "judul",
+  "no": 7,
+  "tanya": "Bagaimana judul untuk penelitian kualitatif?",
+  "kata": [
+   "kualitatif",
+   "fenomena",
+   "makna"
+  ],
+  "jawab": "Fokus pada fenomena, makna, peran, atau pengalaman, bukan hubungan antarvariabel.",
+  "langkah": "Pilih kata inti yang menggambarkan fenomena yang ingin dipahami.",
+  "wa": false
+ },
+ {
+  "bab": "judul",
+  "no": 8,
+  "tanya": "Apakah judul boleh berbentuk pertanyaan?",
+  "kata": [
+   "pertanyaan",
+   "tanda tanya"
+  ],
+  "jawab": "Umumnya tidak. Judul berbentuk pernyataan, dan pertanyaan penelitian ditulis di rumusan masalah.",
+  "langkah": "Ubah kalimat tanya menjadi pernyataan yang memuat variabel atau objek.",
+  "wa": false
+ },
+ {
+  "bab": "bab1",
+  "no": 1,
+  "tanya": "Bagaimana menulis latar belakang yang kuat?",
+  "kata": [
+   "latar belakang",
+   "menulis"
+  ],
+  "jawab": "Mulai dari fenomena umum, persempit ke masalah khusus, dukung dengan data dari sumber resmi atau jurnal, lalu tutup dengan kesenjangan penelitian.",
+  "langkah": "Susun tiga paragraf: umum, khusus, dan kesenjangan.",
+  "wa": false
+ },
+ {
+  "bab": "bab1",
+  "no": 2,
+  "tanya": "Data apa yang bisa dipakai di latar belakang?",
+  "kata": [
+   "data",
+   "bps",
+   "sumber"
+  ],
+  "jawab": "Data BPS, laporan resmi kementerian, data perusahaan atau instansi, dan hasil penelitian sebelumnya. Sebutkan tahun dan sumbernya.",
+  "langkah": "Pilih dua sampai tiga data yang paling kuat, lalu tulis sumbernya dengan lengkap.",
+  "wa": false
+ },
+ {
+  "bab": "bab1",
+  "no": 3,
+  "tanya": "Apa beda masalah penelitian dan rumusan masalah?",
+  "kata": [
+   "masalah",
+   "rumusan"
+  ],
+  "jawab": "Masalah penelitian adalah kondisi yang mendorong penelitian. Rumusan masalah adalah pertanyaan spesifik yang akan dijawab penelitian.",
+  "langkah": "Tulis masalah dalam satu paragraf, lalu ubah bagian pentingnya menjadi pertanyaan.",
+  "wa": false
+ },
+ {
+  "bab": "bab1",
+  "no": 4,
+  "tanya": "Bagaimana membuat rumusan masalah yang bisa dijawab data?",
+  "kata": [
+   "rumusan masalah",
+   "rumusan"
+  ],
+  "jawab": "Tulis sebagai pertanyaan yang memuat variabel atau objek, bisa dijawab dengan data, dan tidak terlalu luas.",
+  "langkah": "Periksa setiap rumusan: apakah ada data yang bisa menjawabnya? Jika tidak, persempit.",
+  "wa": false
+ },
+ {
+  "bab": "bab1",
+  "no": 5,
+  "tanya": "Apa beda tujuan dan manfaat penelitian?",
+  "kata": [
+   "tujuan",
+   "manfaat"
+  ],
+  "jawab": "Tujuan menyatakan apa yang akan dicapai. Manfaat menjelaskan kegunaannya, dibagi menjadi manfaat teoretis dan praktis.",
+  "langkah": "Tulis satu tujuan untuk setiap rumusan, lalu tulis manfaat untuk teori dan untuk praktik.",
+  "wa": false
+ },
+ {
+  "bab": "bab1",
+  "no": 6,
+  "tanya": "Berapa jumlah rumusan masalah yang ideal?",
+  "kata": [
+   "jumlah",
+   "rumusan"
+  ],
+  "jawab": "Biasanya dua sampai empat. Setiap rumusan sebaiknya memiliki satu tujuan yang sejalan.",
+  "langkah": "Hitung rumusan dan tujuan Anda, lalu pastikan jumlahnya sama.",
+  "wa": false
+ },
+ {
+  "bab": "bab1",
+  "no": 7,
+  "tanya": "Apa yang harus ditulis di batasan penelitian?",
+  "kata": [
+   "batasan",
+   "ruang lingkup"
+  ],
+  "jawab": "Cakupan objek, lokasi, periode, variabel yang diteliti, dan hal yang sengaja tidak diteliti.",
+  "langkah": "Tulis batasan dalam bentuk daftar pendek, lalu cocokkan dengan judul dan rumusan masalah.",
+  "wa": false
+ },
+ {
+  "bab": "bab1",
+  "no": 8,
+  "tanya": "Apakah sistematika penulisan wajib?",
+  "kata": [
+   "sistematika",
+   "pedoman"
+  ],
+  "jawab": "Periksa pedoman kampus. Jika wajib, tulis ringkas isi setiap bab.",
+  "langkah": "Tanyakan kepada dosen atau baca pedoman penulisan kampus.",
+  "wa": false
+ },
+ {
+  "bab": "bab1",
+  "no": 9,
+  "tanya": "Bagaimana menangani istilah yang bisa ditafsirkan berbeda?",
+  "kata": [
+   "istilah",
+   "definisi",
+   "multitafsir"
+  ],
+  "jawab": "Definisikan di Bab 1 atau Bab 2, dan gunakan istilah yang sama di seluruh bab.",
+  "langkah": "Buat daftar istilah utama, lalu cek konsistensinya di setiap bab.",
+  "wa": false
+ },
+ {
+  "bab": "bab1",
+  "no": 10,
+  "tanya": "Dosen bilang latar belakang saya belum menunjukkan masalah, apa artinya?",
+  "kata": [
+   "latar belakang",
+   "masalah",
+   "dosen"
+  ],
+  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: konsultasi 30 menit mulai Rp 50.000, satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
+  "langkah": "Siapkan bagian yang dipertanyakan dan catatan dari dosen, lalu kirim ke WhatsApp.",
+  "wa": true
+ },
+ {
+  "bab": "bab2",
+  "no": 1,
+  "tanya": "Bagaimana menyusun landasan teori?",
+  "kata": [
+   "landasan teori",
+   "teori",
+   "menyusun"
+  ],
+  "jawab": "Urutkan dari konsep umum ke konsep khusus sesuai variabel. Setiap variabel sebaiknya punya subbab sendiri.",
+  "langkah": "Buat daftar variabel, lalu tulis teori untuk masing-masing variabel dalam subbab terpisah.",
+  "wa": false
+ },
+ {
+  "bab": "bab2",
+  "no": 2,
+  "tanya": "Berapa banyak sumber yang harus dipakai?",
+  "kata": [
+   "sumber",
+   "jumlah",
+   "referensi"
+  ],
+  "jawab": "Skripsi biasanya minimal 15 sumber, tesis lebih banyak. Sebagian besar sebaiknya dari jurnal ilmiah.",
+  "langkah": "Hitung jumlah sumber dan persentase dari jurnal, lalu tambahkan jika kurang.",
+  "wa": false
+ },
+ {
+  "bab": "bab2",
+  "no": 3,
+  "tanya": "Bagaimana memilih sumber yang kuat?",
+  "kata": [
+   "sumber",
+   "jurnal",
+   "memilih"
+  ],
+  "jawab": "Utamakan jurnal ilmiah yang terindeks, buku akademik, dan prosiding. Hindari artikel website tanpa penulis atau sumber yang tidak jelas.",
+  "langkah": "Periksa penerbit, tahun, dan penulis setiap sumber sebelum dikutip.",
+  "wa": false
+ },
+ {
+  "bab": "bab2",
+  "no": 4,
+  "tanya": "Apa beda tinjauan pustaka dan penelitian terdahulu?",
+  "kata": [
+   "tinjauan pustaka",
+   "penelitian terdahulu"
+  ],
+  "jawab": "Tinjauan pustaka membahas teori dan konsep. Penelitian terdahulu membahas studi yang sudah dilakukan orang lain, termasuk temuan dan perbedaannya.",
+  "langkah": "Pisahkan bagian teori dan bagian penelitian terdahulu menjadi dua subbab.",
+  "wa": false
+ },
+ {
+  "bab": "bab2",
+  "no": 5,
+  "tanya": "Bagaimana menulis penelitian terdahulu agar tidak hanya berupa daftar?",
+  "kata": [
+   "penelitian terdahulu",
+   "tabel"
+  ],
+  "jawab": "Buat tabel dengan kolom penulis, tahun, metode, temuan, dan perbedaan. Akhiri dengan kesenjangan yang ingin diisi.",
+  "langkah": "Isi tabel minimal 5 sampai 10 penelitian, lalu tulis satu paragraf kesimpulan dari tabel itu.",
+  "wa": false
+ },
+ {
+  "bab": "bab2",
+  "no": 6,
+  "tanya": "Apa itu kerangka pemikiran?",
+  "kata": [
+   "kerangka pemikiran",
+   "kerangka"
+  ],
+  "jawab": "Gambaran hubungan antarvariabel, biasanya berupa diagram dan penjelasan singkat. Setiap panah harus didukung teori.",
+  "langkah": "Gambar variabel dan panah hubungannya, lalu tulis penjelasan untuk setiap panah.",
+  "wa": false
+ },
+ {
+  "bab": "bab2",
+  "no": 7,
+  "tanya": "Bagaimana merumuskan hipotesis?",
+  "kata": [
+   "hipotesis",
+   "h0",
+   "h1"
+  ],
+  "jawab": "Tulis H0 dan H1 untuk setiap hubungan yang diuji. Dasar hipotesis harus berasal dari teori dan penelitian terdahulu.",
+  "langkah": "Untuk setiap hubungan, tulis H0 (tidak ada pengaruh) dan H1 (ada pengaruh), lalu beri dasar teorinya.",
+  "wa": false
+ },
+ {
+  "bab": "bab2",
+  "no": 8,
+  "tanya": "Bagaimana menulis kutipan dengan benar?",
+  "kata": [
+   "kutipan",
+   "apa 7",
+   "apa7",
+   "format"
+  ],
+  "jawab": "Ikuti pedoman kampus. Jika APA 7, tulis (Nama, Tahun) di teks, dan pastikan setiap kutipan ada di daftar pustaka.",
+  "langkah": "Cocokkan setiap kutipan di teks dengan daftar pustaka, satu per satu.",
+  "wa": false
+ },
+ {
+  "bab": "bab2",
+  "no": 9,
+  "tanya": "Boleh tidak mengutip dari sumber yang tidak saya baca langsung?",
+  "kata": [
+   "kutipan",
+   "sumber",
+   "membaca"
+  ],
+  "jawab": "Sebaiknya tidak. Baca sumber aslinya. Jika terpaksa, tulis sebagai kutipan dari kutipan sesuai pedoman kampus.",
+  "langkah": "Periksa kembali setiap sumber yang dikutip dan pastikan Anda sudah membacanya.",
+  "wa": false
+ },
+ {
+  "bab": "bab2",
+  "no": 10,
+  "tanya": "Dosen menilai teori saya terlalu umum, bagaimana memperbaikinya?",
+  "kata": [
+   "teori",
+   "umum",
+   "dosen"
+  ],
+  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: konsultasi 30 menit mulai Rp 50.000, satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
+  "langkah": "Siapkan bagian yang dipertanyakan dan catatan dari dosen, lalu kirim ke WhatsApp.",
+  "wa": true
+ },
+ {
+  "bab": "bab3",
+  "no": 1,
+  "tanya": "Bagaimana menentukan jenis dan pendekatan penelitian?",
+  "kata": [
+   "jenis penelitian",
+   "pendekatan",
+   "metode"
+  ],
+  "jawab": "Sesuaikan dengan rumusan masalah. Rumusan yang menguji hubungan memakai kuantitatif, dan rumusan yang memahami makna memakai kualitatif.",
+  "langkah": "Baca ulang rumusan masalah, lalu tentukan kata kerja yang dipakai: menguji atau memahami.",
+  "wa": false
+ },
+ {
+  "bab": "bab3",
+  "no": 2,
+  "tanya": "Bagaimana menentukan populasi dan sampel?",
+  "kata": [
+   "populasi",
+   "sampel"
+  ],
+  "jawab": "Tulis jumlah populasi dan sumbernya, lalu jelaskan teknik sampling dan jumlah sampel beserta alasannya.",
+  "langkah": "Cari jumlah populasi dari sumber resmi, lalu hitung sampel dengan rumus yang sesuai, misalnya Slovin, dan tulis rumusnya.",
+  "wa": false
+ },
+ {
+  "bab": "bab3",
+  "no": 3,
+  "tanya": "Apa yang harus ditulis tentang informan penelitian kualitatif?",
+  "kata": [
+   "informan",
+   "kualitatif",
+   "purposive"
+  ],
+  "jawab": "Kriteria informan, jumlah, dan alasan pemilihannya, misalnya dengan teknik purposive.",
+  "langkah": "Tulis kriteria dalam bentuk daftar, lalu jelaskan mengapa setiap kriteria dipilih.",
+  "wa": false
+ },
+ {
+  "bab": "bab3",
+  "no": 4,
+  "tanya": "Bagaimana menyusun instrumen penelitian?",
+  "kata": [
+   "instrumen",
+   "kuesioner",
+   "indikator"
+  ],
+  "jawab": "Turunkan dari definisi operasional. Setiap indikator sebaiknya punya beberapa butir pertanyaan.",
+  "langkah": "Buat tabel variabel, indikator, dan nomor butir, lalu periksa apakah semua indikator tercakup.",
+  "wa": false
+ },
+ {
+  "bab": "bab3",
+  "no": 5,
+  "tanya": "Bagaimana uji validitas dan reliabilitas dilakukan?",
+  "kata": [
+   "validitas",
+   "reliabilitas",
+   "cronbach"
+  ],
+  "jawab": "Jelaskan teknik uji, jumlah responden uji coba, dan batas nilai yang dipakai, misalnya korelasi item-total dan Cronbach alpha.",
+  "langkah": "Lakukan uji coba pada responden di luar sampel utama, lalu tulis hasil dan batas nilainya.",
+  "wa": false
+ },
+ {
+  "bab": "bab3",
+  "no": 6,
+  "tanya": "Bagaimana memilih teknik analisis data?",
+  "kata": [
+   "analisis data",
+   "teknik analisis",
+   "regresi"
+  ],
+  "jawab": "Sesuaikan dengan tujuan dan jenis data. Regresi untuk pengaruh, uji beda untuk perbandingan, dan reduksi, penyajian, serta kesimpulan untuk data kualitatif.",
+  "langkah": "Hubungkan setiap rumusan masalah dengan satu teknik analisis yang jelas.",
+  "wa": false
+ },
+ {
+  "bab": "bab3",
+  "no": 7,
+  "tanya": "Apa yang perlu ditulis tentang lokasi dan waktu penelitian?",
+  "kata": [
+   "lokasi",
+   "waktu",
+   "penelitian"
+  ],
+  "jawab": "Lokasi yang jelas, alasan pemilihannya, dan periode pengumpulan data.",
+  "langkah": "Tulis tempat, tanggal mulai dan selesai pengumpulan data, serta alasan memilih lokasi itu.",
+  "wa": false
+ },
+ {
+  "bab": "bab3",
+  "no": 8,
+  "tanya": "Bagaimana menjaga keabsahan data kualitatif?",
+  "kata": [
+   "keabsahan",
+   "triangulasi",
+   "kredibilitas"
+  ],
+  "jawab": "Gunakan triangulasi sumber atau teknik, member check, dan catatan proses.",
+  "langkah": "Pilih dua teknik keabsahan, lalu jelaskan bagaimana masing-masing dilakukan.",
+  "wa": false
+ },
+ {
+  "bab": "bab3",
+  "no": 9,
+  "tanya": "Apa saja etika yang harus disebut?",
+  "kata": [
+   "etika",
+   "persetujuan",
+   "kerahasiaan"
+  ],
+  "jawab": "Persetujuan responden, kerahasiaan identitas, dan izin penelitian jika diperlukan.",
+  "langkah": "Tulis satu paragraf etika yang mencakup ketiga hal tersebut.",
+  "wa": false
+ },
+ {
+  "bab": "bab3",
+  "no": 10,
+  "tanya": "Dosen bilang metode saya tidak bisa menjawab rumusan masalah, bagaimana?",
+  "kata": [
+   "metode",
+   "rumusan",
+   "dosen"
+  ],
+  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: konsultasi 30 menit mulai Rp 50.000, satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
+  "langkah": "Siapkan bagian yang dipertanyakan dan catatan dari dosen, lalu kirim ke WhatsApp.",
+  "wa": true
+ },
+ {
+  "bab": "bab4",
+  "no": 1,
+  "tanya": "Bagaimana menyajikan karakteristik responden?",
+  "kata": [
+   "karakteristik",
+   "responden",
+   "deskripsi"
+  ],
+  "jawab": "Gunakan tabel frekuensi dan persentase untuk usia, jenis kelamin, pendidikan, atau karakteristik lain yang relevan.",
+  "langkah": "Buat satu tabel untuk setiap karakteristik utama, lalu tulis satu kalimat ringkasan di bawahnya.",
+  "wa": false
+ },
+ {
+  "bab": "bab4",
+  "no": 2,
+  "tanya": "Bagaimana membaca hasil uji normalitas?",
+  "kata": [
+   "normalitas",
+   "signifikansi",
+   "sig"
+  ],
+  "jawab": "Lihat nilai signifikansi (Sig.). Jika lebih besar dari 0,05, data dianggap normal.",
+  "langkah": "Tulis nilai Sig. beserta keputusannya dalam satu kalimat.",
+  "wa": false
+ },
+ {
+  "bab": "bab4",
+  "no": 3,
+  "tanya": "Apa yang dilakukan jika uji asumsi tidak terpenuhi?",
+  "kata": [
+   "asumsi",
+   "normalitas",
+   "multikolinearitas",
+   "gagal"
+  ],
+  "jawab": "Jelaskan langkah penanganan, misalnya transformasi data atau memakai uji non-parametrik, dan sebutkan dasarnya.",
+  "langkah": "Tulis hasil uji, pilihan penanganan, dan hasil setelah penanganan.",
+  "wa": false
+ },
+ {
+  "bab": "bab4",
+  "no": 4,
+  "tanya": "Bagaimana menafsirkan nilai signifikansi dan koefisien regresi?",
+  "kata": [
+   "signifikansi",
+   "koefisien",
+   "regresi"
+  ],
+  "jawab": "Sig. kurang dari 0,05 berarti pengaruh signifikan. Koefisien menunjukkan arah dan besar pengaruh.",
+  "langkah": "Untuk setiap variabel, tulis arah pengaruh, besar koefisien, dan nilai signifikansinya.",
+  "wa": false
+ },
+ {
+  "bab": "bab4",
+  "no": 5,
+  "tanya": "Bagaimana menulis hasil uji hipotesis?",
+  "kata": [
+   "hipotesis",
+   "hasil uji",
+   "diterima",
+   "ditolak"
+  ],
+  "jawab": "Tulis nilai uji, nilai signifikansi, keputusan (diterima atau ditolak), dan kesimpulannya.",
+  "langkah": "Buat satu paragraf untuk setiap hipotesis dengan urutan: nilai, keputusan, kesimpulan.",
+  "wa": false
+ },
+ {
+  "bab": "bab4",
+  "no": 6,
+  "tanya": "Bagaimana menulis pembahasan yang baik?",
+  "kata": [
+   "pembahasan",
+   "membahas"
+  ],
+  "jawab": "Bandingkan hasil dengan teori dan penelitian terdahulu, lalu jelaskan alasan jika hasil berbeda.",
+  "langkah": "Tulis untuk setiap hasil: apa temuannya, bagaimana dibandingkan, dan mengapa bisa berbeda.",
+  "wa": false
+ },
+ {
+  "bab": "bab4",
+  "no": 7,
+  "tanya": "Bagaimana menyajikan temuan kualitatif?",
+  "kata": [
+   "temuan",
+   "kualitatif",
+   "tema",
+   "kutipan"
+  ],
+  "jawab": "Susun tema, tampilkan kutipan informan, lalu jelaskan maknanya.",
+  "langkah": "Pilih tiga sampai lima tema utama, lalu untuk setiap tema tulis satu kutipan dan penjelasannya.",
+  "wa": false
+ },
+ {
+  "bab": "bab4",
+  "no": 8,
+  "tanya": "Apa yang harus dilakukan jika hasil tidak sesuai hipotesis?",
+  "kata": [
+   "hipotesis",
+   "tidak sesuai",
+   "ditolak"
+  ],
+  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: konsultasi 30 menit mulai Rp 50.000, satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
+  "langkah": "Siapkan bagian yang dipertanyakan dan catatan dari dosen, lalu kirim ke WhatsApp.",
+  "wa": true
+ },
+ {
+  "bab": "bab4",
+  "no": 9,
+  "tanya": "Bagaimana memastikan tabel dan angka konsisten?",
+  "kata": [
+   "tabel",
+   "angka",
+   "konsisten"
+  ],
+  "jawab": "Cocokkan angka di tabel dengan teks, dan pastikan jumlah responden sama di semua bab.",
+  "langkah": "Periksa setiap angka di tabel dan di teks, lalu catat selisih jika ada.",
+  "wa": false
+ },
+ {
+  "bab": "bab4",
+  "no": 10,
+  "tanya": "Bagaimana menjawab setiap rumusan masalah di Bab 4?",
+  "kata": [
+   "rumusan masalah",
+   "bab 4",
+   "hasil"
+  ],
+  "jawab": "Buat subbab per rumusan, lalu tutup setiap subbab dengan jawaban singkat.",
+  "langkah": "Beri judul subbab sesuai rumusan, lalu tulis hasil dan jawaban singkat untuk setiap subbab.",
+  "wa": false
+ },
+ {
+  "bab": "bab5",
+  "no": 1,
+  "tanya": "Bagaimana menulis kesimpulan yang baik?",
+  "kata": [
+   "kesimpulan",
+   "menulis"
+  ],
+  "jawab": "Jawab setiap rumusan masalah dengan satu kesimpulan dalam kalimat yang singkat dan sesuai data.",
+  "langkah": "Tulis kesimpulan untuk setiap rumusan, sesuai urutannya.",
+  "wa": false
+ },
+ {
+  "bab": "bab5",
+  "no": 2,
+  "tanya": "Apakah kesimpulan boleh memuat data baru?",
+  "kata": [
+   "kesimpulan",
+   "data baru"
+  ],
+  "jawab": "Tidak. Kesimpulan hanya merangkum hasil yang sudah dibahas di Bab 4.",
+  "langkah": "Periksa setiap angka di kesimpulan, dan pastikan ada di Bab 4.",
+  "wa": false
+ },
+ {
+  "bab": "bab5",
+  "no": 3,
+  "tanya": "Bagaimana menulis saran yang bisa ditindaklanjuti?",
+  "kata": [
+   "saran",
+   "praktis",
+   "akademis"
+  ],
+  "jawab": "Pisahkan saran praktis untuk pihak terkait dan saran akademis untuk penelitian selanjutnya.",
+  "langkah": "Tulis dua saran praktis dan satu saran akademis, masing-masing dengan alasannya.",
+  "wa": false
+ },
+ {
+  "bab": "bab5",
+  "no": 4,
+  "tanya": "Apa yang ditulis di bagian keterbatasan?",
+  "kata": [
+   "keterbatasan",
+   "batasan"
+  ],
+  "jawab": "Batasan data, sampel, metode, atau waktu, serta dampaknya terhadap hasil.",
+  "langkah": "Tulis dua keterbatasan utama dan jelaskan dampaknya terhadap hasil.",
+  "wa": false
+ },
+ {
+  "bab": "bab5",
+  "no": 5,
+  "tanya": "Bagaimana menulis implikasi penelitian?",
+  "kata": [
+   "implikasi",
+   "teoretis",
+   "praktis"
+  ],
+  "jawab": "Implikasi teoretis untuk pengembangan teori, dan implikasi praktis untuk pelaku usaha, instansi, atau pembuat kebijakan.",
+  "langkah": "Tulis satu implikasi teoretis dan satu implikasi praktis.",
+  "wa": false
+ },
+ {
+  "bab": "bab5",
+  "no": 6,
+  "tanya": "Apakah kesimpulan saya terlalu luas?",
+  "kata": [
+   "kesimpulan",
+   "luas",
+   "generalisasi"
+  ],
+  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: konsultasi 30 menit mulai Rp 50.000, satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
+  "langkah": "Siapkan bagian yang dipertanyakan dan catatan dari dosen, lalu kirim ke WhatsApp.",
+  "wa": true
+ },
+ {
+  "bab": "bab5",
+  "no": 7,
+  "tanya": "Dosen menanyakan apa kontribusi penelitian, bagaimana menjawabnya?",
+  "kata": [
+   "kontribusi",
+   "dosen"
+  ],
+  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: konsultasi 30 menit mulai Rp 50.000, satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
+  "langkah": "Siapkan bagian yang dipertanyakan dan catatan dari dosen, lalu kirim ke WhatsApp.",
+  "wa": true
+ },
+ {
+  "bab": "bab5",
+  "no": 8,
+  "tanya": "Apakah saran harus sama dengan keterbatasan?",
+  "kata": [
+   "saran",
+   "keterbatasan"
+  ],
+  "jawab": "Tidak harus. Keterbatasan menjelaskan kelemahan, sedangkan saran menunjukkan langkah berikutnya.",
+  "langkah": "Untuk setiap keterbatasan, tanyakan: apa langkah berikutnya yang bisa diambil?",
+  "wa": false
+ },
+ {
+  "bab": "bab5",
+  "no": 9,
+  "tanya": "Bagaimana menulis kesimpulan untuk penelitian kualitatif?",
+  "kata": [
+   "kesimpulan",
+   "kualitatif",
+   "makna"
+  ],
+  "jawab": "Fokus pada makna dan tema utama, bukan angka. Hubungkan kembali dengan rumusan masalah.",
+  "langkah": "Tulis tema utama dalam satu kalimat, lalu hubungkan dengan setiap rumusan.",
+  "wa": false
+ },
+ {
+  "bab": "bab5",
+  "no": 10,
+  "tanya": "Bagaimana menyiapkan diri untuk pertanyaan penguji di Bab 5?",
+  "kata": [
+   "penguji",
+   "sidang",
+   "bab 5"
+  ],
+  "jawab": "Latih menjelaskan kesimpulan dalam dua kalimat, lalu sebutkan satu keterbatasan dan satu saran.",
+  "langkah": "Gunakan fitur latihan sidang untuk Bab 5 dan jawab pertanyaannya.",
+  "wa": false
+ },
+ {
+  "bab": "umum",
+  "no": 1,
+  "tanya": "Bagaimana menulis abstrak yang baik?",
+  "kata": [
+   "abstrak"
+  ],
+  "jawab": "150 sampai 250 kata, memuat latar, tujuan, metode, hasil, dan kesimpulan singkat.",
+  "langkah": "Tulis abstrak setelah Bab 5 selesai, agar hasilnya sesuai dengan isi skripsi.",
+  "wa": false
+ },
+ {
+  "bab": "umum",
+  "no": 2,
+  "tanya": "Berapa kata kunci yang dipakai?",
+  "kata": [
+   "kata kunci"
+  ],
+  "jawab": "Tiga sampai lima kata kunci yang sesuai dengan isi penelitian.",
+  "langkah": "Ambil kata kunci dari judul dan variabel utama.",
+  "wa": false
+ },
+ {
+  "bab": "umum",
+  "no": 3,
+  "tanya": "Bagaimana format daftar pustaka yang benar?",
+  "kata": [
+   "daftar pustaka",
+   "format"
+  ],
+  "jawab": "Ikuti pedoman kampus. Jika APA 7, urutkan abjad berdasarkan nama penulis dan gunakan format yang konsisten.",
+  "langkah": "Periksa urutan abjad dan format setiap entri sebelum mengirim naskah.",
+  "wa": false
+ },
+ {
+  "bab": "umum",
+  "no": 4,
+  "tanya": "Apa beda kutipan langsung dan tidak langsung?",
+  "kata": [
+   "kutipan",
+   "langsung",
+   "tidak langsung"
+  ],
+  "jawab": "Kutipan langsung memakai tanda kutip dan nomor halaman. Kutipan tidak langsung ditulis dengan kata-kata sendiri, tetapi tetap menyebut nama dan tahun.",
+  "langkah": "Pilih jenis kutipan sesuai kebutuhan, lalu cek formatnya.",
+  "wa": false
+ },
+ {
+  "bab": "umum",
+  "no": 5,
+  "tanya": "Bagaimana menyiapkan bimbingan agar lebih efektif?",
+  "kata": [
+   "bimbingan",
+   "dosen",
+   "draf"
+  ],
+  "jawab": "Kirim draf dengan pertanyaan yang spesifik, tandai bagian yang belum yakin, dan catat revisi yang disepakati.",
+  "langkah": "Tulis tiga pertanyaan utama sebelum bertemu dosen.",
+  "wa": false
+ },
+ {
+  "bab": "umum",
+  "no": 6,
+  "tanya": "Bagaimana menyusun daftar revisi setelah bimbingan?",
+  "kata": [
+   "revisi",
+   "bimbingan",
+   "catatan"
+  ],
+  "jawab": "Catat setiap revisi dengan bab dan nomor halaman, lalu tandai yang sudah selesai.",
+  "langkah": "Buat tabel: bab, halaman, catatan dosen, status.",
+  "wa": false
+ }
+];
+const KONSULTASI_TOKEN={
+ "konsultasi": {
+  "Aplikasi": "2 per 3 hari",
+  "Bulanan": "3 per hari",
+  "Tahunan": "7 per hari"
+ },
+ "tanya_jawab": {
+  "Aplikasi": "5 per hari",
+  "Bulanan": "12 per hari",
+  "Tahunan": "30 per hari"
+ }
+};
+
+let babKonsul='judul';
+function renderKartuBab(){
+  $('#kartu-bab').innerHTML=KONSULTASI_BAB.map(([k,n],i)=>`<button class="topik-pilih${k===babKonsul?' aktif':''}" data-bab="${k}"><span class="no">${i+1}</span><span>${esc(n)}</span></button>`).join('');
+}
+$('#kartu-bab').onclick=e=>{const b=e.target.closest('[data-bab]');if(!b)return;babKonsul=b.dataset.bab;renderKartuBab()};
+renderKartuBab();
+function waBtn(teks){return `<div class="row"><a class="wa" href="${KONSULTASI_WA_LINK}" target="_blank" rel="noopener">${esc(teks||'Konsultasi ke WhatsApp')}</a></div>`}
+function bagian(teks,awal,akhir){
+  const L=teks.toLowerCase(); const m=L.search(awal); if(m<0) return '';
+  const rest=L.slice(m); let end=rest.length;
+  akhir.forEach(p=>{const i=rest.slice(25).search(p); if(i>=0) end=Math.min(end,i+25)});
+  return rest.slice(0,end);
+}
+function hitungItem(s){const n=(s.match(/^\s*\d+[\.\)]/gm)||[]).length; const q=(s.match(/\?/g)||[]).length; return Math.max(n,q)}
+function kutipan(teks){
+  const hasil=[]; let m;
+  const re1=/\(([^()]{2,80}?),?\s*((?:19|20)\d{2}[a-z]?)\)/g;
+  while((m=re1.exec(teks))) hasil.push({nama:m[1].trim(),tahun:m[2]});
+  const re2=/([A-Z][a-z]+)(?: et al\.)?\s*\(((?:19|20)\d{2}[a-z]?)\)/g;
+  while((m=re2.exec(teks))) hasil.push({nama:m[1],tahun:m[2]});
+  return hasil;
+}
+function daftarPustaka(teks){return bagian(teks,/daftar pustaka/,[])}
+function barisDaftar(teks){return daftarPustaka(teks).split(/\n/).map(x=>x.trim()).filter(x=>/(19|20)\d{2}/.test(x))}
+const HITUNG={
+  jumlahKataJudul:(t)=>{const w=t.trim().split(/\s+/).length;return {ok:w>=10&&w<=20,info:w+' kata'}},
+  sejajarRumusanTujuan:(t)=>{const r=hitungItem(bagian(t,/rumusan masalah/,[/tujuan penelitian/,/manfaat/,/kesimpulan/]));const u=hitungItem(bagian(t,/tujuan penelitian/,[/manfaat/,/kesimpulan/,/rumusan masalah/]));if(!r||!u)return {ok:null,info:'rumusan atau tujuan belum terbaca'};return {ok:r===u,info:`rumusan ${r}, tujuan ${u}`}},
+  jumlahSitasi:(t)=>{const n=kutipan(t).length;return {ok:n>=15,info:n+' sitasi terbaca'}},
+  persenSitasiBaru:(t)=>{const k=kutipan(t);if(!k.length)return {ok:null,info:'belum ada sitasi'};const b=k.filter(x=>+x.tahun>=2022&&+x.tahun<=2026).length;const p=Math.round(b/k.length*100);return {ok:p>=50,info:p+'% sumber 5 tahun terakhir'}},
+  persenEntriJurnal:(t)=>{const b=barisDaftar(t);if(!b.length)return {ok:null,info:'daftar pustaka belum terbaca'};const j=b.filter(x=>/jurnal|journal|doi|prosiding/i.test(x)).length;const p=Math.round(j/b.length*100);return {ok:p>=60,info:p+'% entri dari jurnal'}},
+  kutipanTanpaTahun:(t)=>{const m=(t.match(/\(([A-Z][^()\d]{1,60})\)/g)||[]).length;return {ok:m===0,info:m+' kutipan tanpa tahun'}},
+  sitasiTanpaDaftar:(t)=>{const d=daftarPustaka(t).toLowerCase();if(!d)return {ok:null,info:'daftar pustaka belum terbaca'};const k=kutipan(t);const hilang=k.filter(x=>!(d.includes(x.nama.split(/[ ,]/)[0].toLowerCase())&&d.includes(x.tahun))).length;return {ok:hilang===0,info:hilang+' kutipan belum ada di daftar pustaka'}},
+  kesimpulanPerRumusan:(t)=>{const r=hitungItem(bagian(t,/rumusan masalah/,[/tujuan penelitian/,/kesimpulan/]));const k=hitungItem(bagian(t,/kesimpulan/,[/saran/,/keterbatasan/,/implikasi/]));if(!r||!k)return {ok:null,info:'rumusan atau kesimpulan belum terbaca'};return {ok:k>=r,info:`rumusan ${r}, kesimpulan ${k}`}},
+  jumlahKataAbstrak:(t)=>{const a=bagian(t,/abstrak/,[/kata kunci/,/pendahuluan/]);if(!a)return {ok:null,info:'abstrak belum terbaca'};const w=a.trim().split(/\s+/).length-1;return {ok:w>=150&&w<=250,info:w+' kata'}},
+  urutAbjadDaftar:(t)=>{const a=barisDaftar(t).map(x=>x.split(/\s+/)[0]||'');if(a.length<2)return {ok:null,info:'daftar pustaka belum terbaca'};const urut=a.every((x,i)=>i===0||a[i-1].localeCompare(x,'id',{sensitivity:'base'})<=0);return {ok:urut,info:''}}
+};
+function evaluasi(c,teks){
+  if(c.wa) return {st:'wa',pesan:c.nama+': perlu dinilai langsung dari tulisan Anda.'};
+  if(c.tipe==='ada'){const ok=new RegExp(c.pola,'i').test(teks);return ok?{st:'ok',pesan:c.nama}:{st:c.opsional?'info':'warn',pesan:c.kurang}}
+  if(c.tipe==='tidakada'){const ada=new RegExp(c.pola).test(teks);return ada?{st:'warn',pesan:c.kurang}:{st:'ok',pesan:c.nama}}
+  if(c.tipe==='hitung'){const h=HITUNG[c.hitung]?HITUNG[c.hitung](teks):{ok:null,info:''};const info=h.info?' ('+h.info+')':'';if(h.ok===null)return {st:'info',pesan:c.nama+info+': belum bisa dinilai otomatis'};return h.ok?{st:'ok',pesan:c.nama+info}:{st:'warn',pesan:c.kurang+info}}
+  return {st:'wa',pesan:c.nama};
+}
+function hasilPeriksa(bab,jenis,teks){
+  const daftar=KONSULTASI_CHECKS.filter(c=>c.bab===bab&&(c.jenis==='umum'||c.jenis===jenis));
+  const hasil=daftar.map(c=>evaluasi(c,teks));
+  const ok=hasil.filter(h=>h.st==='ok').length, warn=hasil.filter(h=>h.st==='warn').length, adaWa=hasil.some(h=>h.st==='wa');
+  const judul=(KONSULTASI_BAB.find(x=>x[0]===bab)||[])[1]||'';
+  let h=`<p class="grup">${esc(judul)}</p>`+fb(warn?'warn':'ok',`${ok} sudah terpenuhi, ${warn} perlu diperbaiki.`);
+  hasil.forEach(x=>{h+=fb(x.st==='wa'||x.st==='info'?'info':x.st,x.pesan)});
+  if(adaWa) h+=waBtn('Konsultasi ke WhatsApp untuk poin yang perlu dinilai langsung');
+  return h+'<p class="tok">Pemeriksaan ini berdasarkan aturan dan tidak menilai kualitas argumen. Pastikan juga sesuai dengan pedoman kampus.</p>';
+}
+function cariJawaban(q,bab){
+  const kata=kataKunci(q);let best=null,skor=0;
+  KONSULTASI_BANK.forEach(b=>{if(bab&&b.bab!==bab&&b.bab!=='umum')return;const k=((b.kata||[]).join(' ')+' '+b.tanya).toLowerCase();const s=kata.filter(w=>k.includes(w)).length;if(s>skor){skor=s;best=b}});
+  return skor>0?best:null;
+}
+function jawabTanya(q,bab){
+  const b=cariJawaban(q,bab);
+  if(!b) return fb('info','Belum ada jawaban yang cocok di bank tanya jawab. Pertanyaan ini bisa dibahas langsung dengan dosen atau lewat WhatsApp.')+waBtn();
+  if(b.wa) return `<p class="grup">${esc(b.tanya)}</p>`+fb('info',b.jawab)+waBtn();
+  return `<p class="grup">${esc(b.tanya)}</p>`+fb('ok',b.jawab)+`<p class="fb"><span class="dot info">→</span><span><b>Langkah:</b> ${esc(b.langkah)}</span></p>`+'<p class="tok">Jawaban ini berupa panduan. Tulisanmu tetap harus kamu susun sendiri.</p>';
+}
+$('#periksa-konsul').onclick=async()=>{
+  const out=$('#out-konsul'), teks=$('#teks-konsul').value.trim();
+  if(!teks){out.innerHTML=fb('warn','Tempel teks yang ingin diperiksa terlebih dahulu.');return}
+  if(teks.length>20000){out.innerHTML=fb('warn','Teks terlalu panjang. Periksa satu bagian bab per permintaan, maksimal sekitar 20.000 karakter.');return}
+  if(!lisensi){out.innerHTML=fb('warn','Aktifkan kode dulu untuk memakai fitur konsultasi.');return}
+  out.innerHTML=fb('info','Memeriksa tulisan…');
+  try{
+    const r=await server('konsultasi',lisensi.kode);
+    if(!r.ok){tampilGagal(out,r.pesan);cabutJikaTidakSah(r.pesan);showTok('konsultasi');return}
+    lisensi.sisa=r.sisa;set('lisensi',lisensi);showTok('konsultasi');
+    out.innerHTML=hasilPeriksa(babKonsul,$('#jenis-konsul').value,teks);
+  }catch(e){out.innerHTML=fb('warn',e.message)}
+};
+$('#kirim-tanya').onclick=async()=>{
+  const out=$('#out-tanya'), q=$('#tanya-konsul').value.trim();
+  if(!q){out.innerHTML=fb('warn','Tulis pertanyaan terlebih dahulu.');return}
+  if(!lisensi){out.innerHTML=fb('warn','Aktifkan kode dulu untuk memakai tanya jawab.');return}
+  out.innerHTML=fb('info','Mencari jawaban…');
+  try{
+    const r=await server('tanya',lisensi.kode);
+    if(!r.ok){tampilGagal(out,r.pesan);cabutJikaTidakSah(r.pesan);showTok('tanya');return}
+    lisensi.sisa=r.sisa;set('lisensi',lisensi);showTok('tanya');
+    out.innerHTML=jawabTanya(q,babKonsul);
+  }catch(e){out.innerHTML=fb('warn',e.message)}
+};
 
 // ---------- mulai ----------
 tampilStatus();
