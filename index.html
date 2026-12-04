@@ -61,6 +61,7 @@ span[data-tok]{font-size:13px;color:var(--muted);font-weight:600}
 .rem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff}
 .rem strong{font-size:15px}
 #rem-list{margin-top:18px}
+.bib{white-space:pre-wrap;background:#0f172a;color:#e2e8f0;padding:12px;border-radius:12px;font-size:12px;overflow:auto;margin:10px 0}
 select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px}
 select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.15);outline:none}
 .topik-card{border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;background:#fff}
@@ -95,6 +96,7 @@ select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.15);o
 
 <section class="sheet" id="aktivasi">
 <p class="note">Masukkan kode aktivasi dari email kamu. Satu kode hanya bisa dipakai di satu perangkat.</p>
+<p class="tok">Versi gratis mencakup cek sitasi, pengingat, referensi, dan template sederhana. Fitur lainnya memerlukan kode aktivasi.</p>
 <label for="kode">Kode aktivasi</label>
 <input id="kode" placeholder="Contoh: TS-ABCD-1234" autocomplete="off" autocapitalize="characters">
 <div class="row"><button class="primary" id="aktifkan-btn">Aktifkan</button></div>
@@ -108,6 +110,11 @@ select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.15);o
 <button role="tab" aria-selected="false" data-tab="pengingat" style="--c:#c2410c">Pengingat</button>
 <button role="tab" aria-selected="false" data-tab="topik">Pilih topik</button>
 <button role="tab" aria-selected="false" data-tab="konsultasi">Konsultasi</button>
+<button role="tab" aria-selected="false" data-tab="referensi">Referensi</button>
+<button role="tab" aria-selected="false" data-tab="template">Template</button>
+<button role="tab" aria-selected="false" data-tab="rencana">Perencanaan</button>
+<button role="tab" aria-selected="false" data-tab="analisis">Analisis</button>
+<button role="tab" aria-selected="false" data-tab="instrumen">Instrumen</button>
 </nav>
 
 <section class="sheet tool" id="sitasi">
@@ -197,6 +204,109 @@ select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.15);o
 <div id="out-tanya" class="res"></div>
 </section>
 
+<section class="sheet tool" id="referensi" hidden>
+<p class="note">Masukkan DOI, atau judul artikel, untuk mengambil metadata resmi dari Crossref. Hasilnya bisa disalin ke Zotero atau Mendeley. Gratis, tanpa kode.</p>
+<label for="doi-input">DOI atau judul artikel</label>
+<textarea id="doi-input" rows="4" placeholder="Contoh: 10.1234/abc, atau judul artikel lengkap"></textarea>
+<div class="row"><button class="primary" id="cari-doi">Ambil metadata</button></div>
+<div id="out-referensi" class="res"></div>
+</section>
+
+<section class="sheet tool" id="template" hidden>
+<p class="note">Unduh templat untuk naskah dan presentasi. Berkas bisa langsung diedit di Microsoft Word atau PowerPoint. Gratis, tanpa kode.</p>
+<label for="jenis-templat">Pilih templat</label>
+<select id="jenis-templat">
+<option value="isi">Daftar isi (Bab I sampai V)</option>
+<option value="tabel">Daftar tabel</option>
+<option value="gambar">Daftar gambar</option>
+<option value="lampiran">Daftar lampiran</option>
+<option value="pustaka">Daftar pustaka (kerangka APA 7)</option>
+<option value="ppt-proposal">PPT seminar proposal (11 slide)</option>
+<option value="ppt-sidang">PPT sidang akhir atau tesis (13 slide)</option>
+</select>
+<div id="pilih-desain" hidden></div>
+<div class="row"><button class="primary" id="unduh-templat">Unduh templat</button></div>
+<div id="out-templat" class="res"></div>
+</section>
+
+<section class="sheet tool" id="rencana" hidden>
+<p class="note">Susun kerangka penelitian, hipotesis, teori, metode, dan peta gap dari variabelmu. Ini panduan, bukan dasar teori yang sudah jadi. Baca dan verifikasi setiap teori sebelum dikutip.</p>
+<div class="row"><div class="meter" data-meter="rencana"></div><span data-tok="rencana"></span></div>
+<label for="r-jenjang">Jenjang</label>
+<select id="r-jenjang"><option value="s1">S1 (Skripsi)</option><option value="s2">S2 (Tesis)</option></select>
+<label for="r-pendekatan">Pendekatan</label>
+<select id="r-pendekatan"><option value="kuantitatif">Kuantitatif</option><option value="kualitatif">Kualitatif</option><option value="rnd">R&amp;D</option><option value="mixed">Mixed methods</option></select>
+<label for="r-x">Variabel X (independen atau fokus utama)</label>
+<input id="r-x" placeholder="Contoh: kualitas layanan">
+<label for="r-y">Variabel Y (dependen)</label>
+<input id="r-y" placeholder="Contoh: kepuasan pelanggan">
+<label for="r-m">Variabel M (mediasi, opsional)</label>
+<input id="r-m" placeholder="Contoh: kepercayaan">
+<label for="r-z">Variabel Z (moderasi, opsional)</label>
+<input id="r-z" placeholder="Contoh: harga">
+<label for="r-objek">Objek penelitian</label>
+<input id="r-objek" placeholder="Contoh: pelanggan kafe">
+<label for="r-lokasi">Lokasi</label>
+<input id="r-lokasi" placeholder="Contoh: Semarang">
+<label for="r-payung">Grand theory payung (opsional)</label>
+<select id="r-payung"><option value="">Pilih otomatis dari variabel</option><option value="tpb">Theory of Planned Behavior</option><option value="tam">Technology Acceptance Model</option><option value="set">Social Exchange Theory</option><option value="agency">Agency Theory</option><option value="rbv">Resource-Based View</option><option value="signaling">Signaling Theory</option><option value="expectancy">Expectancy Theory</option><option value="stakeholder">Stakeholder Theory</option></select>
+<label for="r-bidang">Bidang ilmu (untuk sumber data awal)</label>
+<select id="r-bidang"><option value="ekonomi">Ekonomi, akuntansi, keuangan</option><option value="manajemen">Manajemen, bisnis, UMKM</option><option value="pendidikan">Pendidikan</option><option value="kesehatan">Kesehatan</option><option value="hukum">Hukum dan kebijakan publik</option></select>
+<label for="r-gap">Penelitian terdahulu (opsional, satu baris per penelitian: Penulis | Tahun | Hasil | Metode | Populasi)</label>
+<textarea id="r-gap" rows="5" placeholder="Contoh: Sari | 2022 | X berpengaruh signifikan positif terhadap Y | Regresi | Pelanggan toko ritel"></textarea>
+<div class="row"><button class="primary" id="susun-rencana">Susun perencanaan</button></div>
+<div id="out-rencana" class="res"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+<p class="grup">Opsi judul</p>
+<p class="tok">Judul memakai token Pilih topik. <span data-tok="topik"></span></p>
+<div class="row"><button class="ghost" id="susun-judul">Susun 3 opsi judul</button></div>
+<div id="out-judul" class="res"></div>
+</section>
+
+<section class="sheet tool" id="analisis" hidden>
+<p class="note">Interpretasi hasil olah data, draf pembahasan, dan draf Bab 5. Sistem membaca nilai yang kamu masukkan dan memberi panduan narasi. Sistem tidak mengarang angka atau temuan.</p>
+<div class="row"><div class="meter" data-meter="analisis"></div><span data-tok="analisis"></span></div>
+<label for="an-pendekatan">Pendekatan</label>
+<select id="an-pendekatan"><option value="kuantitatif">Kuantitatif (PLS-SEM atau regresi)</option><option value="kualitatif">Kualitatif (tematik)</option><option value="mixed">Mixed methods</option></select>
+<label for="an-hasil">Nilai hasil kuantitatif (satu per baris, format kunci | nilai)</label>
+<p class="tok">Kunci yang dikenali: loading minimal, ave, alpha, cr, htmt, vif, r2, f2, q2, srmr, beta, p, ci bawah, ci atas.</p>
+<textarea id="an-hasil" rows="6"></textarea>
+<label for="an-tema">Tema kualitatif (satu per baris)</label>
+<textarea id="an-tema" rows="4"></textarea>
+<label for="an-rumusan">Rumusan masalah (satu per baris)</label>
+<textarea id="an-rumusan" rows="4"></textarea>
+<label for="an-batasan">Batasan penelitian (opsional, satu per baris)</label>
+<textarea id="an-batasan" rows="3"></textarea>
+<div class="row"><button class="primary" id="an-susun">Susun analisis dan pembahasan</button></div>
+<div id="out-analisis" class="res"></div>
+</section>
+
+<section class="sheet tool" id="instrumen" hidden>
+<p class="note">Ukuran sampel, blueprint kisi-kisi, validasi ahli (Aiken's V), dan reliabilitas (Cronbach's alpha). Berbasis aturan, tanpa AI.</p>
+<div class="row"><div class="meter" data-meter="instrumen"></div><span data-tok="instrumen"></span></div>
+<label for="in-indikator">Jumlah indikator terbanyak pada satu konstruk</label>
+<input id="in-indikator" type="number" min="1" value="4">
+<label for="in-jalur">Jumlah jalur terbanyak yang menuju satu konstruk</label>
+<input id="in-jalur" type="number" min="1" value="2">
+<div class="row"><button class="ghost" id="in-sampel-btn">Hitung ukuran sampel</button></div>
+<label for="in-blueprint">Blueprint (satu baris per variabel: Variabel | Dimensi | Indikator1; Indikator2)</label>
+<textarea id="in-blueprint" rows="4"></textarea>
+<label for="in-jenis">Jenis penelitian</label>
+<select id="in-jenis"><option value="kuantitatif">Kuantitatif</option><option value="kualitatif">Kualitatif</option></select>
+<label for="in-skala">Skala Likert</label>
+<select id="in-skala"><option value="1-5">1 sampai 5</option><option value="1-4">1 sampai 4</option></select>
+<div class="row"><button class="ghost" id="in-blueprint-btn">Susun blueprint</button></div>
+<label for="in-aiken">Penilaian ahli (satu butir per baris: butir | nilai ahli 1, ahli 2, ...; skala 1 sampai 5)</label>
+<textarea id="in-aiken" rows="4"></textarea>
+<div class="row"><button class="ghost" id="in-aiken-btn">Hitung Aiken's V</button></div>
+<label for="in-alpha">Data uji coba (satu baris per responden, skor tiap item dipisah koma)</label>
+<textarea id="in-alpha" rows="4"></textarea>
+<div class="row"><button class="ghost" id="in-alpha-btn">Hitung Cronbach alpha</button></div>
+<div id="out-instrumen" class="res"></div>
+<p class="grup">Repositori instrumen gratis</p>
+<div id="in-repo"></div>
+</section>
+
 <section class="sheet" id="bimbingan">
 <p class="note">Mau bimbingan draf skripsi atau tesis? Konsultasi langsung lewat WhatsApp.</p><ul style="margin:10px 0 0;padding-left:18px;color:#334155;font-size:15px"><li>Konsultasi 30 menit: <b>mulai Rp 50.000</b></li><li>Satu pertanyaan: <b>Rp 5.000 sampai Rp 10.000</b>, tergantung jenis pertanyaan</li></ul>
 <div class="row"><a class="wa" id="wa-bimbingan" href="#">Chat WhatsApp untuk bimbingan</a></div>
@@ -209,7 +319,7 @@ select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.15);o
 const DAY=864e5, WA='https://wa.me/6285798236021?text=';
 const MSG='Halo%2C%20saya%20ingin%20berlangganan%20Teman%20Skripsi.';
 const API='https://script.google.com/macros/s/AKfycbzBR-TKF-bEvlrg2GRnCneGEL5vwd5QwKQZbs0s16TWjXlEdDW7Mq2HHxwz_kEtxHQxDg/exec';
-const MODS={sitasi:{allow:3},parafrase:{},sidang:{},topik:{},konsultasi:{},tanya:{}};
+const MODS={sitasi:{allow:3},parafrase:{},sidang:{},topik:{},konsultasi:{},tanya:{},rencana:{},analisis:{},instrumen:{}};
 const SITASI_GRATIS=3; // jatah cek sitasi per hari untuk pengguna tanpa kode
 const NAMA={sitasi:'cek sitasi',parafrase:'parafrase',sidang:'latihan sidang'};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -271,7 +381,7 @@ function tampilStatus(){
   $('#status').classList.toggle('on',aktif);
   $('#keluar').hidden=!aktif;
   $('#aktivasi').hidden=aktif;
-  ['sitasi','parafrase','sidang','topik','konsultasi','tanya'].forEach(showTok);
+  ['sitasi','parafrase','sidang','topik','konsultasi','tanya','rencana','analisis','instrumen'].forEach(showTok);
   refreshTopikAccess();
 }
 
@@ -486,7 +596,7 @@ $('[data-run=parafrase]').onclick=async()=>{
     const n=pct>50?['warn','Masih terlalu dekat dengan sumber. Tutup sumbernya, lalu tulis ulang dengan kata-katamu sendiri.']:pct>25?['warn','Masih ada bagian yang terlalu mirip. Periksa frasa yang ditandai.']:['ok','Parafrasemu sudah cukup berbeda dari sumber.'];
     let html=`<p class="fb"><span class="dot info">%</span><span>${pct}% rangkaian 4 kata juga muncul di sumber.</span></p>`+fb(n[0],n[1]);
     html+=same.length?`<p class="fb"><span class="dot warn">✗</span><span>Frasa yang sama persis: ${same.map(g=>`<span class="mark">${esc(g)}</span>`).join(' ')}</span></p>`:fb('ok','Tidak ada frasa 5 kata yang sama persis dengan sumber.');
-    out.innerHTML=html+kataPengganti(same)+'<p class="tok">Parafrase tetap perlu disertai sitasi.</p>';
+    out.innerHTML=html+kataPengganti(same)+panduanRestrukturisasi(src,par,same)+'<p class="tok">Parafrase tetap perlu disertai sitasi.</p>';
     showTok('parafrase');
   }catch(e){out.innerHTML=fb('warn',e.message)}
 };
@@ -738,7 +848,7 @@ async function tampilJurnal(x){
     panel.innerHTML=h+
       `<p class="grup">Internasional (${it.length})</p>`+(it.length?it.map(jurnalHtml).join(''):(x.en?'<p class="tok">Belum ada hasil internasional yang relevan. Coba kata kunci Inggris lain.</p>':'<p class="tok">Isi kata kunci Inggris untuk melihat jurnal internasional.</p>'))+
       `<p class="grup">Nasional Indonesia (${na.length})</p>`+(na.length?na.map(jurnalHtml).join(''):'<p class="tok">Referensi nasional untuk topik ini terbatas. Coba kata kunci lain.</p>')+
-      '<p class="tok">Ini bukan judul. Periksa setiap jurnal di sumbernya sebelum dikutip. Hasil diambil dari OpenAlex dan bisa berubah seiring waktu.</p>';
+      '<p class="grup">Panduan cek cepat keaslian jurnal</p>'+fb('info','Buka DOI untuk membaca halaman resmi penerbit.')+fb('info','Cek nama jurnal atau ISSN di sinta.kemdiktisaintek.go.id untuk memastikan status SINTA masih berlaku. Akreditasi bisa naik, turun, atau habis masa berlakunya.')+fb('info','Untuk jurnal internasional, cek scopus.com/sources dan pastikan jurnal masih aktif, tidak discontinued.')+'<p class="tok">Ini bukan judul. Hasil diambil dari OpenAlex dan bisa berubah seiring waktu.</p>';
   }catch(e){
     if(token!==reqId) return;
     panel.innerHTML=h+fb('warn','Tidak bisa mengambil referensi sekarang. Periksa koneksi internet lalu coba lagi.');
@@ -2296,6 +2406,641 @@ $('#kirim-tanya').onclick=async()=>{
     lisensi.sisa=r.sisa;set('lisensi',lisensi);showTok('tanya');
     out.innerHTML=jawabTanya(q,babKonsul);
   }catch(e){out.innerHTML=fb('warn',e.message)}
+};
+
+// ---------- panduan restrukturisasi parafrase (tanpa menulis ulang untuk mahasiswa) ----------
+function entitasTerkunci(teks){
+  const hasil=[];
+  (teks.match(/\(([^()]{2,60}?),?\s*(19|20)\d{2}[a-z]?\)/g)||[]).forEach(x=>hasil.push(x));
+  (teks.match(/\b\d+[.,]?\d*\s*%|\bp\s*[<=>]\s*0[.,]\d+|\bR\s?2\b|\bN\s*=\s*\d+/g)||[]).forEach(x=>hasil.push(x));
+  return [...new Set(hasil)].slice(0,10);
+}
+function panduanRestrukturisasi(src,par,same){
+  const saran=[];
+  const kalimat=par.split(/(?<=[.!?])\s+/).filter(Boolean);
+  kalimat.forEach((k,i)=>{
+    const w=k.split(/\s+/).length;
+    if(w>25) saran.push(`Kalimat ${i+1} cukup panjang (${w} kata). Coba pecah menjadi dua kalimat yang lebih ringkas.`);
+    else if(w>18 && /\byang\b/i.test(k)) saran.push(`Kalimat ${i+1} memuat anak kalimat. Coba letakkan ide utama di awal.`);
+  });
+  if(same.length) saran.push('Tutup sumbermu, lalu tulis ulang ide setiap frasa yang ditandai dengan susunan kalimatmu sendiri.');
+  saran.push('Coba ubah bentuk kalimat, misalnya dari aktif ke pasif atau sebaliknya, jika itu cocok dengan isi.');
+  saran.push('Jika memakai sitasi, letakkan sumbernya sesuai APA 7. Posisi sitasi bisa dipindah ke awal atau akhir kalimat.');
+  let h='<p class="grup">Panduan restrukturisasi (kamu yang menulis ulang)</p>';
+  h+=saran.map(x=>fb('info',x)).join('');
+  const kunci=entitasTerkunci(src+' '+par);
+  if(kunci.length) h+='<p class="tok"><b>Tidak perlu diubah:</b> '+kunci.map(esc).join(', ')+'. Sitasi, angka, dan istilah teknis harus sama dengan sumber.</p>';
+  return h;
+}
+
+// ---------- referensi dari Crossref (APA 7, kutipan, BibTeX) ----------
+const CROSSREF='https://api.crossref.org/works';
+const MAILTO='msufriza01@gmail.com';
+let bibKumpulan=[];
+function namaCrossref(a){
+  if(a.family){const ini=(a.given||'').split(/[\s-]+/).filter(Boolean).map(x=>x[0].toUpperCase()+'.').join(' ');return a.family+(ini?', '+ini:'')}
+  return a.name||'';
+}
+function gabungAPA(list){
+  const a=list.filter(Boolean);
+  if(!a.length) return 'Tanpa penulis';
+  if(a.length===1) return a[0];
+  if(a.length===2) return a[0]+' & '+a[1];
+  return a.slice(0,-1).join(', ')+', & '+a[a.length-1];
+}
+function metaCrossref(m){
+  const tg=(m.issued||m['published-print']||m['published-online']||{})['date-parts'];
+  const tahun=(tg&&tg[0]&&tg[0][0])||'n.d.';
+  return {tipe:m.type||'',tahun,judul:(m.title&&m.title[0])||'Judul tidak tercantum',sumber:(m['container-title']&&m['container-title'][0])||'',penulis:(m.author||[]).map(namaCrossref).filter(Boolean),vol:m.volume||'',nomor:m.issue||'',halaman:(m.page||'').replace(/-/g,'–'),penerbit:m.publisher||'',doi:m.DOI||'',url:m.DOI?'https://doi.org/'+m.DOI:''};
+}
+function apaCrossref(x){
+  const a=esc(gabungAPA(x.penulis))+' ('+x.tahun+'). ';
+  const lk=x.url?' '+esc(x.url):'';
+  if(x.tipe==='book'||x.tipe==='monograph') return a+'<i>'+esc(x.judul)+'</i>. '+esc(x.penerbit)+'.'+lk;
+  if(x.tipe==='book-chapter'||x.tipe==='proceedings-article') return a+esc(x.judul)+'. In <i>'+esc(x.sumber)+'</i>'+(x.halaman?' (pp. '+esc(x.halaman)+')':'')+'. '+esc(x.penerbit)+'.'+lk;
+  return a+esc(judulApa(x.judul))+'. <i>'+esc(x.sumber)+'</i>'+(x.vol?', <i>'+esc(x.vol)+'</i>':'')+(x.nomor?'('+esc(x.nomor)+')':'')+(x.halaman?', '+esc(x.halaman):'')+'.'+lk;
+}
+function kutipanDari(x){
+  const fam=x.penulis.map(p=>p.split(',')[0]);
+  const par=fam.length===0?'Anonim':fam.length===1?fam[0]:fam.length===2?fam[0]+' & '+fam[1]:fam[0]+' et al.';
+  const nar=fam.length===0?'Anonim':fam.length===1?fam[0]:fam.length===2?fam[0]+' dan '+fam[1]:fam[0]+' dkk.';
+  return {parentetik:'('+par+', '+x.tahun+')',naratif:nar+' ('+x.tahun+')'};
+}
+function bibtexDari(x){
+  const jenis={'journal-article':'article','book':'book','book-chapter':'incollection','proceedings-article':'inproceedings'}[x.tipe]||'misc';
+  const kunci=((x.penulis[0]||'ref').split(',')[0].replace(/\W/g,'')||'ref')+x.tahun+((x.judul.split(/\s+/)[0]||'').replace(/\W/g,''));
+  const pen=x.penulis.length?x.penulis.join(' and '):'Anonim';
+  const kv=[['title',x.judul],['author',pen],['journal',x.tipe==='journal-article'?x.sumber:''],['booktitle',(x.tipe!=='journal-article'&&x.tipe!=='book')?x.sumber:''],['publisher',x.penerbit],['volume',x.vol],['number',x.nomor],['pages',(x.halaman||'').replace('–','--')],['year',String(x.tahun)],['doi',x.doi]].filter(([k,v])=>v);
+  return '@'+jenis+'{'+kunci+',\n'+kv.map(([k,v])=>'  '+k+' = {'+String(v).replace(/[{}]/g,'')+'}').join(',\n')+'\n}';
+}
+function kartuReferensi(x,i){
+  const k=kutipanDari(x);
+  return `<div class="topik-card"><p class="fb"><span class="dot ok">✓</span><span><b>APA 7:</b><br>${apaCrossref(x)}</span></p><p class="tok"><b>Kutipan:</b> ${esc(k.parentetik)} · ${esc(k.naratif)}</p><pre class="bib">${esc(bibtexDari(x))}</pre><div class="row"><button class="ghost" data-salin="${i}">Salin BibTeX</button></div></div>`;
+}
+function bibGabungan(){
+  if(!bibKumpulan.length) return '';
+  return `<div class="topik-card"><p class="grup">Semua BibTeX</p><pre class="bib">${esc(bibKumpulan.map(bibtexDari).join('\n\n'))}</pre><div class="row"><button class="ghost" data-salin-semua="1">Salin semua</button><button class="ghost" data-unduh-bib="1">Unduh .bib</button></div></div>`;
+}
+async function ambilDOI(doi){
+  const r=await fetch(CROSSREF+'/'+encodeURIComponent(doi)+'?mailto='+MAILTO);
+  if(!r.ok) throw new Error(r.status===404?'DOI tidak ditemukan di Crossref.':'Crossref merespons '+r.status);
+  const j=await r.json(); return metaCrossref(j.message);
+}
+async function cariJudul(q){
+  const r=await fetch(CROSSREF+'?query.bibliographic='+encodeURIComponent(q)+'&rows=5&mailto='+MAILTO);
+  if(!r.ok) throw new Error('Crossref merespons '+r.status);
+  const j=await r.json(); return (j.message.items||[]).map(metaCrossref);
+}
+async function salin(teks,pesan){
+  try{await navigator.clipboard.writeText(teks);$('#out-referensi').insertAdjacentHTML('afterbegin',fb('ok',pesan))}
+  catch(e){$('#out-referensi').insertAdjacentHTML('afterbegin',fb('warn','Browser tidak mengizinkan salin otomatis. Blok teks BibTeX bisa disalin manual.'))}
+}
+$('#cari-doi').onclick=async()=>{
+  const out=$('#out-referensi'), input=$('#doi-input').value.trim();
+  if(!input){out.innerHTML=fb('warn','Masukkan DOI atau judul artikel terlebih dahulu.');return}
+  const dois=[...new Set((input.match(/10\.\d{4,9}\/[^\s,;"<>]+/g)||[]).map(x=>x.replace(/[.)\]]+$/,'')))];
+  out.innerHTML=fb('info','Mengambil metadata dari Crossref…');
+  try{
+    if(dois.length){
+      bibKumpulan=[]; let h='';
+      for(const d of dois){
+        try{const x=await ambilDOI(d);bibKumpulan.push(x);h+=kartuReferensi(x,bibKumpulan.length-1)}
+        catch(e){h+=fb('warn','DOI '+d+': '+e.message)}
+      }
+      out.innerHTML=h+bibGabungan();
+    }else{
+      const hasil=await cariJudul(input);
+      if(!hasil.length){out.innerHTML=fb('warn','Tidak ditemukan di Crossref. Coba judul lain, atau masukkan DOI-nya.');return}
+      bibKumpulan=hasil;
+      out.innerHTML='<p class="grup">Kandidat dari Crossref</p>'+hasil.map((x,i)=>`<div class="topik-card"><p class="fb"><span class="dot info">•</span><span>${apaCrossref(x)}</span></p><div class="row"><button class="ghost" data-pilih="${i}">Pilih ini</button></div></div>`).join('')+'<p class="tok">Periksa kecocokannya sebelum dikutip.</p>';
+    }
+  }catch(e){out.innerHTML=fb('warn','Tidak bisa mengambil metadata sekarang. Periksa koneksi lalu coba lagi.')}
+};
+$('#out-referensi').onclick=async e=>{
+  const t=e.target;
+  if(t.dataset.pilih!==undefined){const x=bibKumpulan[+t.dataset.pilih];bibKumpulan=[x];$('#out-referensi').innerHTML=kartuReferensi(x,0)+bibGabungan();return}
+  if(t.dataset.salin!==undefined){await salin(bibtexDari(bibKumpulan[+t.dataset.salin]),'BibTeX tersalin.');return}
+  if(t.dataset.salinSemua!==undefined){await salin(bibKumpulan.map(bibtexDari).join('\n\n'),'Semua BibTeX tersalin.');return}
+  if(t.dataset.unduhBib!==undefined){saveBlob(new Blob([bibKumpulan.map(bibtexDari).join('\n\n')],{type:'text/plain;charset=utf-8'}),'referensi.bib');return}
+};
+function saveBlob(blob,nama){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nama;document.body.appendChild(a);a.click();a.remove()}
+
+// ---------- pembuat berkas .docx sederhana (tanpa pustaka luar) ----------
+const CRC_TABLE=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC_TABLE[(c^b[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipBytes(files){
+  const parts=[], central=[]; let offset=0;
+  files.forEach(f=>{
+    const name=new TextEncoder().encode(f.name), data=f.data, crc=crc32(data);
+    const lh=new Uint8Array(30+name.length), dv=new DataView(lh.buffer);
+    dv.setUint32(0,0x04034b50,true); dv.setUint16(4,20,true); dv.setUint16(6,0,true); dv.setUint16(8,0,true);
+    dv.setUint16(10,0,true); dv.setUint16(12,0,true); dv.setUint32(14,crc,true); dv.setUint32(18,data.length,true);
+    dv.setUint32(22,data.length,true); dv.setUint16(26,name.length,true); dv.setUint16(28,0,true);
+    lh.set(name,30); parts.push(lh,data);
+    const ch=new Uint8Array(46+name.length), cv=new DataView(ch.buffer);
+    cv.setUint32(0,0x02014b50,true); cv.setUint16(4,20,true); cv.setUint16(6,20,true); cv.setUint16(8,0,true);
+    cv.setUint16(10,0,true); cv.setUint16(12,0,true); cv.setUint16(14,0,true); cv.setUint32(16,crc,true);
+    cv.setUint32(20,data.length,true); cv.setUint32(24,data.length,true); cv.setUint16(28,name.length,true);
+    cv.setUint16(30,0,true); cv.setUint16(32,0,true); cv.setUint16(34,0,true); cv.setUint16(36,0,true);
+    cv.setUint32(38,0,true); cv.setUint32(42,offset,true);
+    ch.set(name,46); central.push(ch);
+    offset+=lh.length+data.length;
+  });
+  const csize=central.reduce((s,c)=>s+c.length,0);
+  const eocd=new Uint8Array(22), ev=new DataView(eocd.buffer);
+  ev.setUint32(0,0x06054b50,true); ev.setUint16(4,0,true); ev.setUint16(6,0,true); ev.setUint16(8,files.length,true);
+  ev.setUint16(10,files.length,true); ev.setUint32(12,csize,true); ev.setUint32(16,offset,true); ev.setUint16(20,0,true);
+  const all=[...parts,...central,eocd]; const total=all.reduce((s,a)=>s+a.length,0);
+  const out=new Uint8Array(total); let p=0; all.forEach(a=>{out.set(a,p);p+=a.length}); return out;
+}
+const DX_NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+function dxEsc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function dxRun(t,o={}){return `<w:r><w:rPr>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}</w:rPr><w:t xml:space="preserve">${dxEsc(t)}</w:t></w:r>`}
+function dxPara(o){
+  let ppr='';
+  if(o.tab) ppr+='<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="7900"/></w:tabs>';
+  ppr+=`<w:spacing w:before="${o.before||0}" w:after="${o.after??120}" w:line="${o.line||360}" w:lineRule="auto"/>`;
+  if(o.hanging) ppr+='<w:ind w:left="720" w:hanging="720"/>';
+  if(o.jc) ppr+=`<w:jc w:val="${o.jc}"/>`;
+  return `<w:p><w:pPr>${ppr}</w:pPr>${o.isi||''}</w:p>`;
+}
+function buildDocx(paras){
+  const enc=new TextEncoder();
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${DX_NS}><w:body>${paras.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="2268" w:right="1701" w:bottom="1701" w:left="2268" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${DX_NS}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="24"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+  const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`;
+  const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+  const drels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+  return zipBytes([
+    {name:'[Content_Types].xml',data:enc.encode(ct)},
+    {name:'_rels/.rels',data:enc.encode(rels)},
+    {name:'word/document.xml',data:enc.encode(doc)},
+    {name:'word/styles.xml',data:enc.encode(styles)},
+    {name:'word/_rels/document.xml.rels',data:enc.encode(drels)}
+  ]);
+}
+const DX={
+  judul:t=>dxPara({isi:dxRun(t,{b:true}),jc:'center',after:240}),
+  bab:t=>dxPara({isi:dxRun(t,{b:true}),before:240,after:120}),
+  baris:(t,hal)=>dxPara({isi:dxRun(t)+'<w:r><w:tab/></w:r>'+dxRun(hal),tab:true,after:80}),
+  teks:t=>dxPara({isi:dxRun(t),after:160}),
+  pustaka:t=>dxPara({isi:dxRun(t),hanging:true,after:200}),
+  tip:t=>dxPara({isi:dxRun(t,{i:true}),before:240,after:80,line:276})
+};
+const TEMPLAT={
+  isi:()=>{
+    const a=[DX.judul('DAFTAR ISI')];
+    ['Halaman Sampul','Halaman Judul','Halaman Persetujuan','Halaman Pengesahan','Pernyataan Keaslian Naskah','Abstrak','Kata Pengantar','Daftar Isi','Daftar Tabel','Daftar Gambar','Daftar Lampiran','Daftar Singkatan dan Simbol'].forEach(t=>a.push(DX.baris(t,'[i]')));
+    [
+      ['BAB I PENDAHULUAN',['1.1 Latar Belakang Masalah','1.2 Identifikasi dan Batasan Masalah','1.3 Rumusan Masalah','1.4 Tujuan Penelitian','1.5 Manfaat Penelitian','1.6 Sistematika Penulisan']],
+      ['BAB II TINJAUAN PUSTAKA',['2.1 Landasan Teori','2.2 Kajian Variabel Penelitian','2.3 Penelitian Terdahulu','2.4 Kerangka Pemikiran','2.5 Hipotesis Penelitian']],
+      ['BAB III METODE PENELITIAN',['3.1 Jenis dan Desain Penelitian','3.2 Lokasi dan Waktu Penelitian','3.3 Populasi dan Sampel','3.4 Definisi Operasional dan Pengukuran Variabel','3.5 Teknik Pengumpulan Data dan Instrumen','3.6 Uji Validitas dan Reliabilitas','3.7 Teknik Analisis Data']],
+      ['BAB IV HASIL PENELITIAN DAN PEMBAHASAN',['4.1 Gambaran Umum Objek','4.2 Analisis Deskriptif Variabel','4.3 Hasil Uji Prasyarat dan Kelayakan Model','4.4 Hasil Pengujian Hipotesis','4.5 Pembahasan Hasil Penelitian']],
+      ['BAB V PENUTUP',['5.1 Kesimpulan','5.2 Implikasi Penelitian','5.3 Keterbatasan dan Saran']]
+    ].forEach(([t,subs])=>{a.push(DX.baris(t,'[Hal]'));subs.forEach(x=>a.push(DX.baris('     '+x,'[Hal]')))});
+    ['Daftar Pustaka','Lampiran','Daftar Riwayat Hidup'].forEach(t=>a.push(DX.baris(t,'[Hal]')));
+    a.push(DX.tip('Tips: pasang nomor halaman lewat Insert, Page Number. Untuk daftar isi otomatis, gunakan References, Table of Contents setelah judul bab diberi gaya Heading 1 dan Heading 2.'));
+    return a;
+  },
+  tabel:()=>[DX.judul('DAFTAR TABEL'),DX.baris('Tabel 1.1 [Judul Tabel]','[Hal]'),DX.baris('Tabel 2.1 Ringkasan Penelitian Terdahulu','[Hal]'),DX.baris('Tabel 3.1 Definisi Operasional Variabel','[Hal]'),DX.baris('Tabel 4.1 Hasil Uji Hipotesis','[Hal]'),DX.tip('Ganti teks dalam kurung siku dengan judul tabel Anda. Nomor tabel mengikuti nomor bab.')],
+  gambar:()=>[DX.judul('DAFTAR GAMBAR'),DX.baris('Gambar 1.1 Grafik Fenomena Masalah','[Hal]'),DX.baris('Gambar 2.1 Kerangka Pemikiran Penelitian','[Hal]'),DX.baris('Gambar 4.1 Model Struktural Hasil Analisis','[Hal]'),DX.tip('Nomor gambar mengikuti nomor bab, misalnya Gambar 1.1 untuk gambar pertama di Bab I.')],
+  lampiran:()=>[DX.judul('DAFTAR LAMPIRAN'),DX.baris('Lampiran 1 Kuesioner atau Pedoman Wawancara','[Hal]'),DX.baris('Lampiran 2 Tabulasi Data Mentah','[Hal]'),DX.baris('Lampiran 3 Output Hasil Olah Data Statistik','[Hal]'),DX.baris('Lampiran 4 Surat Izin dan Keterangan Selesai Penelitian','[Hal]'),DX.baris('Lampiran 5 Dokumentasi Penelitian','[Hal]')],
+  pustaka:()=>[
+    DX.judul('DAFTAR PUSTAKA'),
+    DX.teks('Contoh pola berikut hanya kerangka. Ganti teks dalam kurung siku dengan data sumber Anda yang sebenarnya.'),
+    DX.pustaka('Artikel jurnal: [Penulis], [Inisial]. (Tahun). [Judul artikel]. [Nama Jurnal], [Volume]([Nomor]), [Halaman]. https://doi.org/[DOI]'),
+    DX.pustaka('Buku: [Penulis], [Inisial]. (Tahun). [Judul buku] (Edisi ke-[X]). [Penerbit].'),
+    DX.pustaka('Bab dalam buku: [Penulis bab], [Inisial]. (Tahun). [Judul bab]. In [Editor], [Inisial] (Ed.), [Judul buku] (pp. [Halaman]). [Penerbit].'),
+    DX.pustaka('Prosiding: [Penulis], [Inisial]. (Tahun). [Judul makalah]. In [Nama konferensi] (pp. [Halaman]). [Penerbit]. https://doi.org/[DOI]'),
+    DX.pustaka('Skripsi atau tesis: [Penulis], [Inisial]. (Tahun). [Judul] [Skripsi atau Tesis, Nama universitas]. [Repositori].'),
+    DX.pustaka('Dokumen resmi: [Lembaga]. (Tahun). [Judul dokumen] ([Nomor dokumen]). [Penerbit atau situs].'),
+    DX.tip('Di Word, pilih paragraf daftar pustaka lalu atur hanging indent 1,27 cm, atau gunakan pengaturan yang sudah ada di templat ini.')
+  ]
+};
+const NAMA_TEMPLAT={isi:'Templat_Daftar_Isi.docx',tabel:'Templat_Daftar_Tabel.docx',gambar:'Templat_Daftar_Gambar.docx',lampiran:'Templat_Daftar_Lampiran.docx',pustaka:'Templat_Daftar_Pustaka_APA7.docx'};
+
+const SLIDES_PROPOSAL=[
+ {judul:'[Judul Penelitian]',poin:['[Nama Mahasiswa] (NIM [NIM])','[Program Studi], [Tahun]','Pembimbing: [Nama Pembimbing]'],sampul:true,catatan:'Perkenalkan judul, nama, dan pembimbing dengan singkat.'},
+ {judul:'Latar Belakang',poin:['[Fenomena utama]','[Data pendukung 1]','[Data pendukung 2]','[Sumber data]'],visual:'grafik batang tren data utama',catatan:'Jelaskan fenomena yang mendorong penelitian ini, lalu tunjukkan data pendukungnya.'},
+ {judul:'Kesenjangan Penelitian',poin:['[Temuan terdahulu A]','[Temuan terdahulu B]','[Yang belum diteliti]'],visual:'tabel perbandingan temuan',catatan:'Tunjukkan bahwa ada temuan yang berbeda atau belum pernah diteliti.'},
+ {judul:'Rumusan Masalah dan Tujuan',poin:['Rumusan 1: [pertanyaan]','Rumusan 2: [pertanyaan]','Tujuan 1: [tujuan]','Tujuan 2: [tujuan]'],visual:'dua kolom sejajar: rumusan di kiri, tujuan di kanan',catatan:'Setiap rumusan memiliki tujuan yang sejalan.'},
+ {judul:'Manfaat Penelitian',poin:['Teoretis: [manfaat teoretis]','Praktis: [manfaat praktis]'],catatan:'Sebutkan manfaat untuk pengembangan teori dan untuk praktik.'},
+ {judul:'Landasan Teori dan Penelitian Terdahulu',poin:['Grand theory: [nama teori]','[Penelitian terdahulu 1]','[Penelitian terdahulu 2]','[Penelitian terdahulu 3]'],visual:'tabel matriks 3 sampai 5 penelitian',catatan:'Jelaskan teori utama, lalu bandingkan dengan penelitian terdahulu.'},
+ {judul:'Kerangka Pemikiran dan Hipotesis',poin:['[Variabel X1] memengaruhi [Variabel Y]','H1: [pernyataan hipotesis]','H2: [pernyataan hipotesis]'],visual:'diagram model konseptual dengan panah',catatan:'Jelaskan arah setiap panah dan dasar teorinya.'},
+ {judul:'Metode Penelitian',poin:['Desain: [kuantitatif atau kualitatif]','Lokasi dan waktu: [isi]','Populasi: [isi]','Sampel: N = [jumlah]'],catatan:'Jelaskan cara memilih sampel dan alasannya.'},
+ {judul:'Definisi Operasional Variabel',poin:['[Variabel]: [indikator utama]','Skala pengukuran: [Likert 1 sampai 5]'],visual:'tabel tiga kolom: variabel, indikator, skala',catatan:'Pastikan setiap variabel punya indikator yang bisa diukur.'},
+ {judul:'Teknik Analisis Data dan Jadwal',poin:['[Teknik analisis]','Jadwal penelitian: lihat diagram Gantt'],visual:'diagram Gantt rencana penelitian',catatan:'Jelaskan tahapan analisis dan jadwal penyusunan.'},
+ {judul:'Terima Kasih',poin:['Kami siap menerima masukan dari penguji'],catatan:'Tutup presentasi dengan ucapan terima kasih.'}
+];
+const SLIDES_SIDANG=[
+ {judul:'[Judul Penelitian]',poin:['[Nama Mahasiswa] (NIM [NIM])','[Program Studi], [Tahun]','Pembimbing: [Nama Pembimbing]'],sampul:true,catatan:'Perkenalkan diri dan judul penelitian.'},
+ {judul:'Ringkasan Proposal',poin:['[Masalah utama]','[Rumusan masalah]','[Kerangka pemikiran]'],catatan:'Ringkas latar belakang dalam satu menit.'},
+ {judul:'Rumusan Masalah dan Tujuan',poin:['Rumusan 1: [pertanyaan]','Rumusan 2: [pertanyaan]','Tujuan 1: [tujuan]','Tujuan 2: [tujuan]'],catatan:'Ingatkan kembali rumusan yang akan dijawab.'},
+ {judul:'Kerangka Pemikiran dan Hipotesis',poin:['[Variabel X1] → [Variabel Y]','H1: [pernyataan]','H2: [pernyataan]'],visual:'diagram model konseptual',catatan:'Tunjukkan model yang diuji.'},
+ {judul:'Metodologi Ringkas',poin:['Objek: [isi]','Sampel terkumpul: N = [jumlah]','Alat analisis: [isi]'],catatan:'Sebutkan jumlah sampel yang benar-benar terkumpul.'},
+ {judul:'Karakteristik Responden',poin:['[Karakteristik 1]: [persentase]','[Karakteristik 2]: [persentase]'],visual:'diagram lingkaran atau batang',catatan:'Jelaskan komposisi responden secara singkat.'},
+ {judul:'Uji Kualitas Data',poin:['Validitas: [nilai]','Cronbach alpha: [nilai]','CR dan AVE: [nilai]','R2: [nilai]'],catatan:'Tekankan bahwa instrumen dan model layak dipakai.'},
+ {judul:'Hasil Pengujian Hipotesis',poin:['H1: β = [nilai], p = [nilai], [diterima/ditolak]','H2: β = [nilai], p = [nilai], [diterima/ditolak]'],visual:'tabel jalur, β, t, p, dan keterangan',catatan:'Baca hasil satu per satu, sesuai urutan hipotesis.'},
+ {judul:'Pembahasan (1)',poin:['Hipotesis [nomor]: [temuan]','Dibandingkan teori: [isi]'],catatan:'Jelaskan mengapa hipotesis diterima atau ditolak.'},
+ {judul:'Pembahasan (2)',poin:['Dibandingkan penelitian terdahulu: [isi]','Alasan perbedaan: [isi]'],catatan:'Bandingkan dengan penelitian sebelumnya.'},
+ {judul:'Kesimpulan',poin:['Rumusan 1: [jawaban]','Rumusan 2: [jawaban]','Rumusan 3: [jawaban]'],catatan:'Satu kesimpulan untuk satu rumusan masalah.'},
+ {judul:'Implikasi dan Saran',poin:['Implikasi teoretis: [isi]','Implikasi manajerial: [isi]','Keterbatasan: [isi]','Saran: [isi]'],catatan:'Tutup dengan keterbatasan dan saran untuk penelitian berikutnya.'},
+ {judul:'Penutup dan Lampiran Cadangan',poin:['Terima kasih','Lampiran cadangan: kuesioner dan output statistik'],catatan:'Siapkan lampiran jika penguji meminta detail tambahan.'}
+];
+function muatPptx(){
+  return new Promise((res,rej)=>{
+    if(window.PptxGenJS) return res();
+    const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js';
+    s.onload=()=>window.PptxGenJS?res():rej(new Error('Pembuat PPT tidak termuat. Coba lagi.'));
+    s.onerror=()=>rej(new Error('Gagal memuat pembuat PPT. Periksa koneksi internet lalu coba lagi.'));
+    document.head.appendChild(s);
+  });
+}
+const DESAIN_PPT={
+  navy:{nama:'Navy Akademik',desk:'Biru navy dengan aksen emas. Kesan formal dan rapi, cocok untuk sidang.',utama:'1E3A5F',aksen:'C9A227',ringan:'EEF2F7',teks:'1F2937',muda:'6B7280',font:'Calibri',gelap:true},
+  emerald:{nama:'Emerald Segar',desk:'Hijau tua dengan aksen hijau cerah. Kesan bersih dan modern.',utama:'065F46',aksen:'10B981',ringan:'ECFDF5',teks:'1F2937',muda:'6B7280',font:'Calibri',gelap:true},
+  maroon:{nama:'Maroon Klasik',desk:'Merah marun dengan huruf serif. Kesan elegan dan tradisional.',utama:'7F1D1D',aksen:'D6A75A',ringan:'FBF5EE',teks:'2B2B2B',muda:'7A6F66',font:'Georgia',gelap:true},
+  mono:{nama:'Minimalis Monokrom',desk:'Hitam dan abu-abu tanpa warna tambahan. Kesan sederhana dan fokus pada isi.',utama:'111827',aksen:'6B7280',ringan:'F3F4F6',teks:'111827',muda:'6B7280',font:'Arial',gelap:false}
+};
+let desainPilih='navy';
+function renderDesain(){
+  $('#pilih-desain').innerHTML='<p class="grup">Pilih desain</p>'+Object.entries(DESAIN_PPT).map(([k,t])=>`<button class="topik-pilih${k===desainPilih?' aktif':''}" data-desain="${k}"><span style="display:flex;flex-direction:column;gap:6px;min-width:64px;padding-top:4px"><span style="display:block;height:16px;border-radius:4px;background:#${t.utama}"></span><span style="display:block;height:6px;width:44px;border-radius:3px;background:#${t.aksen}"></span></span><span><b>${esc(t.nama)}</b>${!lisensi&&k!=='navy'?' 🔒':''}<br><span class="tok" style="margin:0">${esc(t.desk)}</span></span></button>`).join('');
+}
+$('#pilih-desain').onclick=e=>{const b=e.target.closest('[data-desain]');if(!b)return;desainPilih=b.dataset.desain;renderDesain()};
+$('#jenis-templat').onchange=()=>{$('#pilih-desain').hidden=!$('#jenis-templat').value.startsWith('ppt')};
+renderDesain();
+$('#pilih-desain').hidden=!$('#jenis-templat').value.startsWith('ppt');
+function slideDesain(pptx,sd,idx,total,t,RECT){
+  const s=pptx.addSlide();
+  const sampul=!!sd.sampul||idx===total-1;
+  if(sampul){
+    s.background={color:t.gelap?t.utama:t.ringan};
+    s.addShape(RECT,{x:0,y:0,w:0.28,h:5.625,fill:{color:t.aksen},line:{color:t.aksen,width:0}});
+    s.addText(sd.judul,{x:0.8,y:1.0,w:8.6,h:1.6,fontFace:t.font,fontSize:34,bold:true,color:t.gelap?'FFFFFF':t.teks,valign:'bottom'});
+    s.addShape(RECT,{x:0.8,y:2.8,w:1.6,h:0.06,fill:{color:t.aksen},line:{color:t.aksen,width:0}});
+    if(sd.poin) s.addText(sd.poin.map(x=>({text:x,options:{breakLine:true}})),{x:0.8,y:3.05,w:8.6,h:1.6,fontFace:t.font,fontSize:16,color:t.gelap?'E5E7EB':t.muda,valign:'top'});
+  }else{
+    s.background={color:'FFFFFF'};
+    s.addShape(RECT,{x:0,y:0,w:10,h:0.1,fill:{color:t.utama},line:{color:t.utama,width:0}});
+    s.addText(sd.judul,{x:0.6,y:0.35,w:8.8,h:0.75,fontFace:t.font,fontSize:26,bold:true,color:t.utama,valign:'middle'});
+    s.addShape(RECT,{x:0.6,y:1.15,w:1.2,h:0.05,fill:{color:t.aksen},line:{color:t.aksen,width:0}});
+    if(sd.poin) s.addText(sd.poin.map(x=>({text:x,options:{bullet:true,breakLine:true}})),{x:0.8,y:1.45,w:8.4,h:2.9,fontFace:t.font,fontSize:20,color:t.teks,valign:'top',paraSpaceAfter:8});
+    if(sd.visual){
+      s.addShape(RECT,{x:0.8,y:4.45,w:8.4,h:0.5,fill:{color:t.ringan},line:{color:t.ringan,width:0}});
+      s.addText('Visual: '+sd.visual,{x:0.95,y:4.45,w:8.1,h:0.5,fontFace:t.font,fontSize:13,italic:true,color:t.muda,valign:'middle'});
+    }
+    s.addText(String(idx+1),{x:8.9,y:5.1,w:0.7,h:0.3,fontFace:t.font,fontSize:10,color:t.muda,align:'right'});
+  }
+  if(sd.catatan) s.addNotes(sd.catatan);
+}
+async function unduhPPT(jenis){
+  await muatPptx();
+  const t=DESAIN_PPT[desainPilih]||DESAIN_PPT.navy;
+  const pptx=new window.PptxGenJS();
+  pptx.layout='LAYOUT_16x9';
+  const RECT=(pptx.ShapeType&&pptx.ShapeType.rect)||(pptx.shapes&&pptx.shapes.RECTANGLE)||'rect';
+  const slides=jenis==='ppt-proposal'?SLIDES_PROPOSAL:SLIDES_SIDANG;
+  slides.forEach((sd,i)=>slideDesain(pptx,sd,i,slides.length,t,RECT));
+  const nama=(jenis==='ppt-proposal'?'Templat_PPT_Seminar_Proposal_':'Templat_PPT_Sidang_')+t.nama.replace(/\s+/g,'_')+'.pptx';
+  await pptx.writeFile({fileName:nama});
+}
+$('#unduh-templat').onclick=async()=>{
+  const out=$('#out-templat'), jenis=$('#jenis-templat').value;
+  out.innerHTML=fb('info','Menyiapkan berkas…');
+  try{
+    if(jenis.startsWith('ppt')){
+      if(!lisensi&&desainPilih!=='navy'){out.innerHTML=fb('warn','Desain ini khusus pengguna berkode aktif. Pilih Navy Akademik, atau masukkan kode aktivasi.');return}
+      await unduhPPT(jenis);
+      out.innerHTML=fb('ok','Berkas PPT diunduh. Buka di PowerPoint atau Google Slides.');
+    }else{
+      const blob=new Blob([buildDocx(TEMPLAT[jenis]())],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+      saveBlob(blob,NAMA_TEMPLAT[jenis]);
+      out.innerHTML=fb('ok','Berkas Word diunduh. Buka di Microsoft Word.');
+    }
+  }catch(e){out.innerHTML=fb('warn',e.message||'Gagal membuat berkas. Coba lagi.')}
+};
+
+// ---------- perencanaan riset dan opsi judul (tanpa AI, berbasis aturan) ----------
+const TEORI_KB=[
+ {kata:['kepuasan'],teori:'Expectation-Confirmation Theory (Oliver, 1980)'},
+ {kata:['kualitas layanan','servqual','layanan'],teori:'SERVQUAL (Parasuraman, Zeithaml, & Berry, 1988)'},
+ {kata:['loyalitas'],teori:'Model loyalitas pelanggan (Oliver, 1999)'},
+ {kata:['niat beli','niat','minat beli'],teori:'Theory of Planned Behavior (Ajzen, 1991)'},
+ {kata:['kepercayaan','trust'],teori:'Trust-commitment theory (Morgan & Hunt, 1994)'},
+ {kata:['kinerja'],teori:'Goal-setting theory (Locke & Latham, 2002)'},
+ {kata:['motivasi'],teori:'Teori Motivasi Dua Faktor (Herzberg, 1959)'},
+ {kata:['kepemimpinan'],teori:'Teori Kepemimpinan Transformasional (Bass, 1985)'},
+ {kata:['literasi keuangan'],teori:'Teori literasi keuangan (Lusardi & Mitchell, 2014)'},
+ {kata:['esg','keberlanjutan','pengungkapan'],teori:'Stakeholder theory (Freeman, 1984)'},
+ {kata:['akuntabilitas','dana desa','transparansi'],teori:'Teori agensi (Jensen & Meckling, 1976)'},
+ {kata:['pembelajaran','siswa','belajar'],teori:'Teori konstruktivisme (Vygotsky, 1978)'},
+ {kata:['kemiskinan','pembangunan manusia'],teori:'Konsep pembangunan manusia (UNDP, 1990)'}
+];
+function teoriUntuk(v){
+  if(!v) return [];
+  const l=v.toLowerCase(), hasil=[];
+  TEORI_KB.forEach(t=>{if(t.kata.some(k=>l.includes(k))&&!hasil.includes(t.teori))hasil.push(t.teori)});
+  return hasil;
+}
+function hipotesisDari(x,y,m,z){
+  const h=[['H0','Tidak terdapat pengaruh '+x+' terhadap '+y+'.'],['H1','Terdapat pengaruh '+x+' terhadap '+y+' (arah ditentukan berdasarkan teori yang kamu pilih).']];
+  if(m){h.push(['H2','Terdapat pengaruh '+x+' terhadap '+m+'.']);h.push(['H3','Terdapat pengaruh '+m+' terhadap '+y+'.']);h.push(['H4','Terdapat pengaruh '+x+' terhadap '+y+' melalui '+m+' (mediasi).'])}
+  if(z) h.push(['H5',z+' memoderasi pengaruh '+x+' terhadap '+y+'.']);
+  return h;
+}
+function metodeDari(pend,jenjang,x,y,m,z){
+  const out=[];
+  if(pend==='kuantitatif'){
+    out.push({judul:'Kuantitatif: '+(m||z?'SEM-PLS atau regresi dengan uji mediasi/moderasi':'regresi linear berganda'),alasan:['Hubungan antarvariabel diuji secara statistik.',(m||z)?'Untuk mediasi atau moderasi, gunakan analisis jalur, PROCESS, atau SEM-PLS.':'Lakukan uji asumsi klasik sebelum uji hipotesis.','Pada SEM-PLS, aturan praktis ukuran sampel minimal 10 kali jumlah indikator terbanyak (Barclay et al., 1995).']});
+  }else if(pend==='kualitatif'){
+    const fen=/pengalaman|persepsi|makna/i.test(x+' '+y);
+    out.push({judul:'Kualitatif: '+(fen?'fenomenologi':'studi kasus'),alasan:['Fokus pada makna, proses, dan konteks.','Teknik pengumpulan: wawancara mendalam, observasi, dan dokumentasi.','Keabsahan data: triangulasi sumber dan teknik.']});
+  }else if(pend==='rnd'){
+    out.push({judul:'R&D: model ADDIE (Analysis, Design, Development, Implementation, Evaluation)',alasan:['Cocok untuk menghasilkan dan menguji produk atau model.','Validasi ahli dan uji coba terbatas dilakukan sebelum uji efektivitas.']});
+  }else{
+    out.push({judul:'Mixed methods: sequential explanatory',alasan:['Tahap kuantitatif dulu, lalu kualitatif untuk menjelaskan hasil.','Pastikan kedua tahap punya tujuan yang jelas dan saling terkait.']});
+  }
+  if(jenjang==='s2') out.push({judul:'Catatan S2 (tesis)',alasan:['Pertimbangkan variabel mediasi atau moderasi agar analisis lebih dalam.','Diskusikan desain dengan dosen pembimbing sebelum mengumpulkan data.']});
+  return out;
+}
+function petaGap(teks,objek,m,z){
+  const bar=teks.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>x.split('|').map(y=>y.trim()));
+  if(!bar.length) return null;
+  const hasil=bar.map(b=>(b[2]||'').toLowerCase());
+  const metode=bar.map(b=>(b[3]||'').toLowerCase()).filter(Boolean);
+  const pop=bar.map(b=>(b[4]||'').toLowerCase()).filter(Boolean);
+  const gap=[];
+  const kontra=hasil.some(h=>/tidak signifikan|negatif|tidak berpengaruh/.test(h));
+  const searah=hasil.some(h=>/signifikan|positif|berpengaruh/.test(h));
+  if(kontra&&searah) gap.push('Evidence Gap (Miles, 2017): hasil penelitian terdahulu saling bertentangan. Jadikan pertentangan ini dasar latar belakangmu.');
+  if(metode.length>=2&&new Set(metode).size===1) gap.push('Methodological Gap (Miles, 2017): semua penelitian memakai metode yang sama ('+metode[0]+'). Pertimbangkan pendekatan atau desain lain.');
+  const kataObjek=(objek||'').toLowerCase().split(/\s+/)[0];
+  if(kataObjek&&pop.length&&!pop.some(p=>p.includes(kataObjek))) gap.push('Population Gap (Miles, 2017): objek '+objek+' belum tampak pada populasi penelitian terdahulu.');
+  const teksL=teks.toLowerCase();
+  if(m&&!teksL.includes(m.toLowerCase())) gap.push('Knowledge Gap (Miles, 2017): variabel mediasi '+m+' belum tampak di penelitian terdahulu.');
+  if(z&&!teksL.includes(z.toLowerCase())) gap.push('Knowledge Gap (Miles, 2017): variabel moderasi '+z+' belum tampak di penelitian terdahulu.');
+  return gap.length?gap:['Belum ada gap yang terdeteksi otomatis. Tambahkan lebih banyak penelitian terdahulu, lalu susun ulang.'];
+}
+function svgKerangka(x,y,m,z){
+  const kotak=(cx,cy,t)=>`<rect x="${cx-100}" y="${cy-28}" width="200" height="56" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><text x="${cx}" y="${cy+6}" text-anchor="middle" font-family="Arial" font-size="15" fill="#0f172a">${esc(t)}</text>`;
+  const panah=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#334155" stroke-width="2" marker-end="url(#ah)"/>`;
+  const lbl=(a,b,t)=>`<text x="${a}" y="${b}" text-anchor="middle" font-family="Arial" font-size="13" fill="#6b7280">${esc(t)}</text>`;
+  let s='<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:640px;background:#fff"><defs><marker id="ah" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker></defs>';
+  s+=kotak(150,160,x)+kotak(490,160,y)+panah(255,160,385,160)+lbl(320,150,'H1');
+  if(m) s+=kotak(320,50,m)+panah(240,140,280,78)+lbl(248,94,'H2')+panah(360,78,400,140)+lbl(398,94,'H3')+lbl(320,16,'H4 (mediasi)');
+  if(z) s+=kotak(320,270,z)+panah(320,242,320,190)+lbl(360,222,'H5 (moderasi)');
+  return s+'</svg>';
+}
+function judulOpsi(x,y,m,z,objek,lokasi,jenjang,pend){
+  const X=x||'[Variabel X]',Y=y||'[Variabel Y]',M=m||'[Variabel M]',Z=z||'[Variabel Z]',O=objek||'[Objek]',L=lokasi||'[Lokasi]';
+  let o=[];
+  if(pend==='kualitatif'){
+    o=['Strategi '+X+' dalam '+Y+' pada '+O+' di '+L,'Pengalaman '+O+' dalam '+X+': Studi Kualitatif di '+L,'Makna '+X+' bagi '+O+' di '+L];
+  }else if(pend==='rnd'){
+    o=['Pengembangan '+X+' untuk Meningkatkan '+Y+' pada '+O+' di '+L,'Pengembangan dan Validasi '+X+' pada '+O+' di '+L,'Efektivitas '+X+' dalam '+Y+' pada '+O+' di '+L];
+  }else{
+    if(jenjang==='s2'&&z) o.push('Pengaruh '+X+' terhadap '+Y+' dengan '+Z+' sebagai Variabel Moderasi pada '+O+' di '+L);
+    if(m) o.push('Peran '+M+' dalam Memediasi Pengaruh '+X+' terhadap '+Y+' pada '+O+' di '+L);
+    o.push('Pengaruh '+X+' terhadap '+Y+' pada '+O+' di '+L);
+    o.push('Hubungan '+X+' dan '+Y+' pada '+O+' di '+L);
+    o.push('Analisis '+X+' dan '+Y+' pada '+O+' di '+L);
+  }
+  return [...new Set(o)].slice(0,3);
+}
+function ambilVariabel(){
+  return {payung:$('#r-payung').value,bidang:$('#r-bidang').value,x:$('#r-x').value.trim(),y:$('#r-y').value.trim(),m:$('#r-m').value.trim(),z:$('#r-z').value.trim(),objek:$('#r-objek').value.trim(),lokasi:$('#r-lokasi').value.trim(),jenjang:$('#r-jenjang').value,pend:$('#r-pendekatan').value,gapTeks:$('#r-gap').value};
+}
+const SUMBER_BIDANG={
+  ekonomi:[['Data emiten dan rasio keuangan','Bursa Efek Indonesia','idx.co.id'],['Statistik ekonomi dan keuangan','Bank Indonesia (SEKI)','bi.go.id'],['Statistik jasa keuangan','OJK','ojk.go.id'],['APBN dan APBD','Kemenkeu (APBN Kita, DJPK)','kemenkeu.go.id/apbnkita']],
+  manajemen:[['Data perdagangan, ekspor, impor','Kemendag (Satu Data Perdagangan)','satudata.kemendag.go.id'],['Struktur industri, ketenagakerjaan, demografi','BPS','bps.go.id'],['Data lintas sektor','Satu Data Indonesia','data.go.id']],
+  pendidikan:[['Data sekolah, peserta didik, guru','Kemendikdasmen (Portal Data)','data.kemendikdasmen.go.id']],
+  kesehatan:[['Prevalensi penyakit dan gizi','Badan Kebijakan Pembangunan Kesehatan (Survei Kesehatan Indonesia)','badankebijakan.kemkes.go.id'],['Akses fasilitas kesehatan','Kemenkes (Layanan Data)','layanandata.kemkes.go.id']],
+  hukum:[['Peraturan perundang-undangan','Peraturan BPK (JDIH)','peraturan.bpk.go.id']]
+};
+function hasilRencana(v){
+  const {x,y,m,z,objek,pend,jenjang,gapTeks,payung}=v;
+  let h='<p class="grup">Kerangka penelitian</p>'+svgKerangka(x,y,m,z);
+  h+='<p class="grup">Hipotesis</p>'+hipotesisDari(x,y,m,z).map(([k,t])=>fb('info',k+': '+t)+fb('info','Premis teoretis: [turunkan dari teori payung]. Dukungan empiris: [sisipkan 2 sampai 3 jurnal]. Kontekstualisasi: '+(objek||'[objek penelitian]')+'.')).join('');
+  h+='<p class="grup">Teori yang bisa dipertimbangkan</p>'+[x,y,m,z].filter(Boolean).map(vv=>{const t=teoriUntuk(vv);return t.length?fb('ok',vv+': '+t.join('; ')):fb('info',vv+': belum ada di basis teori. Cari di tab Pilih topik dengan kata kunci variabel ini.')}).join('');
+  h+='<p class="grup">Metode yang sesuai</p>'+metodeDari(pend,jenjang,x,y,m,z).map(mt=>`<div class="topik-card"><b>${esc(mt.judul)}</b><br>${mt.alasan.map(a=>fb('info',a)).join('')}</div>`).join('');
+  const gap=petaGap(gapTeks||'',objek,m,z);
+  if(gap) h+='<p class="grup">Peta gap</p>'+gap.map(g=>fb('info',g)).join('');
+  h+='<p class="grup">Hierarki teori</p>'+hierarkiTeori(payung,x,y,m,z);
+  h+='<p class="grup">Kerangka teori dan kerangka konsep</p>'+fb('info',narasiKerangka(payung,x,y,m,z));
+  mermaidTerakhir=mermaidModel(x,y,m,z);
+  h+='<p class="grup">Diagram model (kode Mermaid)</p><pre class="bib">'+esc(mermaidTerakhir)+'</pre><div class="row"><button class="ghost" data-salin-mermaid="1">Salin kode Mermaid</button></div>';
+  h+='<p class="grup">Sumber data awal resmi (Bab 1)</p>'+(SUMBER_BIDANG[v.bidang]||[]).map(([k,n,u])=>fb('info',k+': '+n+' ('+u+')')).join('');
+  h+='<p class="tok">Angka dari sumber ini harus kamu ambil sendiri dari situs resminya. Aplikasi tidak menampilkan angka otomatis.</p>';
+  return h+'<p class="tok">Ini panduan berbasis aturan dan basis teori terbatas. Baca dan verifikasi setiap teori sebelum dikutip.</p>';
+}
+$('#susun-rencana').onclick=async()=>{
+  const out=$('#out-rencana'), v=ambilVariabel();
+  if(!lisensi){out.innerHTML=fb('warn','Fitur perencanaan riset khusus pengguna berkode aktif. Masukkan kode aktivasi di bagian atas.');return}
+  if(!v.x||!v.y){out.innerHTML=fb('warn','Isi minimal variabel X dan Y terlebih dahulu.');return}
+  out.innerHTML=fb('info','Menyusun perencanaan…');
+  try{
+    const r=await server('rencana',lisensi.kode);
+    if(!r.ok){tampilGagal(out,r.pesan);cabutJikaTidakSah(r.pesan);showTok('rencana');return}
+    lisensi.sisa=r.sisa;set('lisensi',lisensi);showTok('rencana');
+    out.innerHTML=hasilRencana(v);
+  }catch(e){out.innerHTML=fb('warn',e.message)}
+};
+$('#susun-judul').onclick=async()=>{
+  const out=$('#out-judul'), v=ambilVariabel();
+  if(!lisensi){out.innerHTML=fb('warn','Fitur judul khusus pengguna berkode aktif. Masukkan kode aktivasi di bagian atas.');return}
+  if(!v.x||!v.y){out.innerHTML=fb('warn','Isi minimal variabel X dan Y terlebih dahulu.');return}
+  out.innerHTML=fb('info','Menyusun opsi judul…');
+  try{
+    const r=await server('topik',lisensi.kode);
+    if(!r.ok){tampilGagal(out,r.pesan);cabutJikaTidakSah(r.pesan);showTok('topik');return}
+    lisensi.sisa=r.sisa;set('lisensi',lisensi);showTok('topik');
+    const opsi=judulOpsi(v.x,v.y,v.m,v.z,v.objek,v.lokasi,v.jenjang,v.pend);
+    out.innerHTML=opsi.map((j,i)=>`<div class="topik-card"><p class="tok" style="margin:0 0 4px">Opsi ${i+1}</p><p class="grup" style="margin:0">${esc(j)}</p>${j.split(/\s+/).length>20?fb('warn','Judul lebih dari 20 kata. Persingkat.'):''}</div>`).join('')+fb('info','Judul ini masih perlu disesuaikan dengan dosen dan jurnal rujukan. Cek jurnal rujukan di tab Pilih topik.');
+  }catch(e){out.innerHTML=fb('warn',e.message)}
+};
+
+// ---------- analisis, pembahasan, penutup; instrumen dan blueprint (berbasis aturan) ----------
+let mermaidTerakhir='';
+const GRAND_TEORI={tpb:'Theory of Planned Behavior (Ajzen, 1991)',tam:'Technology Acceptance Model (Davis, 1989)',set:'Social Exchange Theory (Blau, 1964)',agency:'Agency Theory (Jensen & Meckling, 1976)',rbv:'Resource-Based View (Barney, 1991)',signaling:'Signaling Theory (Spence, 1973)',expectancy:'Expectancy Theory (Vroom, 1964)',stakeholder:'Stakeholder Theory (Freeman, 1984)'};
+function hierarkiTeori(payung,x,y,m,z){
+  const grand=payung?GRAND_TEORI[payung]:'[Pilih grand theory payung di atas, atau tulis sendiri]';
+  const middle=[x,y,m,z].filter(Boolean).map(v=>teoriUntuk(v)[0]).find(Boolean)||'[Middle-range theory yang menjembatani grand theory dengan konteks penelitian]';
+  return fb('info','Grand theory: '+grand)+fb('info','Middle-range theory: '+middle)+fb('info','Applied theory: konsep dan indikator untuk '+[x,y,m,z].filter(Boolean).join(', ')+'.');
+}
+function narasiKerangka(payung,x,y,m,z){
+  const g=payung?GRAND_TEORI[payung]:'[teori payung]';
+  const hub=[x+' → '+y];
+  if(m) hub.push(x+' → '+m+' → '+y);
+  if(z) hub.push(z+' memoderasi hubungan '+x+' dan '+y);
+  return 'Kerangka teori: '+g+' menjadi landasan untuk menjelaskan hubungan antarvariabel. [Jelaskan asumsi dasar teori dan bagaimana teori membingkai masalah di Bab 1.] Kerangka konsep: berdasarkan teori tersebut, penelitian ini menguji '+hub.join('; ')+'.';
+}
+function mermaidModel(x,y,m,z){
+  const bersih=t=>String(t).replace(/["\[\]]/g,'');
+  let s='flowchart LR\n  X["'+bersih(x)+'"] -->|H1| Y["'+bersih(y)+'"]';
+  if(m) s+='\n  X -->|H2| M["'+bersih(m)+'"]\n  M -->|H3| Y';
+  if(z) s+='\n  Z["'+bersih(z)+'"] -.->|H5| Y';
+  return s;
+}
+function parseKunci(teks){
+  const m={};
+  teks.split('\n').forEach(l=>{const i=l.indexOf('|');if(i<0)return;const k=l.slice(0,i).trim().toLowerCase();const v=parseFloat(l.slice(i+1).trim().replace(',','.'));if(k&&!isNaN(v))m[k]=v});
+  return m;
+}
+function evalKuantitatif(m){
+  const r=[];
+  const add=(nama,v,status,catatan)=>r.push({nama,v,status,catatan});
+  if('loading minimal' in m){const v=m['loading minimal'];add('Loading faktor minimal',v,v>=0.70?'ok':v>=0.50?'info':'warn',v>=0.70?'Memenuhi ambang 0,70.':v>=0.50?'Masih ditoleransi pada tahap eksploratif (0,50 sampai 0,69). Pertimbangkan perbaikan butir.':'Di bawah 0,50. Pertimbangkan menghapus butir ini.')}
+  if('ave' in m){const v=m.ave;add('AVE',v,v>0.50?'ok':'warn',v>0.50?'Validitas konvergen terpenuhi (> 0,50).':'Validitas konvergen belum terpenuhi (AVE harus > 0,50).')}
+  if('alpha' in m){const v=m.alpha;add("Cronbach's alpha",v,v>=0.70?'ok':v>=0.60?'info':'warn',v>=0.70?'Reliabel (>= 0,70).':v>=0.60?'Dapat diterima pada tahap eksplorasi.':'Belum reliabel (< 0,60).')}
+  if('cr' in m){const v=m.cr;const ok=v>=0.70&&v<=0.95;add('Composite reliability',v,ok?'ok':v>0.95?'info':'warn',ok?'Reliabel (0,70 sampai 0,95).':v>0.95?'Terlalu tinggi, periksa redundansi butir.':'Di bawah 0,70.')}
+  if('htmt' in m){const v=m.htmt;add('HTMT',v,v<0.85?'ok':v<0.90?'info':'warn',v<0.85?'Validitas diskriminan terpenuhi (< 0,85).':v<0.90?'Dapat diterima pada standar moderat (< 0,90).':'Validitas diskriminan bermasalah (>= 0,90).')}
+  if('vif' in m){const v=m.vif;add('VIF',v,v<3?'ok':v<5?'info':'warn',v<3?'Tidak ada kolinearitas berarti.':v<5?'Dapat diterima (3 sampai 5).':'Kolinearitas bermasalah (>= 5).')}
+  if('r2' in m){const v=m.r2;add('R²',v,v>=0.33?'ok':v>=0.19?'info':'warn',v>=0.67?'Substansial.':v>=0.33?'Moderat.':v>=0.19?'Lemah sampai moderat.':'Lemah.')}
+  if('f2' in m){const v=m.f2;add('f²',v,v>=0.15?'ok':v>=0.02?'info':'warn',v>=0.35?'Efek besar.':v>=0.15?'Efek sedang.':v>=0.02?'Efek kecil.':'Efek dapat diabaikan.')}
+  if('q2' in m){const v=m.q2;add('Q²',v,v>0?'ok':'warn',v>0?'Relevansi prediktif terpenuhi.':'Tidak ada relevansi prediktif (Q² harus > 0).')}
+  if('srmr' in m){const v=m.srmr;add('SRMR',v,v<0.08?'ok':v<0.10?'info':'warn',v<0.08?'Kecocokan model baik.':v<0.10?'Dapat diterima.':'Kecocokan model kurang.')}
+  if('p' in m||'beta' in m){
+    const b=m.beta, p=m.p;
+    const sig=p!==undefined&&p<0.05;
+    const ciOk=('ci bawah' in m)&&('ci atas' in m)&&(m['ci bawah']*m['ci atas']>0);
+    const kep=(sig||ciOk)?'Diterima':'Ditolak';
+    add('Uji hipotesis',b!==undefined?b:p,(sig||ciOk)?'ok':'warn',(b!==undefined?'Koefisien β = '+b+' ('+(b>0?'positif':'negatif')+')':'')+(p!==undefined?', p = '+p+(sig?' (signifikan)':' (tidak signifikan)'):'')+'. Keputusan: '+kep+'.'+(ciOk?' Interval kepercayaan tidak melewati nol.':''));
+  }
+  return r;
+}
+function evalKualitatif(teks){
+  const tema=teks.split('\n').map(x=>x.trim()).filter(Boolean);
+  const wajar=tema.length>=2&&tema.length<=6;
+  return {tema,r:[
+    {nama:'Jumlah tema',v:tema.length,status:wajar?'ok':'warn',catatan:wajar?'Jumlah tema wajar untuk skripsi atau tesis (2 sampai 6).':'Sebaiknya 2 sampai 6 tema utama. Gabungkan tema yang tumpang tindih.'},
+    {nama:'Kualitas tema',v:null,status:'info',catatan:'Pastikan setiap tema menangkap pola makna analitis, bukan sekadar ringkasan topik pertanyaan wawancara. Gunakan kalimat aktif yang menunjukkan analisismu.'}
+  ]};
+}
+function pembahasanTemplate(rum){
+  return rum.map((r,i)=>`<div class="topik-card"><p class="grup">Rumusan ${i+1}</p><p class="tok"><b>Rumusan:</b> ${esc(r)}</p>${fb('info',`1. Jawaban langsung: penelitian ini menemukan bahwa [ringkas jawaban untuk rumusan ${i+1}].`)}${fb('info','2. Interpretasi: temuan ini sejalan dengan [teori Bab 2] yang menjelaskan bahwa [mekanisme].')}${fb('info','3. Perbandingan: hasil ini sejalan dengan [penelitian terdahulu A], tetapi berbeda dengan [penelitian terdahulu B] karena [alasan: instrumen, budaya, sampel, atau periode].')}${fb('info','4. Implikasi: bagi teori, [kontribusi]; bagi praktik, [tindakan nyata di lokasi studi].')}</div>`).join('');
+}
+function batasanTemplate(teks){
+  const list=(teks||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  const items=list.length?list:['[nyatakan batasan spesifik, misalnya desain cross-sectional atau lingkup satu kota]'];
+  return items.map((b,i)=>`<div class="topik-card"><p class="grup">Batasan ${i+1}</p>${fb('info','1. Nyatakan: '+b)}${fb('info','2. Alasan: [mengapa batasan ini dipilih atau terjadi].')}${fb('info','3. Dampak: [apa yang tidak bisa disimpulkan dari penelitian ini].')}${fb('info','4. Kontribusi dan jembatan: [yang tetap valid dari hasil ini, dan desain yang bisa mengatasinya].')}</div>`).join('');
+}
+function saranTemplate(teks){
+  const list=(teks||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  const b=list[0]||'[batasan utama]';
+  return fb('info','Saran praktis: bagi [pihak terkait], [tindakan operasional] yang diturunkan dari temuan [hubungan X ke Y].')+fb('info','Saran akademis: untuk mengatasi '+b+', penelitian berikutnya disarankan menggunakan [desain spesifik] untuk menguji [aspek yang belum terjawab].')+'<p class="tok">Hindari kalimat umum seperti "penelitian selanjutnya diharapkan menambah sampel". Setiap saran harus berasal dari batasan di atas.</p>';
+}
+function hasilAnalisis(pend,rum,v){
+  const tampil=rows=>rows.map(x=>fb(x.status,x.nama+(x.v!==null&&x.v!==undefined?' = '+x.v:'')+': '+x.catatan)).join('');
+  let h='';
+  if(pend==='kuantitatif'||pend==='mixed'){
+    const m=parseKunci(v.hasil||'');
+    h+='<p class="grup">Evaluasi model dan uji hipotesis</p>';
+    h+=Object.keys(m).length?tampil(evalKuantitatif(m)):fb('info','Masukkan nilai hasil olah data di kolom di atas (format: kunci | nilai).');
+  }
+  if(pend==='kualitatif'||pend==='mixed'){
+    const q=evalKualitatif(v.tema||'');
+    h+='<p class="grup">Analisis tematik</p>'+tampil(q.r)+'<p class="tok">Alur Miles, Huberman, & Saldaña: kondensasi data, penyajian data (matriks lintas informan), lalu penarikan dan verifikasi kesimpulan.</p>';
+  }
+  h+='<p class="grup">Draf pembahasan per rumusan</p>'+pembahasanTemplate(rum);
+  h+='<p class="grup">Draf kesimpulan (sejajar dengan rumusan)</p>'+rum.map((r,i)=>fb('ok',(i+1)+'. [Jawaban singkat untuk rumusan: '+r+']')).join('');
+  h+='<p class="grup">Draf batasan penelitian</p>'+batasanTemplate(v.batasan);
+  h+='<p class="grup">Draf saran</p>'+saranTemplate(v.batasan);
+  return h+'<p class="tok">Jangan memasukkan angka baru di pembahasan atau kesimpulan. Ganti setiap teks dalam kurung siku dengan isimu sendiri.</p>';
+}
+function blueprintTabel(teks,jenis,skala){
+  const baris=teks.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(b=>b.length>=3&&b[0]&&b[2]);
+  const rows=[];
+  if(jenis==='kualitatif'){
+    baris.forEach(b=>rows.push([b[0],b[1]||'[aspek]',b[2],'[Pertanyaan terbuka tentang '+(b[1]||'aspek')+']','[Bagaimana ...? Mengapa ...?]']));
+    return {jenis,head:['Fokus','Aspek','Target informan','Pertanyaan inti','Probing'],rows};
+  }
+  let no=1;
+  baris.forEach(b=>b[2].split(';').map(x=>x.trim()).filter(Boolean).forEach(ind=>{rows.push([b[0],b[1]||'-',ind,String(no),'Skala '+skala]);no++}));
+  return {jenis,head:['Variabel','Dimensi','Indikator','No. butir','Skala'],rows};
+}
+function hasilBlueprint(t){
+  const td='style="border:1px solid #e2e8f0;padding:6px;vertical-align:top"';
+  let h='<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr>'+t.head.map(x=>`<th ${td}>${esc(x)}</th>`).join('')+'</tr>'+t.rows.map(r=>'<tr>'+r.map(c=>`<td ${td}>${esc(c)}</td>`).join('')+'</tr>').join('')+'</table></div>';
+  if(t.jenis==='kuantitatif'){
+    h+='<p class="grup">Draf butir</p>'+t.rows.map(r=>fb('info',`Butir ${r[3]}: [pernyataan terkait indikator "${r[2]}"]. Draf konstruksi baru, wajib uji validitas ahli dan uji coba. Sumber: [adaptasi dari skala tervalidasi / konstruksi baru].`)).join('');
+    h+='<p class="tok">Tandai butir unfavorable jika ada, dan balik skornya saat analisis.</p>';
+  }
+  return h;
+}
+function aikenV(teks){
+  const out=[];
+  teks.split('\n').forEach(l=>{const i=l.indexOf('|');if(i<0)return;const nama=l.slice(0,i).trim();const r=l.slice(i+1).split(/[,;\s]+/).map(Number).filter(x=>!isNaN(x)&&x>=1&&x<=5);if(!nama||!r.length)return;const n=r.length,c=5;const V=r.reduce((s,x)=>s+(x-1),0)/(n*(c-1));out.push({nama,V,n})});
+  return out;
+}
+function alphaDari(teks){
+  const rows=teks.split('\n').map(l=>l.split(/[,;\t ]+/).map(Number)).filter(r=>r.length>1&&r.every(x=>!isNaN(x)));
+  if(rows.length<2) return {err:'Masukkan minimal dua responden, dengan minimal dua item.'};
+  const k=rows[0].length;
+  if(rows.some(r=>r.length!==k)) return {err:'Jumlah item setiap responden harus sama.'};
+  const varian=arr=>{const mean=arr.reduce((a,b)=>a+b,0)/arr.length;return arr.reduce((s,x)=>s+(x-mean)*(x-mean),0)/(arr.length-1)};
+  const itemVar=[...Array(k).keys()].map(j=>varian(rows.map(r=>r[j])));
+  const totalVar=varian(rows.map(r=>r.reduce((a,b)=>a+b,0)));
+  if(!totalVar) return {err:'Varians skor total nol, periksa data.'};
+  return {alpha:(k/(k-1))*(1-itemVar.reduce((a,b)=>a+b,0)/totalVar),k,n:rows.length};
+}
+const REPO_INSTRUMEN=[
+ ['ZIS, GESIS (ilmu sosial, manajemen, pendidikan, politik)','https://zis.gesis.org/?lang=en'],
+ ['MISS, PsychOpen (jurnal akses terbuka dengan instrumen)','https://miss.psychopen.eu/index.php/miss'],
+ ['IPIP (skala kepribadian, domain publik)','https://ipip.ori.org/'],
+ ['Open Test Archive ZPID','https://www.testarchiv.eu/'],
+ ['PsychArchives','https://www.psycharchives.org/'],
+ ['HealthMeasures (PROMIS, NIH Toolbox)','https://www.healthmeasures.net/'],
+ ['PHQ Screeners (PHQ-9, GAD-7)','https://www.phqscreeners.com/'],
+ ['DIPF, pencarian instrumen pendidikan','https://www.forschungsdaten-bildung.de/en/data-services/searching-for-instruments'],
+ ['G*Power (hitung sampel, gratis)','https://www.psychologie.hhu.de/arbeitsgruppen/allgemeine-psychologie-und-arbeitspsychologie/gpower'],
+ ['KoboToolbox (survei)','https://www.kobotoolbox.org/'],
+ ['jamovi (statistik)','https://www.jamovi.org/'],
+ ['JASP (statistik)','https://jasp-stats.org/'],
+ ['Taguette (analisis kualitatif)','https://www.taguette.org/'],
+ ['QualCoder (analisis kualitatif)','https://github.com/ccbogel/QualCoder']
+];
+async function jalankan(fitur,outSel,validasi,fn){
+  const out=$(outSel);
+  if(!lisensi){out.innerHTML=fb('warn','Fitur ini khusus pengguna berkode aktif. Masukkan kode aktivasi di bagian atas.');return}
+  const salah=validasi();
+  if(salah){out.innerHTML=fb('warn',salah);return}
+  out.innerHTML=fb('info','Memproses…');
+  try{
+    const r=await server(fitur,lisensi.kode);
+    if(!r.ok){tampilGagal(out,r.pesan);cabutJikaTidakSah(r.pesan);showTok(fitur);return}
+    lisensi.sisa=r.sisa;set('lisensi',lisensi);showTok(fitur);
+    out.innerHTML=fn();
+  }catch(e){out.innerHTML=fb('warn',e.message)}
+}
+const tidakAda=()=>null;
+$('#an-susun').onclick=()=>jalankan('analisis','#out-analisis',()=>$('#an-rumusan').value.trim()?null:'Isi minimal satu rumusan masalah.',()=>{
+  const rum=$('#an-rumusan').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  return hasilAnalisis($('#an-pendekatan').value,rum,{hasil:$('#an-hasil').value,tema:$('#an-tema').value,batasan:$('#an-batasan').value});
+});
+$('#in-sampel-btn').onclick=()=>jalankan('instrumen','#out-instrumen',tidakAda,()=>{
+  const i=Math.max(1,+$('#in-indikator').value||1), j=Math.max(1,+$('#in-jalur').value||1);
+  const n=10*Math.max(i,j);
+  return fb('ok','Ukuran sampel minimal: n = '+n+' (10 kali '+Math.max(i,j)+').')+fb('info','Ini aturan praktis 10 kali jumlah terbesar (Barclay et al., 1995). Untuk penentuan yang lebih tepat, hitung dengan G*Power.');
+});
+$('#in-blueprint-btn').onclick=()=>jalankan('instrumen','#out-instrumen',()=>$('#in-blueprint').value.includes('|')?null:'Isi blueprint dengan format Variabel | Dimensi | Indikator.',()=>{
+  return hasilBlueprint(blueprintTabel($('#in-blueprint').value,$('#in-jenis').value,$('#in-skala').value));
+});
+$('#in-aiken-btn').onclick=()=>jalankan('instrumen','#out-instrumen',()=>aikenV($('#in-aiken').value).length?null:'Isi penilaian ahli dengan format butir | nilai.',()=>{
+  return aikenV($('#in-aiken').value).map(x=>fb(x.V>=0.80?'ok':'warn',x.nama+': Aiken\'s V = '+x.V.toFixed(2)+' ('+x.n+' ahli). '+(x.V>=0.80?'Valid (>= 0,80).':'Belum valid, perbaiki atau buang butir ini.'))).join('')+'<p class="tok">Aiken\'s V dihitung dari skala 1 sampai 5. Untuk I-CVI, hitung secara terpisah.</p>';
+});
+$('#in-alpha-btn').onclick=()=>jalankan('instrumen','#out-instrumen',()=>alphaDari($('#in-alpha').value).err?alphaDari($('#in-alpha').value).err:null,()=>{
+  const a=alphaDari($('#in-alpha').value);
+  const st=a.alpha>=0.70?'ok':a.alpha>=0.60?'info':'warn';
+  return fb(st,'Cronbach alpha = '+a.alpha.toFixed(3)+' ('+a.n+' responden, '+a.k+' item). '+(a.alpha>=0.70?'Reliabel (>= 0,70).':a.alpha>=0.60?'Dapat diterima pada tahap eksplorasi.':'Belum reliabel, periksa butir yang lemah.'));
+});
+$('#in-repo').innerHTML=REPO_INSTRUMEN.map(([n,u])=>`<div class="fb"><span class="dot info">•</span><span>${esc(n)}: <a href="${u}" target="_blank" rel="noopener" class="link">${u}</a></span></div>`).join('')+'<p class="tok">Tautan ini dari panduan riset. Periksa kembali sebelum digunakan.</p>';
+
+$('#out-rencana').onclick=async e=>{
+  if(e.target.dataset.salinMermaid!==undefined){
+    try{await navigator.clipboard.writeText(mermaidTerakhir);$('#out-rencana').insertAdjacentHTML('afterbegin',fb('ok','Kode Mermaid tersalin.'))}
+    catch(err){$('#out-rencana').insertAdjacentHTML('afterbegin',fb('warn','Browser tidak mengizinkan salin otomatis. Salin kode manual.'))}
+  }
 };
 
 // ---------- mulai ----------
